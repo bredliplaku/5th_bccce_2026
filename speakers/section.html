@@ -23,6 +23,26 @@
             padding: 0;
         }
 
+        /* Guard against host-page CSS (nowrap, fixed widths, overflow) that cuts text off */
+        .isolated-content,
+        .isolated-content * {
+            white-space: normal !important;
+            overflow-wrap: break-word !important;
+            word-break: normal !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+        }
+
+        .isolated-content p,
+        .isolated-content .speaker-description,
+        .isolated-content .speaker-subtitle {
+            display: block !important;
+            width: auto !important;
+            height: auto !important;
+            overflow: visible !important;
+            text-overflow: clip !important;
+        }
+
         .isolated-content {
             font-family: 'Google Sans Flex', sans-serif !important;
             color: var(--text-main) !important;
