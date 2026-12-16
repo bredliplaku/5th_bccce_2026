@@ -140,11 +140,26 @@
             font-weight: 700;
         }
 
-        /* Link that reads as plain text (also beats the CMS red a:hover) */
-        .isolated-content .message a.plain-link,
-        .isolated-content .message a.plain-link:hover {
-            color: inherit;
+        /* Organiser links in their brand colours (also beat the CMS red a:hover) */
+        .isolated-content .message a.org-link {
+            font-weight: 600;
             text-decoration: none;
+        }
+
+        .isolated-content .message a.org-link:hover,
+        .isolated-content .message a.org-link:focus-visible {
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .isolated-content .message a.org-epoka,
+        .isolated-content .message a.org-epoka:hover {
+            color: var(--brand);
+        }
+
+        .isolated-content .message a.org-ash,
+        .isolated-content .message a.org-ash:hover {
+            color: #A68100;
         }
 
         .isolated-content .signature {
@@ -166,8 +181,10 @@
 
     <div class="isolated-content" lang="en">
         <div class="message">
-            <p>The Department of Civil Engineering at EPOKA University, with the <a href="https://akad.gov.al/en/"
-                    target="_blank" rel="noopener noreferrer" class="plain-link">Academy of Sciences of Albania</a> as
+            <p>The <a href="https://ce.epoka.edu.al/" target="_blank" rel="noopener noreferrer"
+                    class="org-link org-epoka">Department of Civil Engineering at EPOKA University</a>, with the <a
+                    href="https://akad.gov.al/en/" target="_blank" rel="noopener noreferrer"
+                    class="org-link org-ash">Academy of Sciences of Albania</a> as
                 co-organiser, is pleased to invite you to the <strong>5th International Balkans Conference on Challenges of Civil
                     Engineering</strong>, which will take place in Tirana, Albania, on 13&ndash;15 May 2027.</p>
 

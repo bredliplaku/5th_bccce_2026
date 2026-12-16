@@ -208,15 +208,15 @@
         /* Small gold label, e.g. a committee role. */
         .isolated-content .badge {
             display: inline-block;
-            padding: 0 7px;
+            padding: 0 5px;
             border: 1px solid var(--gold-line);
             border-radius: 2px;
             background: var(--gold-tint);
             color: var(--gold-text);
-            font-size: 11px;
+            font-size: 9.5px;
             font-weight: 700;
-            line-height: 18px;
-            letter-spacing: 0.03em;
+            line-height: 15px;
+            letter-spacing: 0.04em;
             text-transform: uppercase;
             white-space: nowrap;
             vertical-align: middle;
@@ -311,11 +311,17 @@
             margin: 0 0 24px;
         }
 
+        /* Organising Committee: one ruled heading per institution */
+        .isolated-content .sec-heading::after {
+            min-width: 32px;  /* keep some rule when a long name wraps */
+        }
+
         .isolated-content .member {
             display: flex;
             align-items: center;
             gap: 12px;
             min-width: 0;
+            min-height: 48px;  /* same height with or without a profile link */
             padding: 10px 14px;
         }
 
@@ -349,8 +355,26 @@
             line-height: 1.4;
         }
 
-        .isolated-content .member .badge {
-            margin-left: 6px;
+        /* Role labels: flush right in each row (before any profile link), so they line up */
+        .isolated-content .member-roles {
+            display: flex;
+            flex: 0 1 auto;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* International list: where a row has no profile link, keep the link's space
+           so the label column stays in line with the rows that have one */
+        .isolated-content #international-grid .member-roles:last-child {
+            margin-right: 40px;
+        }
+
+        @media (max-width: 560px) {
+            .isolated-content #international-grid .member-roles:last-child {
+                margin-right: 0;
+            }
         }
 
         .isolated-content .member-meta {
@@ -445,88 +469,89 @@
 
         <h2 class="sec-title" id="organising-committee">Organising Committee</h2>
 
-        <!-- One .member per person. Optional role: <span class="badge">…</span> after the name. -->
+        <!-- Heads of the two organising institutions first, then one .sec-heading + .member-list
+             per institution. One .member per person. Optional roles: a .member-roles div of
+             <span class="badge">…</span> after .member-text. Under a .sec-heading, leave out
+             .member-meta: the heading names the place. -->
+        <div class="panel member-list" id="heads-grid">
+            <div class="member">
+                <div class="member-text">
+                    <span class="member-name">Prof. Dr. Hüseyin Bilgin</span>
+                    <span class="member-meta"><strong>EPOKA University</strong></span>
+                </div>
+                <div class="member-roles"><span class="badge">Rector</span></div>
+            </div>
+            <div class="member">
+                <div class="member-text">
+                    <span class="member-name">Acad. Skënder Gjinushi</span>
+                    <span class="member-meta"><strong>Academy of Sciences of Albania</strong></span>
+                </div>
+                <div class="member-roles"><span class="badge">President</span></div>
+            </div>
+        </div>
+
+        <h3 class="sec-heading" id="committee-epoka">Department of Civil Engineering, EPOKA University</h3>
         <div class="panel member-list" id="local-grid">
             <div class="member">
                 <div class="member-text">
-                    <span class="member-name">Dr. Julinda Keçi</span><span class="badge">Head of Department</span>
-                    <span class="member-meta">Department of Civil Engineering · <strong>EPOKA University</strong></span>
+                    <span class="member-name">Dr. Julinda Keçi</span>
                 </div>
-                <a class="member-link" href="https://orcid.org/0000-0003-4273-0979" target="_blank"
-                    rel="noopener noreferrer" title="View profile"
-                    aria-label="View profile of Dr. Julinda Keçi (opens in a new tab)"><svg class="icon"
-                        viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" /></svg></a>
+                <div class="member-roles"><span class="badge">Head of Department</span></div>
             </div>
             <div class="member">
                 <div class="member-text">
-                    <span class="member-name">Dr. Marsed Leti</span><span class="badge">Chair</span>
-                    <span class="member-meta">Department of Civil Engineering · <strong>EPOKA University</strong></span>
+                    <span class="member-name">Dr. Marsed Leti</span>
                 </div>
-                <a class="member-link" href="https://orcid.org/0000-0002-9965-3487" target="_blank"
-                    rel="noopener noreferrer" title="View profile"
-                    aria-label="View profile of Dr. Marsed Leti (opens in a new tab)"><svg class="icon"
-                        viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" /></svg></a>
+                <div class="member-roles"><span class="badge">Chair</span></div>
             </div>
             <div class="member">
                 <div class="member-text">
-                    <span class="member-name">Dr. Anila Xhahysa</span><span
-                        class="badge">Co-Chair</span>
-                    <span class="member-meta">Department of Civil Engineering · <strong>EPOKA University</strong></span>
+                    <span class="member-name">Dr. Anila Xhahysa</span>
                 </div>
-                <a class="member-link" href="https://scholar.google.com/citations?user=98jo_9cAAAAJ" target="_blank"
-                    rel="noopener noreferrer" title="View profile"
-                    aria-label="View profile of Dr. Anila Xhahysa (opens in a new tab)"><svg class="icon"
-                        viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" /></svg></a>
+                <div class="member-roles"><span class="badge">Co-Chair</span></div>
             </div>
             <div class="member">
                 <div class="member-text">
                     <span class="member-name">Prof. Dr. Ahmet Öztaş</span>
-                    <span class="member-meta">Department of Civil Engineering · <strong>EPOKA University</strong></span>
                 </div>
-                <a class="member-link" href="https://orcid.org/0000-0001-5115-215X" target="_blank"
-                    rel="noopener noreferrer" title="View profile"
-                    aria-label="View profile of Prof. Dr. Ahmet Öztaş (opens in a new tab)"><svg class="icon"
-                        viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" /></svg></a>
-            </div>
-            <div class="member">
-                <div class="member-text">
-                    <span class="member-name">Prof. Dr. Hüseyin Bilgin</span>
-                    <span class="member-meta">Department of Civil Engineering · <strong>EPOKA University</strong></span>
-                </div>
-                <a class="member-link" href="https://orcid.org/0000-0002-5261-3939" target="_blank"
-                    rel="noopener noreferrer" title="View profile"
-                    aria-label="View profile of Prof. Dr. Hüseyin Bilgin (opens in a new tab)"><svg class="icon"
-                        viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" /></svg></a>
             </div>
             <div class="member">
                 <div class="member-text">
                     <span class="member-name">Assoc. Prof. Dr. Mirjam Ndini</span>
-                    <span class="member-meta">Department of Civil Engineering · <strong>EPOKA University</strong></span>
                 </div>
-                <a class="member-link" href="https://scholar.google.com/citations?user=U-BF_3wAAAAJ" target="_blank"
-                    rel="noopener noreferrer" title="View profile"
-                    aria-label="View profile of Assoc. Prof. Dr. Mirjam Ndini (opens in a new tab)"><svg class="icon"
-                        viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" /></svg></a>
             </div>
             <div class="member">
                 <div class="member-text">
                     <span class="member-name">Dr. Armando Demaj</span>
-                    <span class="member-meta">Department of Civil Engineering · <strong>EPOKA University</strong></span>
                 </div>
-                <a class="member-link" href="https://orcid.org/0000-0001-9749-7495" target="_blank"
-                    rel="noopener noreferrer" title="View profile"
-                    aria-label="View profile of Dr. Armando Demaj (opens in a new tab)"><svg class="icon"
-                        viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" /></svg></a>
             </div>
             <div class="member">
                 <div class="member-text">
-                    <span class="member-name">Bredli Plaku</span><span class="badge">Secretariat</span>
-                    <span class="member-meta">Department of Civil Engineering · <strong>EPOKA University</strong></span>
+                    <span class="member-name">Bredli Plaku</span>
                 </div>
-                <a class="member-link" href="https://orcid.org/0009-0001-3147-3340" target="_blank"
-                    rel="noopener noreferrer" title="View profile"
-                    aria-label="View profile of Bredli Plaku (opens in a new tab)"><svg class="icon"
-                        viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" /></svg></a>
+                <div class="member-roles"><span class="badge">Secretariat</span></div>
+            </div>
+        </div>
+
+        <h3 class="sec-heading" id="committee-academy">Research Unit for Geosciences and Geoengineering, Academy of
+            Sciences of Albania</h3>
+        <div class="panel member-list" id="academy-grid">
+            <div class="member">
+                <div class="member-text">
+                    <span class="member-name">Acad. Assoc. Rrapo Ormëni</span>
+                </div>
+                <div class="member-roles"><span class="badge">Head of Unit</span><span class="badge">Co-Chair</span></div>
+            </div>
+            <div class="member">
+                <div class="member-text">
+                    <span class="member-name">Acad. Neki Frashëri</span>
+                </div>
+            </div>
+            <div class="member">
+                <div class="member-text">
+                    <span class="member-name">Eljora Sema</span>
+                </div>
+                <div class="member-roles"><span class="badge">Secretariat</span></div>
             </div>
         </div>
 
@@ -637,7 +662,6 @@
 
                     const text = el('div', 'member-text');
                     text.appendChild(el('span', 'member-name', name));
-                    if (position) text.appendChild(el('span', 'badge', position));
 
                     if (institution || country) {
                         const meta = el('span', 'member-meta');
@@ -647,6 +671,12 @@
                         text.appendChild(meta);
                     }
                     member.appendChild(text);
+
+                    if (position) {
+                        const roles = el('div', 'member-roles');
+                        roles.appendChild(el('span', 'badge', position));
+                        member.appendChild(roles);
+                    }
 
                     if (link) member.appendChild(linkIcon(link, name));
                     return member;

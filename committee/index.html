@@ -69,6 +69,18 @@
             letter-spacing: 0.5px;
         }
 
+        /* Role labels: their own line under the name, so they always line up */
+        .member-roles {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+
+        .member-roles .member-position {
+            white-space: nowrap;
+        }
+
         .member-affiliation {
             color: var(--text-muted);
             font-size: 0.9rem;
@@ -87,6 +99,27 @@
         .committee-section-title {
             text-align: left;
             margin-bottom: 30px;
+        }
+
+        /* Organising Committee: one ruled heading per institution */
+        .committee-group-title {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 0 0 20px;
+            color: var(--primary-dark);
+            font-size: 1.05rem;
+            font-weight: 700;
+            line-height: 1.35;
+            text-align: left;
+        }
+
+        .committee-group-title::after {
+            content: "";
+            flex: 1;
+            min-width: 40px;
+            height: 1px;
+            background: var(--border);
         }
 
         /* Search & Loading Features */
@@ -278,131 +311,104 @@
                                     class="section-subheading">Committee</span></h2>
                             <div class="section-divider"></div>
                         </div>
-                        <div class="committee-grid" id="local-grid">
-                            <!-- Local Committee Members -->
-                            <div class="member-card has-link">
-                                <div class="member-info-container">
-                                    <div class="member-name">Dr. Julinda Keçi<span class="member-position">Head of
-                                            Department</span></div>
-                                    <div class="member-affiliation">Department of Civil Engineering</div>
-                                    <div class="member-country">EPOKA University</div>
-                                </div>
-                                <a href="https://eis.epoka.edu.al/cv/fullcv/95" target="_blank" rel="noopener noreferrer" class="member-link"
-                                    title="View Profile">
-                                    <svg viewBox="0 0 24 24">
-                                        <path
-                                            d="M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z" />
-                                    </svg>
-                                </a>
-                            </div>
-
-                            <div class="member-card has-link">
-                                <div class="member-info-container">
-                                    <div class="member-name">Dr. Marsed Leti<span class="member-position">Chair</span>
-                                    </div>
-                                    <div class="member-affiliation">Department of Civil Engineering</div>
-                                    <div class="member-country">EPOKA University</div>
-                                </div>
-                                <a href="https://www.marsedleti.com/" target="_blank" rel="noopener noreferrer" class="member-link"
-                                    title="View Profile">
-                                    <svg viewBox="0 0 24 24">
-                                        <path
-                                            d="M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z" />
-                                    </svg>
-                                </a>
-                            </div>
-
-                            <div class="member-card has-link">
-                                <div class="member-info-container">
-                                    <div class="member-name">Dr. Anila Xhahysa<span
-                                            class="member-position">Co-Chair</span></div>
-                                    <div class="member-affiliation">Department of Civil Engineering</div>
-                                    <div class="member-country">EPOKA University</div>
-                                </div>
-                                <a href="https://eis.epoka.edu.al/cv/fullcv/719" target="_blank" rel="noopener noreferrer" class="member-link"
-                                    title="View Profile">
-                                    <svg viewBox="0 0 24 24">
-                                        <path
-                                            d="M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z" />
-                                    </svg>
-                                </a>
-                            </div>
-
-                            <div class="member-card has-link">
-                                <div class="member-info-container">
-                                    <div class="member-name">Prof. Dr. Ahmet Öztaş</div>
-                                    <div class="member-affiliation">Department of Civil Engineering</div>
-                                    <div class="member-country">EPOKA University</div>
-                                </div>
-                                <a href="https://eis.epoka.edu.al/cv/fullcv/157" target="_blank" rel="noopener noreferrer" class="member-link"
-                                    title="View Profile">
-                                    <svg viewBox="0 0 24 24">
-                                        <path
-                                            d="M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z" />
-                                    </svg>
-                                </a>
-                            </div>
-
-                            <div class="member-card has-link">
+                        <!-- Heads of the two organising institutions first, then one titled
+                             .committee-group per institution. Under a group title, leave out the
+                             affiliation lines: the title already names the institution. -->
+                        <div class="committee-group">
+                        <div class="committee-grid" id="heads-grid">
+                            <div class="member-card">
                                 <div class="member-info-container">
                                     <div class="member-name">Prof. Dr. Hüseyin Bilgin</div>
-                                    <div class="member-affiliation">Department of Civil Engineering</div>
+                                    <div class="member-roles"><span class="member-position">Rector</span></div>
                                     <div class="member-country">EPOKA University</div>
                                 </div>
-                                <a href="http://www.huseyinbilgin.com/" target="_blank" rel="noopener noreferrer" class="member-link"
-                                    title="View Profile">
-                                    <svg viewBox="0 0 24 24">
-                                        <path
-                                            d="M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z" />
-                                    </svg>
-                                </a>
                             </div>
 
-                            <div class="member-card has-link">
+                            <div class="member-card">
+                                <div class="member-info-container">
+                                    <div class="member-name">Acad. Skënder Gjinushi</div>
+                                    <div class="member-roles"><span class="member-position">President</span></div>
+                                    <div class="member-country">Academy of Sciences of Albania</div>
+                                </div>
+                            </div>
+                        </div>
+                        </div>
+
+                        <div class="committee-group">
+                        <h3 class="committee-group-title">Department of Civil Engineering, EPOKA University</h3>
+                        <div class="committee-grid" id="local-grid">
+                            <div class="member-card">
+                                <div class="member-info-container">
+                                    <div class="member-name">Dr. Julinda Keçi</div>
+                                    <div class="member-roles"><span class="member-position">Head of Department</span></div>
+                                </div>
+                            </div>
+
+                            <div class="member-card">
+                                <div class="member-info-container">
+                                    <div class="member-name">Dr. Marsed Leti</div>
+                                    <div class="member-roles"><span class="member-position">Chair</span></div>
+                                </div>
+                            </div>
+
+                            <div class="member-card">
+                                <div class="member-info-container">
+                                    <div class="member-name">Dr. Anila Xhahysa</div>
+                                    <div class="member-roles"><span class="member-position">Co-Chair</span></div>
+                                </div>
+                            </div>
+
+                            <div class="member-card">
+                                <div class="member-info-container">
+                                    <div class="member-name">Prof. Dr. Ahmet Öztaş</div>
+                                </div>
+                            </div>
+
+                            <div class="member-card">
                                 <div class="member-info-container">
                                     <div class="member-name">Assoc. Prof. Dr. Mirjam Ndini</div>
-                                    <div class="member-affiliation">Department of Civil Engineering</div>
-                                    <div class="member-country">EPOKA University</div>
                                 </div>
-                                <a href="https://eis.epoka.edu.al/cv/fullcv/93" target="_blank" rel="noopener noreferrer" class="member-link"
-                                    title="View Profile">
-                                    <svg viewBox="0 0 24 24">
-                                        <path
-                                            d="M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z" />
-                                    </svg>
-                                </a>
                             </div>
 
-                            <div class="member-card has-link">
+                            <div class="member-card">
                                 <div class="member-info-container">
                                     <div class="member-name">Dr. Armando Demaj</div>
-                                    <div class="member-affiliation">Department of Civil Engineering</div>
-                                    <div class="member-country">EPOKA University</div>
                                 </div>
-                                <a href="https://eis.epoka.edu.al/cv/fullcv/19" target="_blank" rel="noopener noreferrer" class="member-link"
-                                    title="View Profile">
-                                    <svg viewBox="0 0 24 24">
-                                        <path
-                                            d="M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z" />
-                                    </svg>
-                                </a>
                             </div>
 
-                            <div class="member-card has-link">
+                            <div class="member-card">
                                 <div class="member-info-container">
-                                    <div class="member-name">Bredli Plaku<span
-                                            class="member-position">Secretariat</span></div>
-                                    <div class="member-affiliation">Department of Civil Engineering</div>
-                                    <div class="member-country">EPOKA University</div>
+                                    <div class="member-name">Bredli Plaku</div>
+                                    <div class="member-roles"><span class="member-position">Secretariat</span></div>
                                 </div>
-                                <a href="https://bredliplaku.com/" target="_blank" rel="noopener noreferrer" class="member-link"
-                                    title="View Profile">
-                                    <svg viewBox="0 0 24 24">
-                                        <path
-                                            d="M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z" />
-                                    </svg>
-                                </a>
                             </div>
+                        </div>
+                        </div>
+
+                        <div class="committee-group">
+                        <h3 class="committee-group-title">Research Unit for Geosciences and Geoengineering, Academy of
+                            Sciences of Albania</h3>
+                        <div class="committee-grid" id="academy-grid">
+                            <div class="member-card">
+                                <div class="member-info-container">
+                                    <div class="member-name">Acad. Assoc. Rrapo Ormëni</div>
+                                    <div class="member-roles"><span class="member-position">Head of Unit</span><span class="member-position">Co-Chair</span></div>
+                                </div>
+                            </div>
+
+                            <div class="member-card">
+                                <div class="member-info-container">
+                                    <div class="member-name">Acad. Neki Frashëri</div>
+                                </div>
+                            </div>
+
+                            <div class="member-card">
+                                <div class="member-info-container">
+                                    <div class="member-name">Eljora Sema</div>
+                                    <div class="member-roles"><span class="member-position">Secretariat</span></div>
+                                </div>
+                            </div>
+                        </div>
                         </div>
                     </div>
 
@@ -441,7 +447,6 @@
             const CACHE_KEY = 'committee_data_cache';
             const CACHE_TTL = 3600000; // 1 hour
 
-            const localGrid = document.getElementById('local-grid');
             const internationalGrid = document.getElementById('international-grid');
             const localSection = document.getElementById('local-section');
             const internationalSection = document.getElementById('international-section');
@@ -531,7 +536,7 @@
 
                 const acadTitle = (item['Academic Title'] || item['Title'] || '').trim();
                 const fullName = item['Full Name'] || '';
-                const position = item['Position'] ? `<span class="member-position">${item['Position']}</span>` : '';
+                const position = item['Position'] ? `<div class="member-roles"><span class="member-position">${item['Position']}</span></div>` : '';
                 const institution = item['Institution'] || '';
                 const country = item['Country'] || '';
                 const link = (item['Link'] || '').trim();
@@ -552,7 +557,8 @@
 
                 cardHTML += `
                     <div class="member-info-container">
-                        <div class="member-name">${acadTitle}${titleSpacing}${fullName}${position}</div>
+                        <div class="member-name">${acadTitle}${titleSpacing}${fullName}</div>
+                        ${position}
                         <div class="member-affiliation">${institution}</div>
                         <div class="member-country">${country}</div>
                     </div>
@@ -586,12 +592,14 @@
                     }
                 });
 
-                // Hide empty sections
-                [localGrid, internationalGrid].forEach(grid => {
-                    const section = grid.parentElement;
-                    const hasVisible = Array.from(grid.children).some(child => child.style.display !== 'none');
-                    section.style.display = hasVisible ? 'block' : 'none';
+                // Hide empty groups and sections
+                const hasVisible = grid => Array.from(grid.children).some(child => child.style.display !== 'none');
+                document.querySelectorAll('.committee-group').forEach(group => {
+                    group.style.display = hasVisible(group.querySelector('.committee-grid')) ? '' : 'none';
                 });
+                const localVisible = Array.from(localSection.querySelectorAll('.committee-grid')).some(hasVisible);
+                localSection.style.display = localVisible ? 'block' : 'none';
+                internationalSection.style.display = hasVisible(internationalGrid) ? 'block' : 'none';
             });
 
             fetchData();
