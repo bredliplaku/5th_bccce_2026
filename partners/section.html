@@ -307,17 +307,22 @@
         }
 
         /* ── Partnership ─────────────────────────────────────────────── */
+        /* One column: icon on the left, title and text beside it. */
         .isolated-content .reasons {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
+            grid-template-columns: 1fr;
+            gap: 10px;
             list-style: none;
         }
 
         .isolated-content .reason {
+            display: grid;
+            grid-template-columns: 36px 1fr;
+            column-gap: 14px;
+            align-items: start;
             padding: 14px;
             border: 1px solid var(--rule);
-            border-top: 3px solid var(--brand);
+            border-left: 3px solid var(--brand);
             border-radius: 3px;
             background: #FFFFFF;
         }
@@ -326,9 +331,9 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            grid-row: span 2;
             width: 36px;
             height: 36px;
-            margin-bottom: 10px;
             border-radius: 2px;
             background: var(--brand-tint);
             color: var(--brand);
@@ -354,12 +359,6 @@
 
         .isolated-content .partner-cta {
             margin-top: 16px;
-        }
-
-        @media (max-width: 480px) {
-            .isolated-content .reasons {
-                grid-template-columns: 1fr;
-            }
         }
     </style>
 </head>
