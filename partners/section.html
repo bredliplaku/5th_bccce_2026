@@ -4,24 +4,28 @@
 <head>
     <meta charset="UTF-8">
     <style>
-        /* CSS Robustness Overrides */
-        :root {
-            --primary: #00539F;
-            --primary-dark: #003B73;
-            --primary-light: #EBF3FA;
-            --accent: #FFB81C;
-            --text-main: #1A1A1A;
-            --text-muted: #666666;
-            --bg-main: #F8FAFC;
-            --bg-white: #FFFFFF;
-            --border: #E2E8F0;
-            --radius-sharp: 0px;
-            --radius-rough: 2px;
-            --shadow-subtle: 0 2px 4px rgba(0, 0, 0, 0.05);
-            --transition: all 0.2s ease-in-out;
+        /* ── BCCCE section base ───────────────────────────────────────────
+           Shared by every section.html: keep the copies in step.
+           These pages are pasted into the EPOKA CMS, whose stylesheets put
+           Arial 12px #000 and float:left on every div/p/td and a red
+           underline on a:hover. Everything is scoped to .isolated-content
+           so it wins over those element rules. */
+        .isolated-content {
+            --brand: #00539F;
+            --brand-dark: #003B73;
+            --brand-tint: #EEF4FA;
+            --gold: #FFB81C;
+            --gold-tint: #FFF6DD;
+            --gold-line: #F1D58A;
+            --gold-text: #7A5B00;
+            --ink: #1B2631;
+            --text: #3A4550;
+            --muted: #66717D;
+            --rule: #D5DCE4;
+            --rule-soft: #E8EDF2;
+            --surface: #F6F8FB;
         }
 
-        /* Essential Reset for the content block */
         .isolated-content,
         .isolated-content * {
             box-sizing: border-box !important;
@@ -30,324 +34,381 @@
         }
 
         .isolated-content {
-            font-family: 'Google Sans Flex', 'Plus Jakarta Sans', sans-serif !important;
-            color: var(--text-main) !important;
-            line-height: 1.5 !important;
+            display: block !important;
+            clear: both !important;
             width: 100% !important;
             max-width: 100% !important;
-            margin: 0 auto !important;
-            display: block !important;
-            clear: both !important;
+            min-width: 0 !important;
             overflow: hidden !important;
-            /* Force layout containment */
-            padding: 15px 20px !important;
-            background: var(--bg-white) !important;
+            padding: 12px 0 !important;
+            background: #FFFFFF !important;
+            font-family: Arial, Helvetica, sans-serif !important;  /* the CMS's own font */
+            font-size: 14px !important;
+            line-height: 1.6 !important;
+            color: var(--text) !important;
             text-align: left !important;
-        }
-
-        .isolated-content h1,
-        .isolated-content h2,
-        .isolated-content h3 {
-            color: var(--primary-dark) !important;
-            font-weight: 700 !important;
-            line-height: 1.1 !important;
-            margin: 0 0 12px 0 !important;
-            display: block !important;
-            width: 100% !important;
-            clear: both !important;
-        }
-
-        .isolated-content p {
-            margin: 0 0 12px 0 !important;
-            text-align: justify !important;
-            font-size: 0.95rem !important;
-            word-wrap: break-word !important;
-            overflow-wrap: break-word !important;
-            display: block !important;
-            width: 100% !important;
-        }
-
-        /* Page Hero Styles (Centered Blue Bar) */
-        .page-hero-mini {
-            background: var(--primary) !important;
-            color: white !important;
-            padding: 10px 20px !important;
-            border-radius: var(--radius-rough) !important;
-            font-size: 0.85rem !important;
-            font-weight: 700 !important;
-            margin-bottom: 5px !important;
-            display: block !important;
-            text-align: center !important;
-            text-transform: uppercase !important;
-            letter-spacing: 3px !important;
-            user-select: none !important;
-            width: 100% !important;
-        }
-
-        .page-hero-mini h1 {
-            font-size: 0.85rem !important;
-            margin: 0 !important;
-            color: white !important;
-            text-align: center !important;
-            display: block !important;
-        }
-
-        .page-hero-mini h1 span {
-            color: white !important;
-        }
-
-        .page-hero-mini p {
-            display: none !important;
-            /* Hide subtext to keep it compact like topics */
-        }
-
-        /* Centered Action Button Top Stack Piece */
-        .top-action {
-            display: block !important;
-            width: 100% !important;
-            text-align: center !important;
-            margin: 0 0 32px 0 !important;
-            clear: both !important;
-        }
-
-        .action-button {
-            display: inline-flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            gap: 10px !important;
-            background: var(--primary) !important;
-            color: white !important;
-            padding: 12px 24px !important;
-            border-radius: var(--radius-rough) !important;
-            font-weight: 600 !important;
-            font-size: 1rem !important;
-            box-shadow: var(--shadow-subtle) !important;
-            transition: var(--transition) !important;
-            cursor: pointer !important;
-            text-decoration: none !important;
-            border: 1px solid var(--primary-dark) !important;
-        }
-
-        .action-button:hover {
-            background: var(--primary-dark) !important;
-            border-radius: var(--radius-rough) !important;
-        }
-
-        .action-button svg {
-            width: 18px !important;
-            height: 18px !important;
-            fill: currentColor !important;
-            display: inline-block !important;
-        }
-
-        /* Section Headings */
-        .section-heading-container {
-            display: block !important;
-            width: 100% !important;
-            text-align: center !important;
-            clear: both !important;
-            margin-top: 20px !important;
-        }
-
-        .section-heading {
-            font-size: 1.5rem !important;
-            text-align: center !important;
-        }
-
-        .section-subheading {
-            color: #D4A200 !important;
-        }
-
-        .section-divider {
-            width: 50px !important;
-            height: 3px !important;
-            background: var(--primary) !important;
-            border-radius: 0 !important;
-            margin: 10px auto 24px auto !important;
-            display: block !important;
-        }
-
-        /* Why Content List-Group */
-        .why-container-flex {
-            display: grid !important;
-            grid-template-columns: 1fr !important;
-            gap: 3px !important;
-            width: 100% !important;
-            margin-top: 10px !important;
-        }
-
-        .why-card {
-            background: var(--bg-white) !important;
-            padding: 14px 18px 14px 22px !important;
-            border: 1px solid var(--border) !important;
-            display: flex !important;
-            flex-direction: row !important;
-            align-items: center !important;
-            gap: 16px !important;
-            text-align: left !important;
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
-            position: relative !important;
-            border-radius: 0 !important;
-            width: 100% !important;
-            box-sizing: border-box !important;
-            overflow: hidden !important;
-        }
-
-        .why-card::before {
-            content: "" !important;
-            position: absolute !important;
-            left: 0 !important;
-            top: 12px !important;
-            bottom: 12px !important;
-            width: 4px !important;
-            background: var(--primary) !important;
-            border-radius: 0 4px 4px 0 !important;
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
-        }
-
-        .why-card:first-child {
-            border-top-left-radius: 8px !important;
-            border-top-right-radius: 8px !important;
-        }
-
-        .why-card:last-child {
-            border-bottom-left-radius: 8px !important;
-            border-bottom-right-radius: 8px !important;
-        }
-
-        .why-card:hover {
-            z-index: 10 !important;
-            border-radius: 12px !important;
-            background: #FAFBFF !important;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05) !important;
             cursor: default;
         }
 
-        .why-card .card-icon {
-            width: 32px !important;
-            height: 32px !important;
-            background: var(--primary-light) !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            flex-shrink: 0 !important;
-            color: var(--primary) !important;
-            border-radius: 6px !important;
+        /* Buttons and inputs don't inherit the page font by default. */
+        .isolated-content button,
+        .isolated-content input {
+            font-family: inherit;
         }
 
-        .why-card .card-icon svg {
-            width: 18px !important;
-            height: 18px !important;
-            fill: currentColor !important;
+        /* Undo the CMS element rules (size, colour, float, fixed width). */
+        .isolated-content div,
+        .isolated-content p,
+        .isolated-content td,
+        .isolated-content th,
+        .isolated-content li {
+            float: none;
+            width: auto;
+            font-size: inherit;
+            line-height: inherit;
+            color: inherit;
         }
 
-        .card-content {
-            flex: 1 !important;
+        .isolated-content div,
+        .isolated-content td {
+            font-weight: inherit;
         }
 
-        .why-card h3 {
-            font-size: 0.85rem !important;
-            font-weight: 700 !important;
-            margin-bottom: 2px !important;
-            color: var(--primary-dark) !important;
-            text-transform: none !important;
-            letter-spacing: normal !important;
+        .isolated-content a {
+            color: var(--brand);
+            text-decoration: none;
+            cursor: pointer;
         }
 
-        .why-card p {
-            font-size: 0.75rem !important;
-            color: var(--text-muted) !important;
-            margin: 0 !important;
-            line-height: 1.4 !important;
-            text-align: left !important;
+        .isolated-content a:hover {
+            color: var(--brand-dark);
+            text-decoration: underline;
         }
 
-        /* Compatibility Helpers */
-        .isolated-content * {
-            max-width: 100% !important;
-            /* Global safety! */
+        .isolated-content button {
+            cursor: pointer;
         }
 
-        /* Casing fixes for CMS Lowercasing */
-        svg {
-            vertical-align: middle !important;
+        .isolated-content input {
+            cursor: text;
+        }
+
+        .isolated-content a:focus-visible,
+        .isolated-content button:focus-visible,
+        .isolated-content input:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 2px;
+        }
+
+        .isolated-content svg.icon {
+            display: inline-block;
+            flex-shrink: 0;
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+            vertical-align: middle;
+        }
+
+        /* Printing: drop interactive controls, keep blocks whole. */
+        @media print {
+            .isolated-content .filter-box,
+            .isolated-content .copy-btn,
+            .isolated-content .dir-btn,
+            .isolated-content .copy-toast,
+            .isolated-content .member-link {
+                display: none !important;
+            }
+
+            .isolated-content .panel,
+            .isolated-content .topic,
+            .isolated-content .member,
+            .isolated-content .reason {
+                break-inside: avoid;
+            }
+        }
+
+        /* Section title: EPOKA-blue bar with a gold rule. Not selectable. */
+        .isolated-content .sec-title {
+            display: block;
+            margin: 0 0 16px;
+            padding: 10px 14px 9px;
+            border-bottom: 3px solid var(--gold);
+            background: var(--brand);
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.35;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        /* Sub-heading followed by a thin rule to the right. */
+        .isolated-content .sec-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 26px 0 12px;
+            color: var(--brand-dark);
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.35;
+        }
+
+        .isolated-content .sec-heading::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--rule);
+        }
+
+        .isolated-content .lead {
+            margin: 0 0 18px;
+            text-align: justify;
+            hyphens: auto;
+            -webkit-hyphens: auto;
+        }
+
+        /* Panel: framed block with a tinted header. */
+        .isolated-content .panel {
+            border: 1px solid var(--rule);
+            border-radius: 3px;
+            background: #FFFFFF;
+            overflow: hidden;
+        }
+
+        .isolated-content .panel + .panel {
+            margin-top: 12px;
+        }
+
+        .isolated-content .panel-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--rule);
+            background: var(--surface);
+            color: var(--brand-dark);
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.35;
+        }
+
+        .isolated-content .panel-head .icon {
+            color: var(--brand);
+        }
+
+        .isolated-content .panel-body {
+            padding: 14px;
+        }
+
+        /* Small gold label, e.g. a committee role. */
+        .isolated-content .badge {
+            display: inline-block;
+            padding: 0 7px;
+            border: 1px solid var(--gold-line);
+            border-radius: 2px;
+            background: var(--gold-tint);
+            color: var(--gold-text);
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 18px;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            vertical-align: middle;
+        }
+
+        .isolated-content .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 15px;
+            border: 1px solid var(--brand);
+            border-radius: 3px;
+            background: var(--brand);
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.4;
+            text-decoration: none;
+        }
+
+        .isolated-content .btn .icon {
+            width: 16px;
+            height: 16px;
+        }
+
+        .isolated-content .btn:hover {
+            border-color: var(--brand-dark);
+            background: var(--brand-dark);
+            color: #FFFFFF;
+            text-decoration: none;
+        }
+
+        .isolated-content .btn-outline {
+            background: #FFFFFF;
+            color: var(--brand);
+        }
+
+        .isolated-content .btn-outline:hover {
+            border-color: var(--brand-dark);
+            background: var(--brand-tint);
+            color: var(--brand-dark);
+        }
+
+        .isolated-content .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* Notice box */
+        .isolated-content .note {
+            padding: 10px 12px;
+            border-left: 3px solid var(--brand);
+            background: var(--brand-tint);
+            font-size: 13px;
+        }
+
+        .isolated-content .note + .note {
+            margin-top: 8px;
+        }
+
+        .isolated-content .note strong {
+            color: var(--ink);
+        }
+
+        .isolated-content .note-gold {
+            border-left-color: var(--gold);
+            background: var(--gold-tint);
+        }
+
+        /* Bulleted list with square brand bullets */
+        .isolated-content .list {
+            margin: 0 0 0 18px;
+            list-style: square;
+        }
+
+        .isolated-content .list li {
+            margin-bottom: 4px;
+            padding-left: 2px;
+        }
+
+        .isolated-content .list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .isolated-content .list li::marker {
+            color: var(--brand);
+        }
+
+        /* ── Partnership ─────────────────────────────────────────────── */
+        .isolated-content .reasons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            list-style: none;
+        }
+
+        .isolated-content .reason {
+            padding: 14px;
+            border: 1px solid var(--rule);
+            border-top: 3px solid var(--brand);
+            border-radius: 3px;
+            background: #FFFFFF;
+        }
+
+        .isolated-content .reason-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            margin-bottom: 10px;
+            border-radius: 2px;
+            background: var(--brand-tint);
+            color: var(--brand);
+        }
+
+        .isolated-content .reason-icon .icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        .isolated-content .reason h3 {
+            margin: 0 0 4px;
+            color: var(--brand-dark);
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .isolated-content .reason p {
+            font-size: 13.5px;
+            line-height: 1.55;
+        }
+
+        .isolated-content .partner-cta {
+            margin-top: 16px;
+        }
+
+        @media (max-width: 480px) {
+            .isolated-content .reasons {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap"
-        rel="stylesheet">
 </head>
 
 <body>
 
-    <div class="isolated-content">
-        <!-- Hero Header Stack Piece -->
-        <header class="page-hero-mini">
-            <h1>Why Partner <span>with us?</span></h1>
-            <p>Join our growing network of prestigious academic and industry partners.</p>
-        </header>
+    <div class="isolated-content" lang="en">
+        <h2 class="sec-title">Why Partner with Us?</h2>
 
-        <!-- Top Action Stack Piece -->
-        <!-- <div class="top-action">
-        <a href="mailto:bccce@epoka.edu.al" class="action-button">
-            <svg viewbox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
-            Propose a Partnership
-        </a>
-    </div>  -->
+        <!-- Optional intro, currently hidden:
+        <p class="lead">Join our growing network of prestigious academic and industry partners.</p> -->
 
-        <!-- Main Content Stack Piece -->
-        <section class="why-partner-section">
-            <div class="why-container-flex">
-                <div class="why-card">
-                    <div class="card-icon">
-                        <svg viewbox="0 0 24 24">
-                            <path
-                                d="M7 11h2v2H7v-2m14-5v14c0 1.1-.9 2-2 2H5c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2h14c1.1 0 2 .9 2 2m-2 0H5v14h14V6m-7 5h2v2h-2v-2m4 0h2v2h-2v-2m-8 4h2v2H7v-2m4 0h2v2h-2v-2m4 0h2v2h-2v-2" />
-                        </svg>
-                    </div>
-                    <div class="card-content">
-                        <h3>Strategic Collaboration</h3>
-                        <p>Forge meaningful relationships with leading academic institutions across the Balkans.</p>
-                    </div>
-                </div>
-                <div class="why-card">
-                    <div class="card-icon">
-                        <svg viewbox="0 0 24 24">
-                            <path
-                                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z" />
-                        </svg>
-                    </div>
-                    <div class="card-content">
-                        <h3>Showcase Innovation</h3>
-                        <p>Present your institution's latest research to a targeted audience of specialists.</p>
-                    </div>
-                </div>
-                <div class="why-card">
-                    <div class="card-icon">
-                        <svg viewbox="0 0 24 24">
-                            <path
-                                d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
-                        </svg>
-                    </div>
-                    <div class="card-content">
-                        <h3>Connect with Talent</h3>
-                        <p>Engage directly with post-graduate students and professionals in civil engineering.</p>
-                    </div>
-                </div>
-                <div class="why-card">
-                    <div class="card-icon">
-                        <svg viewbox="0 0 24 24">
-                            <path
-                                d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0-8c2.76 0 5 2.24 5 5s-2.24 5-5 5-5-2.24-5-5 2.24-5 5-5zm0-2C6.48 5 2 9.48 2 15s4.48 10 10 10 10-4.48 10-10S17.52 5 12 5zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z" />
-                        </svg>
-                    </div>
-                    <div class="card-content">
-                        <h3>Institutional Prestige</h3>
-                        <p>Align your brand with the 5th BCCCE, demonstrating commitment to global academic standards.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
+        <ul class="reasons">
+            <li class="reason">
+                <span class="reason-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
+                    </svg></span>
+                <h3>Strategic Collaboration</h3>
+                <p>Forge meaningful relationships with leading academic institutions across the Balkans.</p>
+            </li>
+            <li class="reason">
+                <span class="reason-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z" />
+                    </svg></span>
+                <h3>Showcase Innovation</h3>
+                <p>Present your institution's latest research to a targeted audience of specialists.</p>
+            </li>
+            <li class="reason">
+                <span class="reason-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z" />
+                    </svg></span>
+                <h3>Connect with Talent</h3>
+                <p>Engage directly with post-graduate students and professionals in civil engineering.</p>
+            </li>
+            <li class="reason">
+                <span class="reason-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zm-4.5-9L2 6v2h19V6l-9.5-5z" />
+                    </svg></span>
+                <h3>Institutional Prestige</h3>
+                <p>Align your brand with the 5th BCCCE, demonstrating commitment to global academic standards.</p>
+            </li>
+        </ul>
+
+        <!-- Optional call to action:
+        <div class="partner-cta">
+            <a href="mailto:bccce@epoka.edu.al" class="btn">Propose a Partnership</a>
+        </div> -->
     </div>
 
 </body>

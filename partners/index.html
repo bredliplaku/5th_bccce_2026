@@ -20,6 +20,72 @@
             padding: 60px 0 80px;
             text-align: center;
         }
+
+        /* Organiser + co-organiser */
+        .organisers-section {
+            margin-bottom: 72px;
+        }
+
+        .organisers-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        .organiser-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            padding: 32px 24px;
+            background: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            text-decoration: none;
+            color: var(--text-main);
+            transition: var(--transition);
+        }
+
+        .organiser-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .organiser-card img {
+            height: 72px;
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
+        }
+
+        .organiser-card strong {
+            font-size: 1.05rem;
+            color: var(--primary-dark);
+        }
+
+        .organiser-card span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .organiser-card .organiser-role {
+            font-style: normal;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            .organisers-grid {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 
@@ -46,6 +112,25 @@
     <!-- Page Content -->
     <main class="page-content">
         <div class="container animate-in-delay">
+            <section class="organisers-section">
+                <h2 class="section-heading">Conference <span class="section-subheading">Organisers</span></h2>
+                <div class="section-divider"></div>
+                <div class="organisers-grid">
+                    <a href="https://ce.epoka.edu.al/" target="_blank" rel="noopener noreferrer" class="organiser-card">
+                        <em class="organiser-role">Organiser</em>
+                        <img src="../miscellaneous/CE_Logo.png" alt="">
+                        <strong>Department of Civil Engineering</strong>
+                        <span>EPOKA University, Tirana</span>
+                    </a>
+                    <a href="https://akad.gov.al/en/" target="_blank" rel="noopener noreferrer" class="organiser-card">
+                        <em class="organiser-role">Co-organiser</em>
+                        <img src="../miscellaneous/ASH_logo.png" alt="">
+                        <strong>Academy of Sciences of Albania</strong>
+                        <span>Tirana</span>
+                    </a>
+                </div>
+            </section>
+
             <section class="why-partner-section">
                 <h2 class="section-heading">Why Partner <span class="section-subheading">with BCCCE?</span></h2>
                 <div class="section-divider"></div>

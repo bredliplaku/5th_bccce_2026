@@ -4,19 +4,26 @@
 <head>
     <meta charset="UTF-8">
     <style>
-        /* CSS Robustness & Isolation Overrides */
-        :root {
-            --primary: #00539F;
-            --primary-dark: #003B73;
-            --primary-light: #EBF3FA;
-            --accent: #FFB81C;
-            --text-main: #1A1A1A;
-            --text-muted: #666666;
-            --bg-white: #FFFFFF;
-            --border: #E2E8F0;
-            --radius-rough: 2px;
-            --shadow-subtle: 0 4px 12px rgba(0, 0, 0, 0.05);
-            --transition: all 0.2s ease-in-out;
+        /* ── BCCCE section base ───────────────────────────────────────────
+           Shared by every section.html: keep the copies in step.
+           These pages are pasted into the EPOKA CMS, whose stylesheets put
+           Arial 12px #000 and float:left on every div/p/td and a red
+           underline on a:hover. Everything is scoped to .isolated-content
+           so it wins over those element rules. */
+        .isolated-content {
+            --brand: #00539F;
+            --brand-dark: #003B73;
+            --brand-tint: #EEF4FA;
+            --gold: #FFB81C;
+            --gold-tint: #FFF6DD;
+            --gold-line: #F1D58A;
+            --gold-text: #7A5B00;
+            --ink: #1B2631;
+            --text: #3A4550;
+            --muted: #66717D;
+            --rule: #D5DCE4;
+            --rule-soft: #E8EDF2;
+            --surface: #F6F8FB;
         }
 
         .isolated-content,
@@ -27,511 +34,594 @@
         }
 
         .isolated-content {
-            font-family: 'Google Sans Flex', 'Plus Jakarta Sans', sans-serif !important;
-            color: var(--text-main) !important;
-            line-height: 1.5 !important;
+            display: block !important;
+            clear: both !important;
             width: 100% !important;
             max-width: 100% !important;
-            margin: 0 auto !important;
-            display: block !important;
-            clear: both !important;
-            padding: 15px 20px !important;
-            background: var(--bg-white) !important;
-            text-align: left !important;
-        }
-
-        /* Page Hero Styles (Centered Blue Bar) */
-        .page-hero-mini {
-            background: var(--primary) !important;
-            color: white !important;
-            padding: 10px 20px !important;
-            border-radius: var(--radius-rough) !important;
-            font-size: 0.85rem !important;
-            font-weight: 700 !important;
-            margin-bottom: 24px !important;
-            display: block !important;
-            text-align: center !important;
-            text-transform: uppercase !important;
-            letter-spacing: 3px !important;
-            user-select: none !important;
-            width: 100% !important;
-        }
-
-        .page-hero-mini h1 {
-            font-size: 0.85rem !important;
-            margin: 0 !important;
-            color: white !important;
-            text-align: center !important;
-            display: block !important;
-        }
-
-        .isolated-content p {
-            margin: 0 0 16px 0 !important;
-            text-align: left !important;
-            font-size: 0.85rem !important;
+            min-width: 0 !important;
+            overflow: hidden !important;
+            padding: 12px 0 !important;
+            background: #FFFFFF !important;
+            font-family: Arial, Helvetica, sans-serif !important;  /* the CMS's own font */
+            font-size: 14px !important;
             line-height: 1.6 !important;
-            color: var(--text-muted) !important;
+            color: var(--text) !important;
+            text-align: left !important;
+            cursor: default;
         }
 
-        /* Contact Grid Layout (Forcing Single Column) */
-        .contact-grid {
-            display: grid !important;
-            grid-template-columns: 1fr !important;
-            gap: 24px !important;
-            width: 100% !important;
-            clear: both !important;
+        /* Buttons and inputs don't inherit the page font by default. */
+        .isolated-content button,
+        .isolated-content input {
+            font-family: inherit;
         }
 
-        /* Detail List Group */
-        .details-column {
-            width: 100% !important;
-            max-width: none !important;
+        /* Undo the CMS element rules (size, colour, float, fixed width). */
+        .isolated-content div,
+        .isolated-content p,
+        .isolated-content td,
+        .isolated-content th,
+        .isolated-content li {
+            float: none;
+            width: auto;
+            font-size: inherit;
+            line-height: inherit;
+            color: inherit;
         }
 
-        .contact-list-group {
-            display: grid !important;
-            grid-template-columns: 1fr !important;
-            gap: 3px !important;
-            width: 100% !important;
+        .isolated-content div,
+        .isolated-content td {
+            font-weight: inherit;
         }
 
-        .contact-item-card {
-            background: var(--bg-white) !important;
-            padding: 14px 18px 14px 22px !important;
-            border: 1px solid var(--border) !important;
-            display: flex !important;
-            align-items: center !important;
-            gap: 16px !important;
-            width: 100% !important;
-            box-sizing: border-box !important;
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
-            position: relative !important;
-            border-radius: 0 !important;
-            overflow: hidden !important;
+        .isolated-content a {
+            color: var(--brand);
+            text-decoration: none;
+            cursor: pointer;
         }
 
-        .contact-item-card::before {
-            content: "" !important;
-            position: absolute !important;
-            left: 0 !important;
-            top: 12px !important;
-            bottom: 12px !important;
-            width: 4px !important;
-            background: var(--primary) !important;
-            border-radius: 0 4px 4px 0 !important;
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        .isolated-content a:hover {
+            color: var(--brand-dark);
+            text-decoration: underline;
         }
 
-        .contact-item-card:first-child {
-            border-top-left-radius: 12px !important;
-            border-top-right-radius: 12px !important;
+        .isolated-content button {
+            cursor: pointer;
         }
 
-        .contact-item-card:last-child {
-            border-bottom-left-radius: 12px !important;
-            border-bottom-right-radius: 12px !important;
+        .isolated-content input {
+            cursor: text;
         }
 
-        .contact-item-card:hover {
-            z-index: 10 !important;
-            border-radius: 12px !important;
-            background: #FAFBFF !important;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05) !important;
+        .isolated-content a:focus-visible,
+        .isolated-content button:focus-visible,
+        .isolated-content input:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 2px;
         }
 
-        .copy-btn {
-            margin-left: auto !important;
-            width: 32px !important;
-            height: 32px !important;
-            border: 1px solid var(--border) !important;
-            background: var(--bg-white) !important;
-            color: var(--text-muted) !important;
-            border-radius: 6px !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            cursor: pointer !important;
-            transition: all 0.2s ease !important;
-            position: relative !important;
+        .isolated-content svg.icon {
+            display: inline-block;
+            flex-shrink: 0;
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+            vertical-align: middle;
         }
 
-        .copy-btn:hover {
-            background: var(--primary) !important;
-            color: white !important;
-            border-color: var(--primary-dark) !important;
-        }
-
-        .copy-btn svg {
-            width: 16px !important;
-            height: 16px !important;
-            fill: currentColor !important;
-        }
-
-        .copy-btn.copied {
-            background: #4CAF50 !important;
-            color: white !important;
-            border-color: #388E3C !important;
-        }
-
-        .copy-btn.copied::after {
-            content: "Copied!" !important;
-            position: absolute !important;
-            top: -30px !important;
-            right: 0 !important;
-            background: #333 !important;
-            color: white !important;
-            padding: 4px 8px !important;
-            border-radius: 4px !important;
-            font-size: 0.7rem !important;
-            font-weight: 700 !important;
-            pointer-events: none !important;
-            white-space: nowrap !important;
-            opacity: 0 !important;
-            animation: fadeInOut 2s forwards !important;
-        }
-
-        @keyframes fadeInOut {
-            0% {
-                opacity: 0;
-                transform: translateY(5px);
+        /* Printing: drop interactive controls, keep blocks whole. */
+        @media print {
+            .isolated-content .filter-box,
+            .isolated-content .copy-btn,
+            .isolated-content .dir-btn,
+            .isolated-content .copy-toast,
+            .isolated-content .member-link {
+                display: none !important;
             }
 
-            20% {
-                opacity: 1;
-                transform: translateY(0);
-            }
-
-            80% {
-                opacity: 1;
-                transform: translateY(0);
-            }
-
-            100% {
-                opacity: 0;
-                transform: translateY(-5px);
+            .isolated-content .panel,
+            .isolated-content .topic,
+            .isolated-content .member,
+            .isolated-content .reason {
+                break-inside: avoid;
             }
         }
 
-        /* Global Toast Banner */
-        .toast-container {
-            position: fixed !important;
-            bottom: 30px !important;
-            left: 50% !important;
-            transform: translateX(-50%) !important;
-            z-index: 9999 !important;
-            pointer-events: none !important;
+        /* Section title: EPOKA-blue bar with a gold rule. Not selectable. */
+        .isolated-content .sec-title {
+            display: block;
+            margin: 0 0 16px;
+            padding: 10px 14px 9px;
+            border-bottom: 3px solid var(--gold);
+            background: var(--brand);
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.35;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
         }
 
-        .toast-banner {
-            background: #333 !important;
-            color: white !important;
-            padding: 12px 24px !important;
-            border-radius: 50px !important;
-            font-size: 0.85rem !important;
-            font-weight: 600 !important;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2) !important;
-            display: flex !important;
-            align-items: center !important;
-            gap: 10px !important;
-            opacity: 0 !important;
-            transform: translateY(20px) !important;
-            transition: all 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28) !important;
+        /* Sub-heading followed by a thin rule to the right. */
+        .isolated-content .sec-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 26px 0 12px;
+            color: var(--brand-dark);
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.35;
         }
 
-        .toast-banner.show {
-            opacity: 1 !important;
-            transform: translateY(0) !important;
+        .isolated-content .sec-heading::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--rule);
         }
 
-        .toast-banner svg {
-            width: 18px !important;
-            height: 18px !important;
-            fill: #4CAF50 !important;
+        .isolated-content .lead {
+            margin: 0 0 18px;
+            text-align: justify;
+            hyphens: auto;
+            -webkit-hyphens: auto;
         }
 
-        .icon-wrapper {
-            width: 32px !important;
-            height: 32px !important;
-            background: var(--primary-light) !important;
-            color: var(--primary) !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            border-radius: 50% !important;
-            flex-shrink: 0 !important;
+        /* Panel: framed block with a tinted header. */
+        .isolated-content .panel {
+            border: 1px solid var(--rule);
+            border-radius: 3px;
+            background: #FFFFFF;
+            overflow: hidden;
         }
 
-        .icon-wrapper svg {
-            width: 16px !important;
-            height: 16px !important;
-            fill: currentColor !important;
+        .isolated-content .panel + .panel {
+            margin-top: 12px;
         }
 
-        .contact-detail {
-            display: flex !important;
-            flex-direction: column !important;
-            gap: 2px !important;
+        .isolated-content .panel-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--rule);
+            background: var(--surface);
+            color: var(--brand-dark);
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.35;
         }
 
-        .contact-label {
-            font-size: 0.65rem !important;
-            text-transform: uppercase !important;
-            font-weight: 700 !important;
-            letter-spacing: 0.5px !important;
-            color: var(--text-muted) !important;
-            opacity: 0.7 !important;
+        .isolated-content .panel-head .icon {
+            color: var(--brand);
         }
 
-        .contact-value {
-            font-size: 0.85rem !important;
-            font-weight: 600 !important;
-            color: var(--text-main) !important;
+        .isolated-content .panel-body {
+            padding: 14px;
         }
 
-        .contact-value a {
-            color: var(--primary) !important;
-            text-decoration: none !important;
+        /* Small gold label, e.g. a committee role. */
+        .isolated-content .badge {
+            display: inline-block;
+            padding: 0 7px;
+            border: 1px solid var(--gold-line);
+            border-radius: 2px;
+            background: var(--gold-tint);
+            color: var(--gold-text);
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 18px;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            vertical-align: middle;
         }
 
-        /* Map Integration */
-        .map-section {
-            margin-top: 10px !important;
-            display: flex !important;
-            flex-direction: column !important;
-            gap: 12px !important;
-            width: 100% !important;
+        .isolated-content .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 15px;
+            border: 1px solid var(--brand);
+            border-radius: 3px;
+            background: var(--brand);
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.4;
+            text-decoration: none;
         }
 
-        .map-address-header {
-            background: #FAFBFF !important;
-            border: 1px solid var(--border) !important;
-            border-radius: 12px !important;
-            padding: 14px 18px 14px 22px !important;
-            display: flex !important;
-            align-items: center !important;
-            gap: 12px !important;
-            font-size: 0.85rem !important;
-            color: var(--text-main) !important;
-            width: 100% !important;
-            position: relative !important;
-            overflow: hidden !important;
+        .isolated-content .btn .icon {
+            width: 16px;
+            height: 16px;
         }
 
-        .map-address-header::before {
-            content: "" !important;
-            position: absolute !important;
-            left: 0 !important;
-            top: 12px !important;
-            bottom: 12px !important;
-            width: 4px !important;
-            background: var(--accent) !important;
-            border-radius: 0 4px 4px 0 !important;
+        .isolated-content .btn:hover {
+            border-color: var(--brand-dark);
+            background: var(--brand-dark);
+            color: #FFFFFF;
+            text-decoration: none;
         }
 
-        .map-wrapper {
-            border: 1px solid var(--border) !important;
-            border-radius: 12px !important;
-            overflow: hidden !important;
-            height: 320px !important;
-            box-shadow: var(--shadow-subtle) !important;
-            width: 100% !important;
+        .isolated-content .btn-outline {
+            background: #FFFFFF;
+            color: var(--brand);
         }
 
-        .map-wrapper iframe {
-            width: 100% !important;
-            height: 100% !important;
-            border: none !important;
+        .isolated-content .btn-outline:hover {
+            border-color: var(--brand-dark);
+            background: var(--brand-tint);
+            color: var(--brand-dark);
         }
 
-        /* Footer Message styling */
-        .address-card {
-            background: #FAFBFF !important;
-            border: 1px solid var(--border) !important;
-            border-radius: 12px !important;
-            padding: 20px !important;
-            margin-bottom: 24px !important;
-            line-height: 1.6 !important;
-            font-size: 0.85rem !important;
-            color: var(--text-main) !important;
-            font-weight: 500 !important;
-            width: 100% !important;
-            max-width: none !important;
+        .isolated-content .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
         }
 
-        /* SVG Overrides */
-        svg {
-            vertical-align: middle !important;
+        /* Notice box */
+        .isolated-content .note {
+            padding: 10px 12px;
+            border-left: 3px solid var(--brand);
+            background: var(--brand-tint);
+            font-size: 13px;
         }
 
-        @media (max-width: 600px) {
-            .contact-item-card {
-                padding: 12px !important;
-                gap: 12px !important;
-            }
+        .isolated-content .note + .note {
+            margin-top: 8px;
+        }
+
+        .isolated-content .note strong {
+            color: var(--ink);
+        }
+
+        .isolated-content .note-gold {
+            border-left-color: var(--gold);
+            background: var(--gold-tint);
+        }
+
+        /* Bulleted list with square brand bullets */
+        .isolated-content .list {
+            margin: 0 0 0 18px;
+            list-style: square;
+        }
+
+        .isolated-content .list li {
+            margin-bottom: 4px;
+            padding-left: 2px;
+        }
+
+        .isolated-content .list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .isolated-content .list li::marker {
+            color: var(--brand);
+        }
+
+        /* ── Contact ─────────────────────────────────────────────────── */
+        .isolated-content .address {
+            font-style: normal;
+            line-height: 1.6;
+        }
+
+        .isolated-content .contact-list {
+            list-style: none;
+            border-top: 1px solid var(--rule);
+        }
+
+        .isolated-content .contact-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+        }
+
+        .isolated-content .contact-row + .contact-row {
+            border-top: 1px solid var(--rule-soft);
+        }
+
+        .isolated-content .contact-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 32px;
+            height: 32px;
+            border-radius: 2px;
+            background: var(--brand-tint);
+            color: var(--brand);
+        }
+
+        .isolated-content .contact-detail {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .isolated-content .contact-label {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 1.4;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .isolated-content .contact-value {
+            display: block;
+            color: var(--ink);
+            font-weight: 700;
+            line-height: 1.45;
+        }
+
+        .isolated-content a.contact-value {
+            display: inline-block;
+            color: var(--brand);
+        }
+
+        .isolated-content a.contact-value:hover {
+            color: var(--brand-dark);
+        }
+
+        .isolated-content .copy-btn,
+        .isolated-content .dir-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+            padding: 2px 8px;
+            border: 1px solid var(--rule);
+            border-radius: 3px;
+            background: #FFFFFF;
+            color: var(--brand);
+            font-size: 12px;
+            font-weight: 400;
+            line-height: 1.5;
+        }
+
+        .isolated-content .copy-btn .icon,
+        .isolated-content .dir-btn .icon {
+            width: 14px;
+            height: 14px;
+        }
+
+        .isolated-content .copy-btn:hover,
+        .isolated-content .dir-btn:hover {
+            border-color: var(--brand);
+            background: var(--brand-tint);
+            text-decoration: none;
+        }
+
+        .isolated-content .copy-btn .i-done,
+        .isolated-content .copy-btn.copied .i-copy {
+            display: none;
+        }
+
+        .isolated-content .copy-btn.copied .i-done {
+            display: inline-block;
+        }
+
+        .isolated-content .copy-btn.copied {
+            border-color: #2E7D32;
+            color: #2E7D32;
+        }
+
+        .isolated-content .place-text {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .isolated-content .place-name {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2px 8px;
+        }
+
+        .isolated-content .place-addr {
+            display: block;
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 400;
+        }
+
+        .isolated-content .map {
+            height: 240px;
+            background: var(--brand-tint);
+        }
+
+        .isolated-content .map iframe {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .isolated-content .copy-toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            z-index: 10000;
+            max-width: 90vw;
+            padding: 9px 16px;
+            border-radius: 3px;
+            background: var(--brand-dark);
+            color: #FFFFFF;
+            font-size: 13px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(-50%);
+            transition: opacity 0.2s, visibility 0.2s;
+            pointer-events: none;
+        }
+
+        .isolated-content .copy-toast.show {
+            opacity: 1;
+            visibility: visible;
         }
     </style>
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap"
-        rel="stylesheet">
 </head>
 
 <body>
 
-    <div class="isolated-content">
-        <!-- Hero Header Piece -->
-        <header class="page-hero-mini">
-            <h1>Conference Secretariat</h1>
-        </header>
+    <div class="isolated-content" lang="en">
 
-        <div class="contact-grid">
-            <!-- Details Column -->
-            <div class="details-column">
-                <div class="address-card">
-                    <strong>BCCCE 2027 Conference Secretariat,</strong><br>
-                    Department of Civil Engineering<br> Faculty of Architecture and Engineering<br>
-                    EPOKA University
-                </div>
+        <div class="panel">
+            <h3 class="panel-head">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                        d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z" />
+                </svg>
+                BCCCE 2027 Conference Secretariat
+            </h3>
+            <address class="panel-body address">
+                Department of Civil Engineering<br>
+                Faculty of Architecture and Engineering<br>
+                EPOKA University
+            </address>
 
-                <div class="contact-list-group">
-                    <div class="contact-item-card">
-                        <div class="icon-wrapper"><svg viewbox="0 0 24 24">
-                                <path
-                                    d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
-                            </svg></div>
-                        <div class="contact-detail">
-                            <span class="contact-label">Telephone</span>
-                            <span class="contact-value">+355 42 232 086</span>
-                        </div>
-                        <button class="copy-btn" data-copy="+35542232086" title="Copy Phone">
-                            <svg viewbox="0 0 24 24">
-                                <path
-                                    d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z" />
-                            </svg>
-                        </button>
+            <ul class="contact-list">
+                <li class="contact-row">
+                    <span class="contact-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+                        </svg></span>
+                    <div class="contact-detail">
+                        <span class="contact-label">Telephone</span>
+                        <a class="contact-value" href="tel:+35542232086">+355 42 232 086</a>
                     </div>
-                    <div class="contact-item-card">
-                        <div class="icon-wrapper"><svg viewbox="0 0 24 24">
-                                <path
-                                    d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" />
-                            </svg></div>
-                        <div class="contact-detail">
-                            <span class="contact-label">Fax Number</span>
-                            <span class="contact-value">+355 42 222 117</span>
-                        </div>
-                        <button class="copy-btn" data-copy="+35542222117" title="Copy Fax">
-                            <svg viewbox="0 0 24 24">
-                                <path
-                                    d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z" />
-                            </svg>
-                        </button>
+                    <button type="button" class="copy-btn" data-copy="+35542232086" data-label="Telephone number" aria-label="Copy telephone number"><svg class="icon i-copy" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z" /></svg><svg class="icon i-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" /></svg><span class="label">Copy</span></button>
+                </li>
+                <li class="contact-row">
+                    <span class="contact-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z" />
+                        </svg></span>
+                    <div class="contact-detail">
+                        <span class="contact-label">Fax</span>
+                        <span class="contact-value">+355 42 222 117</span>
                     </div>
-                    <div class="contact-item-card">
-                        <div class="icon-wrapper"><svg viewbox="0 0 24 24">
-                                <path
-                                    d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
-                            </svg></div>
-                        <div class="contact-detail">
-                            <span class="contact-label">Email Support</span>
-                            <span class="contact-value"><a
-                                    href="mailto:bccce@epoka.edu.al">bccce@epoka.edu.al</a></span>
-                        </div>
-                        <button class="copy-btn" data-copy="bccce@epoka.edu.al" title="Copy Email">
-                            <svg viewbox="0 0 24 24">
-                                <path
-                                    d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z" />
-                            </svg>
-                        </button>
+                    <button type="button" class="copy-btn" data-copy="+35542222117" data-label="Fax number" aria-label="Copy fax number"><svg class="icon i-copy" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z" /></svg><svg class="icon i-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" /></svg><span class="label">Copy</span></button>
+                </li>
+                <li class="contact-row">
+                    <span class="contact-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                        </svg></span>
+                    <div class="contact-detail">
+                        <span class="contact-label">Email</span>
+                        <a class="contact-value" href="mailto:bccce@epoka.edu.al">bccce@epoka.edu.al</a>
                     </div>
-                    <div class="contact-item-card">
-                        <div class="icon-wrapper"><svg viewbox="0 0 24 24">
-                                <path
-                                    d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
-                            </svg></div>
-                        <div class="contact-detail">
-                            <span class="contact-label">Official Website</span>
-                            <span class="contact-value"><a href="https://bccce.epoka.edu.al/2027/"
-                                    target="_blank">bccce.epoka.edu.al</a></span>
-                        </div>
-                        <button class="copy-btn" data-copy="https://bccce.epoka.edu.al/2027/" title="Copy URL">
-                            <svg viewbox="0 0 24 24">
-                                <path
-                                    d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z" />
-                            </svg>
-                        </button>
+                    <button type="button" class="copy-btn" data-copy="bccce@epoka.edu.al" data-label="Email address" aria-label="Copy email address"><svg class="icon i-copy" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z" /></svg><svg class="icon i-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" /></svg><span class="label">Copy</span></button>
+                </li>
+                <li class="contact-row">
+                    <span class="contact-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
+                        </svg></span>
+                    <div class="contact-detail">
+                        <span class="contact-label">Website</span>
+                        <a class="contact-value" href="https://bccce.epoka.edu.al/2027/" target="_blank"
+                            rel="noopener noreferrer">bccce.epoka.edu.al</a>
                     </div>
+                    <button type="button" class="copy-btn" data-copy="https://bccce.epoka.edu.al/2027/" data-label="Website address" aria-label="Copy website address"><svg class="icon i-copy" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z" /></svg><svg class="icon i-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" /></svg><span class="label">Copy</span></button>
+                </li>
+            </ul>
+        </div>
+
+        <h3 class="sec-heading" id="location">Location</h3>
+
+        <div class="panel">
+            <div class="panel-head">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                        d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+                </svg>
+                <div class="place-text">
+                    <span class="place-name">EPOKA University</span>
+                    <span class="place-addr">Rruga Tiranë-Rinas, Km. 12, 1032 Vorë, Tirana, Albania</span>
                 </div>
+                <a class="dir-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Epoka+University%2C+Tirana%2C+Albania" target="_blank"
+                    rel="noopener noreferrer" title="Get directions in Google Maps"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.71 11.29l-9-9a.996.996 0 0 0-1.41 0l-9 9a.996.996 0 0 0 0 1.41l9 9c.39.39 1.02.39 1.41 0l9-9a.996.996 0 0 0 0-1.41zM14 14.5V12h-4v3H8v-4c0-.55.45-1 1-1h5V7.5l3.5 3.5-3.5 3.5z" /></svg><span>Directions</span></a>
+                <button type="button" class="copy-btn"
+                    data-copy="EPOKA University, Rruga Tiranë-Rinas, Km. 12, 1032 Vorë, Tirana, Albania"
+                    data-label="EPOKA University address" aria-label="Copy EPOKA University address"><svg class="icon i-copy" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z" /></svg><svg class="icon i-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" /></svg><span class="label">Copy</span></button>
             </div>
-
-            <!-- Map Column -->
-            <div class="map-section">
-                <div class="map-address-header">
-                    <div class="icon-wrapper" style="background: #FFF8E1; color: #F57C00;">
-                        <svg viewbox="0 0 24 24">
-                            <path
-                                d="M12,2A7,7 0 0,0 5,9C5,14.25 12,22 12,22C12,22 19,14.25 19,9A7,7 0 0,0 12,2M12,4A5,5 0 0,1 17,9C17,12.42 12,18.1 12,18.1C12,18.1 7,12.42 7,9A5,5 0 0,1 12,4M12,6A3,3 0 0,0 9,9A3,3 0 0,0 12,12A3,3 0 0,0 15,9A3,3 0 0,0 12,6Z" />
-                        </svg>
-                    </div>
-                    <div style="flex: 1;">
-                        <span class="contact-label">Address:</span><br>
-                        <span class="contact-value">Rruga Tiranë-Rinas, Km. 12, 1032 Vorë, Tirana, Albania</span>
-                    </div>
-                    <button class="copy-btn"
-                        data-copy="EPOKA University, Rruga Tiranë-Rinas, Km. 12, 1032 Vorë, Tirana, Albania"
-                        title="Copy Address">
-                        <svg viewbox="0 0 24 24">
-                            <path
-                                d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z" />
-                        </svg>
-                    </button>
-                </div>
-                <div class="map-wrapper">
-                    <iframe
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11970.00872922565!2d19.69089961977539!3d41.406616299999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x13502c4d8e14227d%3A0x92c16879aa946786!2sEpoka+University!5e0!3m2!1sen!2s!4v1547214047907"
-                        allowfullscreen></iframe>
-                </div>
+            <div class="map">
+                <iframe title="Map: EPOKA University, Tirana"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11970.00872922565!2d19.69089961977539!3d41.406616299999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x13502c4d8e14227d%3A0x92c16879aa946786!2sEpoka+University!5e0!3m2!1sen!2s!4v1547214047907"
+                    loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
             </div>
         </div>
-    </div>
 
-
-    <div class="toast-container">
-        <div id="copy-toast" class="toast-banner">
-            <svg viewbox="0 0 24 24">
-                <path d="M9,20.42L2.79,14.21L5.62,11.38L9,14.77L18.88,4.88L21.71,7.71L9,20.42Z" />
-            </svg>
-            <span>Text copied to clipboard!</span>
+        <div class="panel">
+            <div class="panel-head">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                        d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+                </svg>
+                <div class="place-text">
+                    <span class="place-name">Academy of Sciences of Albania<span class="badge">Co-organiser</span></span>
+                    <span class="place-addr">Shëtitorja Murat Toptani, Tiranë 1000, Albania</span>
+                </div>
+                <a class="dir-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Academy+of+Sciences+of+Albania%2C+Tirana%2C+Albania" target="_blank"
+                    rel="noopener noreferrer" title="Get directions in Google Maps"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.71 11.29l-9-9a.996.996 0 0 0-1.41 0l-9 9a.996.996 0 0 0 0 1.41l9 9c.39.39 1.02.39 1.41 0l9-9a.996.996 0 0 0 0-1.41zM14 14.5V12h-4v3H8v-4c0-.55.45-1 1-1h5V7.5l3.5 3.5-3.5 3.5z" /></svg><span>Directions</span></a>
+                <button type="button" class="copy-btn"
+                    data-copy="Academy of Sciences of Albania, Shëtitorja Murat Toptani, Tiranë 1000, Albania"
+                    data-label="Academy of Sciences address" aria-label="Copy Academy of Sciences address"><svg class="icon i-copy" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z" /></svg><svg class="icon i-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" /></svg><span class="label">Copy</span></button>
+            </div>
+            <div class="map">
+                <iframe title="Map: Academy of Sciences of Albania, Tirana"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2996.3!2d19.8246145!3d41.3263474!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1350311a73007cf1%3A0x28fe19b94acd262b!2sAcademy+of+Sciences+of+Albania!5e0!3m2!1sen!2s!4v1734300000000"
+                    loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            </div>
         </div>
+
+        <!-- Kept inside .isolated-content so it gets the section's styles -->
+        <div id="copy-toast" class="copy-toast" role="status" aria-live="polite"></div>
     </div>
 
     <script>
-        const toast = document.getElementById('copy-toast');
-        let toastTimeout;
+        (function () {
+            const toast = document.getElementById('copy-toast');
+            let toastTimeout;
 
-        function showToast(message) {
-            if (message) toast.querySelector('span').textContent = message;
-            toast.classList.add('show');
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                toast.classList.remove('show');
-            }, 3000);
-        }
+            function showToast(message, ms) {
+                toast.textContent = message;
+                toast.classList.add('show');
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => toast.classList.remove('show'), ms || 2500);
+            }
 
-        document.querySelectorAll('.copy-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const text = btn.getAttribute('data-copy');
-                // Find the label in the parent container
-                const labelElement = btn.parentElement.querySelector('.contact-label');
-                const label = labelElement ? labelElement.textContent.replace(':', '') : 'Text';
+            document.querySelectorAll('.isolated-content .copy-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const text = btn.dataset.copy;
+                    const what = btn.dataset.label || 'Text';
+                    const label = btn.querySelector('.label');
 
-                navigator.clipboard.writeText(text).then(() => {
-                    btn.classList.add('copied');
-                    showToast(`${label} copied to clipboard!`);
-
-                    setTimeout(() => {
-                        btn.classList.remove('copied');
-                    }, 2000);
+                    navigator.clipboard.writeText(text).then(() => {
+                        btn.classList.add('copied');
+                        if (label) label.textContent = 'Copied';
+                        showToast(`${what} copied to clipboard`);
+                        setTimeout(() => {
+                            btn.classList.remove('copied');
+                            if (label) label.textContent = 'Copy';
+                        }, 2000);
+                    }).catch(() => {
+                        // Clipboard can be blocked (e.g. inside some page builders)
+                        showToast(`Could not copy automatically: ${text}`, 5000);
+                    });
                 });
             });
-        });
+        })();
     </script>
 </body>
 

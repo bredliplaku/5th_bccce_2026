@@ -98,13 +98,34 @@
             border: none;
         }
 
+        /* Second row (Academy): map matches the card's height */
+        .map-wrapper.map-compact {
+            height: auto;
+            min-height: 320px;
+            align-self: stretch;
+        }
+
+        .contact-eyebrow {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--primary);
+            background: var(--primary-light);
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
         @media (max-width: 992px) {
             .contact-container {
                 grid-template-columns: 1fr;
                 gap: 32px;
             }
 
-            .map-wrapper {
+            .map-wrapper,
+            .map-wrapper.map-compact {
                 height: 350px;
             }
         }
@@ -137,11 +158,12 @@
             <div class="contact-container">
                 <!-- Contact Details -->
                 <div class="contact-info-card">
+                    <span class="contact-eyebrow">Secretariat</span>
                     <h2>Mailing Address</h2>
                     <div class="address-text">
                         <strong>BCCCE 2027 Conference Secretariat</strong><br>
                         Department of Civil Engineering,<br>
-                        Faculty of Architecture and Engineering.<br>
+                        Faculty of Architecture and Engineering,<br>
                         EPOKA University<br>
                         Rruga Tiranë-Rinas, Km. 12<br>
                         1032 Vorë, Tirana, Albania
@@ -162,16 +184,49 @@
                         </li>
                         <li>
                             <i class="fas fa-globe"></i>
-                            <a href="http://bccce.epoka.edu.al" target="_blank">bccce.epoka.edu.al</a>
+                            <a href="https://bccce.epoka.edu.al/2027/" target="_blank" rel="noopener noreferrer">bccce.epoka.edu.al</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-map-location-dot"></i>
+                            <a href="https://www.google.com/maps/search/?api=1&amp;query=EPOKA+University+Tirana" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
                         </li>
                     </ul>
                 </div>
 
                 <!-- Map -->
                 <div class="map-wrapper">
-                    <iframe
+                    <iframe title="Map: EPOKA University, Tirana"
                         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11970.00872922565!2d19.69089961977539!3d41.406616299999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x13502c4d8e14227d%3A0x92c16879aa946786!2sEpoka+University!5e0!3m2!1sen!2s!4v1547214047907"
-                        allowfullscreen></iframe>
+                        loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                </div>
+
+                <!-- Co-organiser: Academy of Sciences of Albania -->
+                <div class="contact-info-card">
+                    <span class="contact-eyebrow">Co-organiser</span>
+                    <h2>Academy of Sciences of Albania</h2>
+                    <div class="address-text">
+                        <strong>Academy of Sciences of Albania</strong><br>
+                        Shëtitorja Murat Toptani<br>
+                        Tiranë 1000, Albania
+                    </div>
+
+                    <ul class="contact-details-list">
+                        <li>
+                            <i class="fas fa-globe"></i>
+                            <a href="https://akad.gov.al/en/" target="_blank" rel="noopener noreferrer">akad.gov.al</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-map-location-dot"></i>
+                            <a href="https://maps.app.goo.gl/eDaW8yZXeKRnrANc8" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Map: Academy of Sciences of Albania -->
+                <div class="map-wrapper map-compact">
+                    <iframe title="Map: Academy of Sciences of Albania, Tirana"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2996.3!2d19.8246145!3d41.3263474!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1350311a73007cf1%3A0x28fe19b94acd262b!2sAcademy+of+Sciences+of+Albania!5e0!3m2!1sen!2s!4v1734300000000"
+                        loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
                 </div>
             </div>
         </div>

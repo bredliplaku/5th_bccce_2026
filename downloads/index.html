@@ -6,8 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#003B73">
     <meta name="base-path" content="..">
-    <title>Downloads – 5th BCCCE 2027</title>
-    <meta name="description" content="Downloads for the 5th International Balkans Conference on Challenges of Civil Engineering (BCCCE 2027).">
+    <title>Paper Templates – 5th BCCCE 2027</title>
+    <meta name="description" content="Download the MS Word and LaTeX paper templates for the 5th International Balkans Conference on Challenges of Civil Engineering (BCCCE 2027).">
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css">
 
@@ -18,58 +18,96 @@
     <style>
         .page-content {
             padding: 60px 0 80px;
-            text-align: center;
         }
 
-        .construction-icon {
-            font-size: 4rem;
-            color: var(--primary-light);
-            margin-bottom: 24px;
-        }
-
-        .construction-card {
-            background: var(--bg-white);
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-md);
-            padding: 48px 40px;
-            border: 1px solid var(--border);
-            max-width: 600px;
+        .download-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            max-width: 860px;
             margin: 0 auto;
         }
 
-        .construction-card h2 {
-            font-size: 1.75rem;
-            color: var(--primary-dark);
-            margin-bottom: 16px;
-        }
-
-        .construction-card p {
-            font-size: 1.1rem;
-            color: var(--text-muted);
-            margin-bottom: 32px;
-        }
-        
-        .back-btn {
-            display: inline-flex;
+        .download-card {
+            display: flex;
             align-items: center;
-            gap: 10px;
-            background: var(--primary);
-            color: white;
-            padding: 14px 28px;
-            border-radius: 4px;
-            font-weight: 600;
-            font-size: 1rem;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
-            cursor: pointer;
+            gap: 20px;
+            background: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            padding: 28px;
             text-decoration: none;
+            color: var(--text-main);
+            transition: var(--transition);
         }
 
-        .back-btn:hover {
-            background: var(--primary-dark);
+        .download-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(0, 59, 115, 0.12);
+        }
+
+        .file-icon {
+            flex-shrink: 0;
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
             color: white;
-            border-radius: 20px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .file-icon.word {
+            background: #2B579A;
+        }
+
+        .file-icon.latex {
+            background: #008080;
+        }
+
+        .file-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .file-info h2 {
+            font-size: 1.15rem;
+            color: var(--primary-dark);
+            margin-bottom: 4px;
+        }
+
+        .file-meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .download-arrow {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .download-note {
+            max-width: 860px;
+            margin: 32px auto 0;
+            padding: 20px 24px;
+            background: var(--primary-light);
+            border-radius: var(--radius-lg);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .download-note a {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .download-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -84,10 +122,11 @@
             <nav class="breadcrumb" aria-label="Breadcrumb">
                 <a href="../"><i class="fas fa-home"></i> Home</a>
                 <i class="fas fa-chevron-right" style="font-size:0.7rem;"></i>
-                <span>Downloads</span>
+                <span>Paper Templates</span>
             </nav>
-            <h1>Conference <span>Downloads</span></h1>
-            <p>This section is currently being updated.</p>
+            <h1>Paper <span>Templates</span></h1>
+            <p>Prepare your manuscript with the official BCCCE 2027 template. Both versions contain the full formatting
+                guidelines.</p>
         </div>
     </header>
 
@@ -97,11 +136,32 @@
     <!-- Page Content -->
     <main class="page-content">
         <div class="container animate-in-delay">
-            <div class="construction-card">
-                <i class="fas fa-tools construction-icon"></i>
-                <h2>Under Construction</h2>
-                <p>We're working hard to bring you this content. Please check back later for updates regarding the Downloads.</p>
-                <a href="../" class="back-btn"><i class="fas fa-arrow-left"></i> Return to Home</a>
+            <div class="download-grid">
+                <a href="BCCCE2027_Paper_Template.docx" class="download-card" download>
+                    <div class="file-icon word"><i class="fa-solid fa-file-word"></i></div>
+                    <div class="file-info">
+                        <h2>MS Word Template</h2>
+                        <div class="file-meta">Microsoft Word (.docx) · 3.3 MB</div>
+                    </div>
+                    <i class="fa-solid fa-download download-arrow" aria-hidden="true"></i>
+                </a>
+
+                <a href="BCCCE2027_Paper_Template.tex" class="download-card" download>
+                    <div class="file-icon latex"><i class="fa-solid fa-file-code"></i></div>
+                    <div class="file-info">
+                        <h2>LaTeX Template</h2>
+                        <div class="file-meta">LaTeX source (.tex) · 11 KB</div>
+                    </div>
+                    <i class="fa-solid fa-download download-arrow" aria-hidden="true"></i>
+                </a>
+            </div>
+
+            <div class="download-note">
+                <i class="fa-solid fa-circle-info" style="color: var(--primary);"></i>
+                Before submitting, please read the <a href="../call/">Call for Papers</a> for the submission guidelines.
+                When your paper is ready, upload it through the
+                <a href="https://bccce.epoka.edu.al/online-submissions/" target="_blank" rel="noopener noreferrer">online
+                    submission portal</a>.
             </div>
         </div>
     </main>

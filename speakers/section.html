@@ -4,16 +4,26 @@
 <head>
     <meta charset="UTF-8">
     <style>
-        /* CSS Robustness & Isolation Overrides */
-        :root {
-            --primary: #00539F;
-            --primary-dark: #003B73;
-            --primary-light: #EBF3FA;
-            --text-main: #1A1A1A;
-            --text-muted: #666666;
-            --bg-white: #FFFFFF;
-            --border: #E2E8F0;
-            --radius-rough: 2px;
+        /* ── BCCCE section base ───────────────────────────────────────────
+           Shared by every section.html: keep the copies in step.
+           These pages are pasted into the EPOKA CMS, whose stylesheets put
+           Arial 12px #000 and float:left on every div/p/td and a red
+           underline on a:hover. Everything is scoped to .isolated-content
+           so it wins over those element rules. */
+        .isolated-content {
+            --brand: #00539F;
+            --brand-dark: #003B73;
+            --brand-tint: #EEF4FA;
+            --gold: #FFB81C;
+            --gold-tint: #FFF6DD;
+            --gold-line: #F1D58A;
+            --gold-text: #7A5B00;
+            --ink: #1B2631;
+            --text: #3A4550;
+            --muted: #66717D;
+            --rule: #D5DCE4;
+            --rule-soft: #E8EDF2;
+            --surface: #F6F8FB;
         }
 
         .isolated-content,
@@ -23,381 +33,479 @@
             padding: 0;
         }
 
-        /* Guard against host-page CSS (nowrap, fixed widths, overflow) that cuts text off */
-        .isolated-content,
-        .isolated-content * {
-            white-space: normal !important;
-            overflow-wrap: break-word !important;
-            word-break: normal !important;
+        .isolated-content {
+            display: block !important;
+            clear: both !important;
+            width: 100% !important;
             max-width: 100% !important;
             min-width: 0 !important;
-        }
-
-        .isolated-content p,
-        .isolated-content .speaker-description,
-        .isolated-content .speaker-subtitle {
-            display: block !important;
-            width: auto !important;
-            height: auto !important;
-            overflow: visible !important;
-            text-overflow: clip !important;
-        }
-
-        .isolated-content {
-            font-family: 'Google Sans Flex', sans-serif !important;
-            color: var(--text-main) !important;
+            overflow: hidden !important;
+            padding: 12px 0 !important;
+            background: #FFFFFF !important;
+            font-family: Arial, Helvetica, sans-serif !important;  /* the CMS's own font */
+            font-size: 14px !important;
             line-height: 1.6 !important;
-            width: 100% !important;
-            max-width: 100% !important;
-            margin: 0 auto !important;
-            display: block !important;
-            clear: both !important;
-            background: var(--bg-white) !important;
+            color: var(--text) !important;
             text-align: left !important;
-        }
-
-        .section-header {
-            background: var(--primary) !important;
-            color: white !important;
-            padding: 10px 20px !important;
-            border-radius: var(--radius-rough) !important;
-            font-size: 0.85rem !important;
-            font-weight: 700 !important;
-            margin-bottom: 20px !important;
-            display: block !important;
-            width: 100% !important;
-            clear: both !important;
-            text-align: center !important;
-            text-transform: uppercase !important;
-            letter-spacing: 3px !important;
-            user-select: none !important;
-        }
-
-        .section-intro {
-            font-size: 0.95rem !important;
-            color: var(--text-muted) !important;
-            line-height: 1.6 !important;
-            margin-bottom: 20px !important;
-            padding: 0 !important;
-            margin-top: 20px;
-            text-align: justify !important;
-            -webkit-hyphens: auto !important;
-            -ms-hyphens: auto !important;
-            hyphens: auto !important;
-        }
-
-        .speakers-grid {
-            display: flex !important;
-            flex-direction: column !important;
-            gap: 20px !important;
-            width: 100% !important;
-            clear: both !important;
-        }
-
-        .speaker-card {
-            background: var(--bg-white) !important;
-            border: 1px solid var(--border) !important;
-            border-left: 4px solid var(--primary) !important;
-            padding: 24px !important;
-            display: flex !important;
-            flex-direction: column !important;
-            gap: 20px !important;
-            width: 100% !important;
-            box-sizing: border-box !important;
-            border-radius: var(--radius-rough) !important;
             cursor: default;
         }
 
-        .speaker-card-top {
-            display: flex !important;
-            flex-direction: row !important;
-            align-items: flex-start !important;
-            justify-content: flex-start !important;
-            gap: 24px !important;
-            width: 100% !important;
+        /* Buttons and inputs don't inherit the page font by default. */
+        .isolated-content button,
+        .isolated-content input {
+            font-family: inherit;
         }
 
-        .speaker-info-container {
-            flex: 1 !important;
-            display: flex !important;
-            flex-direction: column !important;
-            min-width: 0 !important;
+        /* Undo the CMS element rules (size, colour, float, fixed width). */
+        .isolated-content div,
+        .isolated-content p,
+        .isolated-content td,
+        .isolated-content th,
+        .isolated-content li {
+            float: none;
+            width: auto;
+            font-size: inherit;
+            line-height: inherit;
+            color: inherit;
         }
 
-        .speaker-name {
-            color: var(--primary) !important;
-            font-weight: 700 !important;
-            font-size: 1rem !important;
-            margin-bottom: 4px !important;
-            display: flex !important;
-            flex-wrap: wrap !important;
-            align-items: baseline !important;
+        .isolated-content div,
+        .isolated-content td {
+            font-weight: inherit;
         }
 
-        .speaker-title {
-            font-weight: 400 !important;
-            color: var(--text-main) !important;
-            margin-right: 5px !important;
+        .isolated-content a {
+            color: var(--brand);
+            text-decoration: none;
+            cursor: pointer;
         }
 
-        .speaker-subtitle {
-            font-size: 0.75rem !important;
-            color: var(--text-main) !important;
-            font-weight: 600 !important;
-            margin-bottom: 12px !important;
-            text-transform: uppercase !important;
-            letter-spacing: 0.5px !important;
-            line-height: 1.6 !important;
+        .isolated-content a:hover {
+            color: var(--brand-dark);
+            text-decoration: underline;
         }
 
-        .speaker-sidebar {
-            display: flex !important;
-            flex-direction: column !important;
-            align-items: center !important;
-            gap: 16px !important;
-            flex-shrink: 0 !important;
-            width: 120px !important;
+        .isolated-content button {
+            cursor: pointer;
         }
 
-        .speaker-photo-wrapper {
-            width: 120px !important;
-            height: 120px !important;
-            border-radius: var(--radius-rough) !important;
-            overflow: hidden !important;
-            flex-shrink: 0 !important;
-            background: var(--primary-light) !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            border: 1px solid var(--border) !important;
+        .isolated-content input {
+            cursor: text;
         }
 
-        .speaker-photo {
-            width: 100% !important;
-            height: 100% !important;
-            object-fit: cover !important;
+        .isolated-content a:focus-visible,
+        .isolated-content button:focus-visible,
+        .isolated-content input:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 2px;
         }
 
-        .speaker-description {
-            color: var(--text-muted) !important;
-            font-size: 0.8rem !important;
-            line-height: 1.6 !important;
-            margin-bottom: 0 !important;
-            text-align: justify !important;
-            -webkit-hyphens: auto !important;
-            -ms-hyphens: auto !important;
-            hyphens: auto !important;
+        .isolated-content svg.icon {
+            display: inline-block;
+            flex-shrink: 0;
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+            vertical-align: middle;
         }
 
-        .speaker-description p + p {
-            margin-top: 10px !important;
-        }
-
-        .social-links {
-            display: flex !important;
-            flex-wrap: wrap !important;
-            justify-content: flex-start !important;
-            gap: 12px !important;
-        }
-
-        .social-link {
-            color: var(--primary) !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            text-decoration: none !important;
-            transition: color 0.2s ease, transform 0.2s ease !important;
-        }
-
-        .social-link:hover {
-            color: var(--primary-dark) !important;
-            transform: scale(1.05);
-        }
-
-        .social-link i {
-            font-size: 20px !important;
-        }
-
-        @media (max-width: 600px) {
-            .speaker-card {
-                padding: 20px 16px !important;
-                gap: 16px !important;
+        /* Printing: drop interactive controls, keep blocks whole. */
+        @media print {
+            .isolated-content .filter-box,
+            .isolated-content .copy-btn,
+            .isolated-content .dir-btn,
+            .isolated-content .copy-toast,
+            .isolated-content .member-link {
+                display: none !important;
             }
 
-            .speaker-card-top {
-                flex-direction: column !important;
-                align-items: center !important;
-                text-align: center !important;
-                gap: 16px !important;
+            .isolated-content .panel,
+            .isolated-content .topic,
+            .isolated-content .member,
+            .isolated-content .reason {
+                break-inside: avoid;
             }
+        }
 
-            .speaker-name {
-                justify-content: center !important;
-            }
+        /* Section title: EPOKA-blue bar with a gold rule. Not selectable. */
+        .isolated-content .sec-title {
+            display: block;
+            margin: 0 0 16px;
+            padding: 10px 14px 9px;
+            border-bottom: 3px solid var(--gold);
+            background: var(--brand);
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.35;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
 
-            .social-links {
-                justify-content: center !important;
-                width: 100% !important;
+        /* Sub-heading followed by a thin rule to the right. */
+        .isolated-content .sec-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 26px 0 12px;
+            color: var(--brand-dark);
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.35;
+        }
+
+        .isolated-content .sec-heading::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--rule);
+        }
+
+        .isolated-content .lead {
+            margin: 0 0 18px;
+            text-align: justify;
+            hyphens: auto;
+            -webkit-hyphens: auto;
+        }
+
+        /* Panel: framed block with a tinted header. */
+        .isolated-content .panel {
+            border: 1px solid var(--rule);
+            border-radius: 3px;
+            background: #FFFFFF;
+            overflow: hidden;
+        }
+
+        .isolated-content .panel + .panel {
+            margin-top: 12px;
+        }
+
+        .isolated-content .panel-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--rule);
+            background: var(--surface);
+            color: var(--brand-dark);
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.35;
+        }
+
+        .isolated-content .panel-head .icon {
+            color: var(--brand);
+        }
+
+        .isolated-content .panel-body {
+            padding: 14px;
+        }
+
+        /* Small gold label, e.g. a committee role. */
+        .isolated-content .badge {
+            display: inline-block;
+            padding: 0 7px;
+            border: 1px solid var(--gold-line);
+            border-radius: 2px;
+            background: var(--gold-tint);
+            color: var(--gold-text);
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 18px;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            vertical-align: middle;
+        }
+
+        .isolated-content .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 15px;
+            border: 1px solid var(--brand);
+            border-radius: 3px;
+            background: var(--brand);
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.4;
+            text-decoration: none;
+        }
+
+        .isolated-content .btn .icon {
+            width: 16px;
+            height: 16px;
+        }
+
+        .isolated-content .btn:hover {
+            border-color: var(--brand-dark);
+            background: var(--brand-dark);
+            color: #FFFFFF;
+            text-decoration: none;
+        }
+
+        .isolated-content .btn-outline {
+            background: #FFFFFF;
+            color: var(--brand);
+        }
+
+        .isolated-content .btn-outline:hover {
+            border-color: var(--brand-dark);
+            background: var(--brand-tint);
+            color: var(--brand-dark);
+        }
+
+        .isolated-content .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* Notice box */
+        .isolated-content .note {
+            padding: 10px 12px;
+            border-left: 3px solid var(--brand);
+            background: var(--brand-tint);
+            font-size: 13px;
+        }
+
+        .isolated-content .note + .note {
+            margin-top: 8px;
+        }
+
+        .isolated-content .note strong {
+            color: var(--ink);
+        }
+
+        .isolated-content .note-gold {
+            border-left-color: var(--gold);
+            background: var(--gold-tint);
+        }
+
+        /* Bulleted list with square brand bullets */
+        .isolated-content .list {
+            margin: 0 0 0 18px;
+            list-style: square;
+        }
+
+        .isolated-content .list li {
+            margin-bottom: 4px;
+            padding-left: 2px;
+        }
+
+        .isolated-content .list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .isolated-content .list li::marker {
+            color: var(--brand);
+        }
+
+        /* ── Keynote speakers ────────────────────────────────────────── */
+        /* Guard against host-page CSS (nowrap, fixed widths) that cuts text off. */
+        .isolated-content .speaker,
+        .isolated-content .speaker * {
+            white-space: normal;
+            overflow-wrap: break-word;
+            max-width: 100%;
+        }
+
+        .isolated-content .speaker + .speaker {
+            margin-top: 18px;
+        }
+
+        .isolated-content .speaker-head {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 16px;
+            border-bottom: 1px solid var(--rule);
+            background: var(--surface);
+        }
+
+        .isolated-content .speaker-photo {
+            display: block;
+            flex: 0 0 112px;
+            width: 112px;
+            height: 112px;
+            border: 1px solid var(--rule);
+            border-radius: 2px;
+            background: #FFFFFF;
+            object-fit: cover;
+        }
+
+        .isolated-content .speaker-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .isolated-content .speaker-name {
+            margin: 6px 0 4px;
+            color: var(--brand-dark);
+            font-size: 17px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .isolated-content .speaker-name .honorific {
+            color: var(--muted);
+            font-weight: 400;
+        }
+
+        .isolated-content .speaker-position {
+            margin: 0 0 10px;
+            color: var(--text);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .isolated-content .speaker-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .isolated-content .speaker-links a {
+            display: inline-block;
+            padding: 1px 8px;
+            border: 1px solid var(--rule);
+            border-radius: 2px;
+            background: #FFFFFF;
+            font-size: 12px;
+            line-height: 1.6;
+            white-space: nowrap;
+        }
+
+        .isolated-content .speaker-links a:hover {
+            border-color: var(--brand);
+            background: var(--brand-tint);
+            text-decoration: none;
+        }
+
+        .isolated-content .speaker-bio p {
+            margin: 0 0 10px;
+            text-align: justify;
+            hyphens: auto;
+            -webkit-hyphens: auto;
+        }
+
+        .isolated-content .speaker-bio p:last-child {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 480px) {
+            .isolated-content .speaker-head {
+                flex-direction: column;
             }
         }
     </style>
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 
 <body>
-    <div class="isolated-content" id="speakers-section">
-        <p class="section-intro">
-        </p>
+    <div class="isolated-content" lang="en" id="speakers-section">
 
-        <div class="speakers-grid">
+        <!-- Speakers are listed alphabetically by surname.
 
-            <!-- Speakers are listed alphabetically by surname. -->
+             To add a speaker, copy one <article class="panel speaker" id="…"> block.
+             - Photo: upload to speakers/profile/ in the GitHub repo and use its raw URL.
+             - Links: one <a> per link, with a short visible label (ORCID, LinkedIn,
+               the institution's short name...) and the full name in title="". -->
 
-            <!-- ========================================== -->
-            <!-- SPEAKER PROFILE BLOCK - COPY PASTE TO ADD MORE -->
-            <!-- Icon key: fab fa-orcid = ORCID, fab fa-linkedin = LinkedIn,
-                 fas fa-building-columns = institution, fas fa-helmet-safety = department,
-                 fas fa-graduation-cap = study programme, fas fa-recycle = COST Action,
-                 fas fa-earth-americas = international research network, fas fa-globe = any other website -->
-            <!-- ========================================== -->
-            <div class="speaker-card">
-                <div class="speaker-card-top">
-                    <div class="speaker-sidebar">
-                        <div class="speaker-photo-wrapper">
-                            <!-- Replace the src below with the speaker's photo URL -->
-                            <img src="https://raw.githubusercontent.com/bredliplaku/bccce.github.io/refs/heads/main/speakers/profile/Luis_Braganca.jpg"
-                                alt="Prof. Dr. Luís Bragança" class="speaker-photo">
-                        </div>
+        <article class="panel speaker" id="luis-braganca">
+            <div class="speaker-head">
+                <img src="https://raw.githubusercontent.com/bredliplaku/bccce.github.io/refs/heads/main/speakers/profile/Luis_Braganca.jpg"
+                    alt="Prof. Dr. Luís Bragança" class="speaker-photo" width="112" height="112" loading="lazy" decoding="async">
+                <div class="speaker-info">
+                    <span class="badge">Keynote Speaker</span>
+                    <h3 class="speaker-name"><span class="honorific">Prof. Dr.</span> Luís Bragança</h3>
+                    <p class="speaker-position">Professor, Department of Civil Engineering, School of Engineering,
+                        University of Minho, Portugal</p>
+                    <div class="speaker-links">
+                        <a href="https://orcid.org/0000-0003-4246-8157" title="ORCID" target="_blank"
+                            rel="noopener noreferrer">ORCID</a>
+                        <a href="https://www.uminho.pt/" title="University of Minho" target="_blank"
+                            rel="noopener noreferrer">University of Minho</a>
+                        <a href="https://www.civil.uminho.pt/"
+                            title="Department of Civil Engineering, University of Minho" target="_blank"
+                            rel="noopener noreferrer">Civil Engineering Dept.</a>
+                        <a href="https://civil.uminho.pt/idisbe/"
+                            title="International Doctoral Programme in Sustainable Built Environment (iDiSBE)"
+                            target="_blank" rel="noopener noreferrer">iDiSBE</a>
+                        <a href="https://www.cost.eu/actions/CA21103/" title="COST Action CircularB (CA21103)"
+                            target="_blank" rel="noopener noreferrer">COST CircularB</a>
+                        <a href="https://www.cyted.org/ECOEICO" title="CYTED Network ECoEICo" target="_blank"
+                            rel="noopener noreferrer">CYTED ECoEICo</a>
                     </div>
-                    <div class="speaker-info-container">
-                        <div class="speaker-name">
-                            <span class="speaker-title">Prof. Dr.</span> Luís Bragança
-                        </div>
-
-                        <!-- Position and Department -->
-                        <div class="speaker-subtitle">Professor, Department of Civil Engineering, <br> School of
-                            Engineering, University of Minho, Portugal</div>
-
-                        <div class="social-links">
-                            <a href="https://orcid.org/0000-0003-4246-8157" class="social-link" title="ORCID"
-                                aria-label="ORCID" target="_blank" rel="noopener noreferrer">
-                                <i class="fab fa-orcid"></i>
-                            </a>
-                            <a href="https://www.uminho.pt/" class="social-link" title="University of Minho"
-                                aria-label="University of Minho" target="_blank" rel="noopener noreferrer">
-                                <i class="fas fa-building-columns"></i>
-                            </a>
-                            <a href="https://www.civil.uminho.pt/" class="social-link"
-                                title="Department of Civil Engineering, University of Minho"
-                                aria-label="Department of Civil Engineering, University of Minho" target="_blank"
-                                rel="noopener noreferrer">
-                                <i class="fas fa-helmet-safety"></i>
-                            </a>
-                            <a href="http://civil.uminho.pt/idisbe" class="social-link"
-                                title="International Doctoral Programme in Sustainable Built Environment (iDiSBE)"
-                                aria-label="International Doctoral Programme in Sustainable Built Environment (iDiSBE)"
-                                target="_blank" rel="noopener noreferrer">
-                                <i class="fas fa-graduation-cap"></i>
-                            </a>
-                            <a href="https://www.cost.eu/actions/CA21103/" class="social-link"
-                                title="COST Action CircularB (CA21103)" aria-label="COST Action CircularB (CA21103)"
-                                target="_blank" rel="noopener noreferrer">
-                                <i class="fas fa-recycle"></i>
-                            </a>
-                            <a href="https://www.cyted.org/ECOEICO" class="social-link" title="CYTED Network ECoEICo"
-                                aria-label="CYTED Network ECoEICo" target="_blank" rel="noopener noreferrer">
-                                <i class="fas fa-earth-americas"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="speaker-description">
-                    <p>Prof. Dr. Luís Bragança is a Professor at the University of Minho, Portugal, where he serves as
-                        Director of the International Doctoral Programme in Sustainable Built Environment (iDiSBE),
-                        the Master's Programme in Sustainable Construction and Rehabilitation, and the Laboratory of
-                        Energy and Sustainable Construction. He is Chair of COST Action CircularB (CA21103) and
-                        President of iiSBE Portugal. From 2011 to 2021, he served as President of the International
-                        Initiative for a Sustainable Built Environment (iiSBE).</p>
-
-                    <p>His scientific and professional activities focus on the sustainability of the built
-                        environment, sustainable construction, the circular economy, life-cycle assessment, sustainable
-                        building rehabilitation, building physics, and construction technology. Throughout his career,
-                        he has coordinated and participated in 33 competitively funded national and international
-                        research projects, 11 as leader or co-leader. He is the author or co-author of more than 500
-                        publications, including over 400 scientific journal articles, and three registered patents. He
-                        has also supervised or co-supervised 14 doctoral theses.</p>
                 </div>
             </div>
-            <!-- ========================================== -->
 
-            <!-- ========================================== -->
-            <!-- SPEAKER PROFILE BLOCK - COPY PASTE TO ADD MORE -->
-            <!-- ========================================== -->
-            <div class="speaker-card">
-                <div class="speaker-card-top">
-                    <div class="speaker-sidebar">
-                        <div class="speaker-photo-wrapper">
-                            <!-- Replace the src below with the speaker's photo URL -->
-                            <img src="https://raw.githubusercontent.com/bredliplaku/bccce.github.io/refs/heads/main/speakers/profile/Radmila_Salic_Makreska.jpg"
-                                alt="Prof. Dr. Radmila Salic Makreska" class="speaker-photo">
-                        </div>
+            <div class="panel-body speaker-bio">
+                <p>Prof. Dr. Luís Bragança is a Professor at the University of Minho, Portugal, where he serves as
+                    Director of the International Doctoral Programme in Sustainable Built Environment (iDiSBE),
+                    the Master's Programme in Sustainable Construction and Rehabilitation, and the Laboratory of
+                    Energy and Sustainable Construction. He is Chair of COST Action CircularB (CA21103) and
+                    President of iiSBE Portugal. From 2011 to 2021, he served as President of the International
+                    Initiative for a Sustainable Built Environment (iiSBE).</p>
+
+                <p>His scientific and professional activities focus on the sustainability of the built
+                    environment, sustainable construction, the circular economy, life-cycle assessment, sustainable
+                    building rehabilitation, building physics, and construction technology. Throughout his career,
+                    he has coordinated and participated in 33 competitively funded national and international
+                    research projects, 11 as leader or co-leader. He is the author or co-author of more than 500
+                    publications, including over 400 scientific journal articles, and three registered patents. He
+                    has also supervised or co-supervised 14 doctoral theses.</p>
+            </div>
+        </article>
+
+        <article class="panel speaker" id="radmila-salic-makreska">
+            <div class="speaker-head">
+                <img src="https://raw.githubusercontent.com/bredliplaku/bccce.github.io/refs/heads/main/speakers/profile/Radmila_Salic_Makreska.jpg"
+                    alt="Prof. Dr. Radmila Salic Makreska" class="speaker-photo" width="112" height="112" loading="lazy" decoding="async">
+                <div class="speaker-info">
+                    <span class="badge">Keynote Speaker</span>
+                    <h3 class="speaker-name"><span class="honorific">Prof. Dr.</span> Radmila Salic Makreska</h3>
+                    <p class="speaker-position">Professor and Deputy Director for International Cooperation &amp;
+                        Development, Institute of Earthquake Engineering and Engineering Seismology, North
+                        Macedonia</p>
+                    <div class="speaker-links">
+                        <a href="https://orcid.org/0000-0003-3571-1139" title="ORCID" target="_blank"
+                            rel="noopener noreferrer">ORCID</a>
+                        <a href="https://www.linkedin.com/in/radmila-salic-makreska-0a751320b/" title="LinkedIn"
+                            target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a href="https://www.iziis.ukim.edu.mk/en/"
+                            title="Institute of Earthquake Engineering and Engineering Seismology (UKIM-IZIIS)"
+                            target="_blank" rel="noopener noreferrer">UKIM-IZIIS</a>
                     </div>
-                    <div class="speaker-info-container">
-                        <div class="speaker-name">
-                            <span class="speaker-title">Prof. Dr.</span> Radmila Salic Makreska
-                        </div>
-
-                        <!-- Position and Department -->
-                        <div class="speaker-subtitle">Professor and Deputy Director for International Cooperation &amp;
-                            Development, <br> Institute of Earthquake Engineering and Engineering Seismology,
-                            North Macedonia</div>
-
-                        <div class="social-links">
-                            <a href="https://orcid.org/0000-0003-3571-1139" class="social-link" title="ORCID"
-                                aria-label="ORCID" target="_blank" rel="noopener noreferrer">
-                                <i class="fab fa-orcid"></i>
-                            </a>
-                            <a href="https://www.linkedin.com/in/radmila-salic-makreska-0a751320b/" class="social-link"
-                                title="LinkedIn" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
-                                <i class="fab fa-linkedin"></i>
-                            </a>
-                            <a href="https://www.iziis.ukim.edu.mk/en/" class="social-link"
-                                title="Institute of Earthquake Engineering and Engineering Seismology (UKIM-IZIIS)"
-                                aria-label="Institute of Earthquake Engineering and Engineering Seismology (UKIM-IZIIS)"
-                                target="_blank" rel="noopener noreferrer">
-                                <i class="fas fa-building-columns"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="speaker-description">
-                    <p>Prof. Dr. Radmila Salic Makreska is a Professor and the Deputy Director for International
-                        Cooperation &amp; Development at the Institute of Earthquake Engineering and Engineering
-                        Seismology (UKIM-IZIIS) in Skopje. Her professional activities encompass leading and
-                        contributing to projects for international organisations such as the UNDP, WHO, World Bank,
-                        EBRD, and JICA. Notably, she is a co-author of the Seismic Zoning Maps developed for the
-                        National Annex to Eurocode 8.</p>
-
-                    <p>Throughout her career, Prof. Dr. Salic Makreska has engaged in numerous training programmes and
-                        study visits across Europe and Asia. She serves on multiple national crisis and disaster
-                        management bodies, as well as professional and scientific associations. Since 2023, she has
-                        served as an Executive Committee member of the European Facilities for Earthquake Hazard and
-                        Risk (EFEHR).</p>
-
-                    <p>Her extensive academic record features over 60 scientific papers presented at national and
-                        international conferences, more than 120 professional reports, 16 peer-reviewed journal
-                        publications, and a forthcoming book published by Springer Nature. In recognition of her
-                        notable achievements in civil engineering practice, she has been a multi-time award recipient
-                        from the Macedonian Association of Structural Engineers.</p>
                 </div>
             </div>
-            <!-- ========================================== -->
 
-        </div>
+            <div class="panel-body speaker-bio">
+                <p>Prof. Dr. Radmila Salic Makreska is a Professor and the Deputy Director for International
+                    Cooperation &amp; Development at the Institute of Earthquake Engineering and Engineering
+                    Seismology (UKIM-IZIIS) in Skopje. Her professional activities encompass leading and
+                    contributing to projects for international organisations such as the UNDP, WHO, World Bank,
+                    EBRD, and JICA. Notably, she is a co-author of the Seismic Zoning Maps developed for the
+                    National Annex to Eurocode 8.</p>
+
+                <p>Throughout her career, Prof. Dr. Salic Makreska has engaged in numerous training programmes and
+                    study visits across Europe and Asia. She serves on multiple national crisis and disaster
+                    management bodies, as well as professional and scientific associations. Since 2023, she has
+                    served as an Executive Committee member of the European Facilities for Earthquake Hazard and
+                    Risk (EFEHR).</p>
+
+                <p>Her extensive academic record features over 60 scientific papers presented at national and
+                    international conferences, more than 120 professional reports, 16 peer-reviewed journal
+                    publications, and a forthcoming book published by Springer Nature. In recognition of her
+                    notable achievements in civil engineering practice, she has been a multi-time award recipient
+                    from the Macedonian Association of Structural Engineers.</p>
+            </div>
+        </article>
+
     </div>
 </body>
 

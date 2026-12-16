@@ -1,5 +1,5 @@
 /* ============================================================
-   SHARED.JS — 5th BCCCE 2027 Conference Website
+   scripts.js — 5th BCCCE 2027 Conference Website
    Injects shared HTML (top-bar, navbar, sponsors carousel,
    partners section, footer) and runs shared JS logic
    (mobile menu, scroll navbar, carousels, active nav, dates).
@@ -73,7 +73,7 @@
             `${BASE}/topics/`, `${BASE}/partners/`,
             `${BASE}/speakers/`, `${BASE}/committee/`, `${BASE}/venue/`
         ];
-        const authorsPaths = [`${BASE}/call/`, `${BASE}/register/`];
+        const authorsPaths = [`${BASE}/call/`, `${BASE}/register/`, `${BASE}/downloads/`];
         const sponsorsPath = `${BASE}/sponsors/`;
         const downloadsPath = `${BASE}/downloads/`;
 
@@ -81,13 +81,14 @@
     <!-- Top Bar -->
     <div class="top-bar">
         <div class="container">
-            <a href="http://epoka.edu.al" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; height: 18px;">
+            <a href="https://epoka.edu.al/" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; height: 18px;">
                 <img src="${BASE}/miscellaneous/EPOKA_Logo_horizontal_alt.png" alt="EPOKA University" style="height: 20px; filter: brightness(0) invert(1); opacity: 0.75;">
             </a>
             <div class="top-links">
-                <a href="http://epoka.edu.al" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-house"></i> Home</a><span style="opacity:0.3">|</span>
-                <a href="http://ce.epoka.edu.al" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-building"></i> Our Department</a><span style="opacity:0.3">|</span>
-                <a href="mailto:bccce@epoka.edu.al" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-envelope"></i> Contact</a><span style="opacity:0.3">|</span>
+                <a href="https://epoka.edu.al/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-house"></i> Home</a><span style="opacity:0.3" aria-hidden="true">|</span>
+                <a href="https://ce.epoka.edu.al/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-building"></i> Our Department</a><span style="opacity:0.3" aria-hidden="true">|</span>
+                <a href="https://akad.gov.al/en/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-building-columns"></i> Academy of Sciences of Albania</a><span style="opacity:0.3" aria-hidden="true">|</span>
+                <a href="${BASE}/contact/"><i class="fa-solid fa-envelope"></i> Contact</a><span style="opacity:0.3" aria-hidden="true">|</span>
                 
                 <div class="lang-switcher" id="lang-switcher">
                     <a href="javascript:void(0)" class="lang-btn" id="lang-btn" title="Translate Page">
@@ -106,7 +107,7 @@
                 <div id="google_translate_element"></div>
             </div>
             <div class="top-search">
-                <a href="javascript:void(0)" class="search-trigger" id="search-trigger" title="Search Site">
+                <a href="javascript:void(0)" class="search-trigger" id="search-trigger" title="Search Site (Ctrl+K)" aria-label="Search site">
                     <i class="fa-solid fa-magnifying-glass"></i>
                 </a>
             </div>
@@ -120,7 +121,7 @@
                 <div class="search-input-wrapper">
                     <i class="fa-solid fa-magnifying-glass"></i>
                     <input type="text" id="site-search-input" placeholder="Search conference pages, topics, or authors...">
-                    <button class="search-close" id="search-close">&times;</button>
+                    <button type="button" class="search-close" id="search-close" aria-label="Close search">&times;</button>
                 </div>
             </div>
             <div class="search-results" id="site-search-results">
@@ -142,9 +143,9 @@
                 </div>
             </a>
 
-            <div class="menu-toggle" id="mobile-menu-btn">
+            <button type="button" class="menu-toggle" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
                 <i class="fas fa-bars"></i>
-            </div>
+            </button>
 
             <ul class="nav-menu" id="nav-menu">
                 <li class="nav-item"><a href="${BASE}/"${isActive(`${BASE}/`) ? ' class="active-page"' : ''}>Home</a></li>
@@ -163,10 +164,11 @@
                     <div class="dropdown-content">
                         <a href="${BASE}/call/"${isActive(`${BASE}/call/`) ? ' class="active-page"' : ''}><i class="fa-regular fa-file-lines"></i> Call for Papers</a>
                         <a href="${BASE}/register/"${isActive(`${BASE}/register/`) ? ' class="active-page"' : ''}><i class="fa-regular fa-id-card"></i> Register</a>
+                        <a href="${downloadsPath}"${isActive(downloadsPath) ? ' class="active-page"' : ''}><i class="fa-regular fa-file-word"></i> Paper Templates</a>
                     </div>
                 </li>
                 <li class="nav-item"><a href="${sponsorsPath}" class="nav-sponsor-btn${isActive(sponsorsPath) ? ' active-page' : ''}">Sponsors</a></li>
-                <li class="nav-item mobile-only"><a href="mailto:bccce@epoka.edu.al"> Contact</a></li>
+                <li class="nav-item mobile-only"><a href="${BASE}/contact/"${isActive(`${BASE}/contact/`) ? ' class="active-page"' : ''}>Contact</a></li>
                 <li class="nav-item mobile-only">
                     <div class="lang-switcher mobile-lang-switcher">
                         <a href="javascript:void(0)" class="lang-btn" title="Translate Page">
@@ -200,9 +202,18 @@
     <!-- Sponsors Carousel -->
     <section class="sponsors-carousel">
         <div class="carousel-track">
-            <a href="https://ce.epoka.edu.al/" target="_blank" title="Department of Civil Engineering" class="sponsor-logo">
+            <a href="https://ce.epoka.edu.al/" target="_blank" rel="noopener noreferrer" title="Department of Civil Engineering, EPOKA University – Organiser" class="sponsor-logo">
                 <img src="${BASE}/miscellaneous/CE_Logo.png" alt="Department of Civil Engineering">
                 <span>Department of Civil Engineering</span>
+            </a>
+            <a href="https://akad.gov.al/en/" target="_blank" rel="noopener noreferrer" title="Academy of Sciences of Albania – Co-organiser" class="sponsor-logo">
+                <img src="${BASE}/miscellaneous/ASH_logo.png" alt="Academy of Sciences of Albania">
+                <span>Academy of Sciences of Albania</span>
+            </a>
+            <a href="https://www.maccaferri.com/al/" target="_blank" rel="noopener noreferrer" title="Maccaferri Balkans – Conference Sponsor" class="sponsor-logo is-sponsor">
+                <img src="${BASE}/miscellaneous/Maccaferri_logo.png" alt="Maccaferri">
+                <span>Maccaferri Balkans</span>
+                <em class="sponsor-tag"><i class="fa-solid fa-star"></i> Sponsor</em>
             </a>
         </div>
     </section>`;
@@ -225,13 +236,21 @@
         <div class="container">
             <h2 class="section-title">Partner Institutions</h2>
             <div class="partners-track">
-                <a href="https://www.iziis.ukim.edu.mk/en/" class="partner" title="IZIIS">
-                    <img src="${BASE}/miscellaneous/iziis.png" alt="IZIIS">
+                <a href="https://institutindertimit.gov.al/en/" target="_blank" rel="noopener noreferrer" class="partner" title="Construction Institute">
+                    <img src="${BASE}/miscellaneous/IN_logo.png" alt="Construction Institute" loading="lazy">
+                    <span>Construction Institute</span>
+                </a>
+                <a href="https://www.iziis.ukim.edu.mk/en/" target="_blank" rel="noopener noreferrer" class="partner" title="IZIIS">
+                    <img src="${BASE}/miscellaneous/iziis.png" alt="IZIIS" loading="lazy">
                     <span>Institute of Earthquake Engineering &amp; Engineering Seismology</span>
+                </a>
+                <a href="https://www.poliba.it/en/" target="_blank" rel="noopener noreferrer" class="partner" title="Polytechnic University of Bari">
+                    <img src="${BASE}/miscellaneous/logo_poliba_esteso_trasparente.png" alt="Polytechnic University of Bari" loading="lazy">
+                    <span>Polytechnic University of Bari</span>
                 </a>
             </div>
             <div style="text-align: center;">
-                <a href="#become-partner" class="cta-subtle">Become a Partner</a>
+                <a href="${BASE}/partners/" class="cta-subtle">Become a Partner</a>
             </div>
         </div>
     </section>`;
@@ -244,22 +263,22 @@
             <div class="footer-grid">
                 <div>
                     <div class="footer-logo">
-                        <img src="${BASE}/miscellaneous/EPOKA_Logo_horizontal_alt.png" alt="EPOKA University" height="40" style="margin-bottom: 10px;">
+                        <img src="${BASE}/miscellaneous/EPOKA_Logo_horizontal_alt.png" alt="EPOKA University" height="40" style="margin-bottom: 10px;" loading="lazy">
                     </div>
                     <p style="font-size: 0.9rem;">
                         Leading the regional academic standards in Civil Engineering through innovation, rigorous research, and cross-border collaboration.
                     </p>
                     <div class="footer-links">
-                        <a href="https://conf.epoka.edu.al/" target="_blank" rel="noopener noreferrer"">Other Conferences</a>
+                        <a href="https://conf.epoka.edu.al/" target="_blank" rel="noopener noreferrer">Other Conferences</a>
                         <a href="https://epoka.edu.al/content/ODY5/About-Us/Privacy-Policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
-                        <a href="mailto:info@epoka.edu.al" target="_blank" rel="noopener noreferrer">info@epoka.edu.al</a>
+                        <a href="mailto:info@epoka.edu.al">info@epoka.edu.al</a>
                     </div>
                 </div>
                 <div class="social-links">
-                    <a href="http://www.facebook.com/UniEpoka" target="_blank" class="social-link"><i class="fab fa-facebook-f"></i></a>
-                    <a href="https://instagram.com/epokauniversity" target="_blank" class="social-link"><i class="fab fa-instagram"></i></a>
-                    <a href="http://www.linkedin.com/company/epoka-university" target="_blank" class="social-link"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="http://www.youtube.com/UniEpoka" target="_blank" class="social-link"><i class="fab fa-youtube"></i></a>
+                    <a href="https://www.facebook.com/UniEpoka" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="EPOKA University on Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/epokauniversity" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="EPOKA University on Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com/company/epoka-university" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="EPOKA University on LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://www.youtube.com/UniEpoka" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="EPOKA University on YouTube"><i class="fab fa-youtube"></i></a>
                 </div>
             </div>
             <div class="footer-bottom">
@@ -293,8 +312,11 @@
         menuBtn.addEventListener('click', () => {
             navMenu.classList.toggle('active');
             document.body.classList.toggle('nav-open');
+            const isOpen = navMenu.classList.contains('active');
+            menuBtn.setAttribute('aria-expanded', String(isOpen));
+            menuBtn.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
             const icon = menuBtn.querySelector('i');
-            if (navMenu.classList.contains('active')) {
+            if (isOpen) {
                 icon.classList.remove('fa-bars');
                 icon.classList.add('fa-times');
             } else {
@@ -351,6 +373,10 @@
             originalChildren.forEach(child => {
                 let clone = child.cloneNode(true);
                 clone.classList.add('clone');
+                // Duplicates exist only for the seamless scroll: hide them from
+                // screen readers and keyboard focus
+                clone.setAttribute('aria-hidden', 'true');
+                clone.setAttribute('tabindex', '-1');
                 track.appendChild(clone);
             });
 
@@ -391,6 +417,24 @@
         }
     });
 
+    // ── Timeline date parsing ───────────────────────────────
+    // Parses labels like "20 December 2026" or "13–15 May 2027" into local
+    // dates. Done by hand because new Date("20 December 2026") is not
+    // reliable across browsers (Safari returns Invalid Date for some forms).
+    const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july',
+        'august', 'september', 'october', 'november', 'december'];
+
+    function parseDateLabel(text) {
+        const m = text.trim().match(/^(\d{1,2})(?:\s*[-–]\s*(\d{1,2}))?\s+([A-Za-z]+)\s+(\d{4})$/);
+        if (!m) return null;
+        const month = MONTHS.indexOf(m[3].toLowerCase());
+        if (month === -1) return null;
+        const year = Number(m[4]);
+        const start = new Date(year, month, Number(m[1]));
+        const end = new Date(year, month, Number(m[2] || m[1]));
+        return { start, end, isRange: Boolean(m[2]) };
+    }
+
     // Dynamic timeline dates (for pages that have a timeline)
     const dateElements = document.querySelectorAll('.timeline-item');
     if (dateElements.length > 0) {
@@ -403,22 +447,17 @@
             const title = item.querySelector('.date-title');
             if (!label || !title) return;
 
-            const dateStr = label.textContent.trim();
-            let targetDateStr = dateStr;
-            const rangeMatch = targetDateStr.match(/^(\d+)[\-–](\d+)\s+(.+)$/);
-            if (rangeMatch) {
-                targetDateStr = `${rangeMatch[1]} ${rangeMatch[3]}`;
-            }
+            const parsed = parseDateLabel(label.textContent);
+            if (!parsed) return;
 
-            const targetDate = new Date(targetDateStr);
-            if (!isNaN(targetDate)) {
-                targetDate.setHours(23, 59, 59, 999);
+            // A deadline stays "open" until the end of its (last) day
+            const deadline = new Date(parsed.end);
+            deadline.setHours(23, 59, 59, 999);
 
-                if (targetDate < now) {
-                    item.classList.add('item-past');
-                } else if (targetDate <= sevenDaysFromNow) {
-                    item.classList.add('item-upcoming');
-                }
+            if (deadline < now) {
+                item.classList.add('item-past');
+            } else if (parsed.start <= sevenDaysFromNow) {
+                item.classList.add('item-upcoming');
             }
         });
     }
@@ -431,37 +470,18 @@
         dateItems.forEach(item => {
             const label = item.querySelector('.date-label');
             const title = item.querySelector('.date-title');
-            if (label && title) {
-                let dateStr = label.textContent.trim();
-                let summary = title.textContent.trim();
+            if (!label || !title) return;
 
-                // Handle ranges like "13–15 May 2027"
-                const rangeMatch = dateStr.match(/^(\d+)[\-–](\d+)\s+(.+)$/);
-                let startDateStr = dateStr;
-                let endDateStr = dateStr;
+            const parsed = parseDateLabel(label.textContent);
+            if (!parsed) return;
 
-                if (rangeMatch) {
-                    startDateStr = `${rangeMatch[1]} ${rangeMatch[3]}`;
-                    endDateStr = `${rangeMatch[2]} ${rangeMatch[3]}`;
-                }
-
-                const start = new Date(startDateStr);
-                let end = new Date(endDateStr);
-
-                if (!isNaN(start)) {
-                    // Set default times (9 AM to 5 PM)
-                    start.setHours(9, 0, 0);
-                    if (isNaN(end)) end = new Date(start);
-                    end.setHours(17, 0, 0);
-
-                    events.push({
-                        start,
-                        end,
-                        summary: "BCCCE 2027: " + summary,
-                        description: "Important date for 5th International Balkans Conference on Challenges of Civil Engineering (BCCCE 2027). Visit https://bccce.epoka.edu.al for details."
-                    });
-                }
-            }
+            events.push({
+                start: parsed.start,
+                end: parsed.end,
+                isConference: parsed.isRange,
+                summary: 'BCCCE 2027: ' + title.textContent.trim(),
+                description: 'Important date for the 5th International Balkans Conference on Challenges of Civil Engineering (BCCCE 2027). Details: https://bccce.epoka.edu.al/2027/'
+            });
         });
 
         if (events.length === 0) return;
@@ -469,23 +489,37 @@
         let icsContent = [
             'BEGIN:VCALENDAR',
             'VERSION:2.0',
-            'PRODID:-//EPOKA University//BCCCE//EN',
+            'PRODID:-//EPOKA University//BCCCE 2027//EN',
             'CALSCALE:GREGORIAN',
-            'METHOD:PUBLISH'
+            'METHOD:PUBLISH',
+            'X-WR-CALNAME:BCCCE 2027'
         ];
 
-        const formatDate = (date) => {
-            return date.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
-        };
+        const pad = (n) => String(n).padStart(2, '0');
+        // All-day events use plain local dates (YYYYMMDD), no time zone shift
+        const formatDay = (date) => `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}`;
+        const stamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+        // RFC 5545 text escaping
+        const esc = (s) => s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
 
         events.forEach(event => {
+            // DTEND is exclusive for all-day events: the day after the last day
+            const endExclusive = new Date(event.end);
+            endExclusive.setDate(endExclusive.getDate() + 1);
+            const slug = event.summary.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
             icsContent.push('BEGIN:VEVENT');
-            icsContent.push(`DTSTAMP:${formatDate(new Date())}`);
-            icsContent.push(`DTSTART:${formatDate(event.start)}`);
-            icsContent.push(`DTEND:${formatDate(event.end)}`);
-            icsContent.push(`SUMMARY:${event.summary}`);
-            icsContent.push(`DESCRIPTION:${event.description}`);
-            icsContent.push(`LOCATION:EPOKA University, Tirana, Albania`);
+            // Stable UID: re-importing updates the event instead of duplicating it
+            icsContent.push(`UID:${formatDay(event.start)}-${slug}@bccce.epoka.edu.al`);
+            icsContent.push(`DTSTAMP:${stamp}`);
+            icsContent.push(`DTSTART;VALUE=DATE:${formatDay(event.start)}`);
+            icsContent.push(`DTEND;VALUE=DATE:${formatDay(endExclusive)}`);
+            icsContent.push(`SUMMARY:${esc(event.summary)}`);
+            icsContent.push(`DESCRIPTION:${esc(event.description)}`);
+            if (event.isConference) {
+                icsContent.push(`LOCATION:${esc('EPOKA University, Tirana, Albania')}`);
+            }
+            icsContent.push('TRANSP:TRANSPARENT');
             icsContent.push('END:VEVENT');
         });
 
@@ -622,13 +656,15 @@
         const siteIndex = [
             { title: 'Home', path: `${BASE}/`, tags: 'index welcome website conference' },
             { title: 'Topics & Tracks', path: `${BASE}/topics/`, tags: 'areas themes subjects technical' },
-            { title: 'Hosts & Partners', path: `${BASE}/partners/`, tags: 'institutions epoka iziis collaboration' },
+            { title: 'Hosts & Partners', path: `${BASE}/partners/`, tags: 'institutions epoka academy sciences albania akademia shkencave iziis construction institute polytechnic bari poliba collaboration' },
             { title: 'Keynote Speakers', path: `${BASE}/speakers/`, tags: 'guests plenary experts' },
             { title: 'Conference Committee', path: `${BASE}/committee/`, tags: 'organising scientific members people' },
-            { title: 'Contact Information', path: `${BASE}/contact/`, tags: 'email address location map secretariat' },
+            { title: 'Contact Information', path: `${BASE}/contact/`, tags: 'email address location map secretariat phone academy sciences' },
             { title: 'Call for Papers', path: `${BASE}/call/`, tags: 'submission authors guide manuscript publishing' },
             { title: 'Registration & Fees', path: `${BASE}/register/`, tags: 'signup payment attendance categories' },
-            { title: 'Sponsorship Packages', path: `${BASE}/sponsors/`, tags: 'tiers partnership support platinum gold' }
+            { title: 'Paper Templates', path: `${BASE}/downloads/`, tags: 'downloads template word docx latex tex format manuscript' },
+            { title: 'Conference Venue', path: `${BASE}/venue/`, tags: 'location place campus tirana travel accommodation' },
+            { title: 'Sponsorship Packages', path: `${BASE}/sponsors/`, tags: 'tiers partnership support platinum gold maccaferri' }
         ];
 
         function toggleSearch(show) {
@@ -657,31 +693,57 @@
             );
 
             if (filtered.length === 0) {
-                searchResults.innerHTML = `<div class="search-no-results">No pages found matching "${query}"</div>`;
+                const empty = document.createElement('div');
+                empty.className = 'search-no-results';
+                empty.textContent = `No pages found matching "${query}"`;
+                searchResults.appendChild(empty);
                 return;
             }
 
             filtered.forEach(item => {
-                const div = document.createElement('div');
-                div.className = 'search-result-item';
-                div.innerHTML = `
+                // Real links: keyboard-focusable, middle-click / open-in-new-tab work
+                const link = document.createElement('a');
+                link.className = 'search-result-item';
+                link.href = item.path;
+                // Show a clean path ("/topics") instead of the relative "../topics/"
+                const displayPath = item.path.replace(/^\.{1,2}/, '').replace(/\/$/, '') || '/';
+                link.innerHTML = `
                     <div class="result-icon"><i class="fa-solid fa-file-lines"></i></div>
                     <div class="result-info">
-                        <div class="result-title">${item.title}</div>
-                        <div class="result-path">${item.path.replace(/\/$/, '') || 'Home'}</div>
+                        <div class="result-title"></div>
+                        <div class="result-path"></div>
                     </div>
                 `;
-                div.onclick = () => window.location.href = item.path;
-                searchResults.appendChild(div);
+                link.querySelector('.result-title').textContent = item.title;
+                link.querySelector('.result-path').textContent = displayPath;
+                searchResults.appendChild(link);
             });
         }
 
         searchTrigger.onclick = () => toggleSearch(true);
         searchClose.onclick = () => toggleSearch(false);
-        
-        // Close on Esc
+
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && searchOverlay.classList.contains('active')) toggleSearch(false);
+            const isOpen = searchOverlay.classList.contains('active');
+            // Close on Esc
+            if (e.key === 'Escape' && isOpen) {
+                toggleSearch(false);
+                return;
+            }
+            // Open with Ctrl/Cmd+K, or "/" when not typing in a field
+            const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '');
+            if (!isOpen && ((e.key === 'k' && (e.ctrlKey || e.metaKey)) || (e.key === '/' && !typing))) {
+                e.preventDefault();
+                toggleSearch(true);
+            }
+        });
+
+        // Enter opens the first result
+        searchInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const first = searchResults.querySelector('a.search-result-item');
+                if (first) window.location.href = first.href;
+            }
         });
 
         // Close on background click
@@ -718,7 +780,7 @@
 
     const gtScript = document.createElement('script');
     gtScript.type = 'text/javascript';
-    gtScript.src = '//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+    gtScript.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
     document.body.appendChild(gtScript);
 
 })();

@@ -245,7 +245,13 @@ p {
     transition: all 0.2s;
 }
 
-.search-result-item:hover {
+.search-result-item {
+    color: inherit;
+    text-decoration: none;
+}
+
+.search-result-item:hover,
+.search-result-item:focus-visible {
     background: var(--primary-light);
     transform: translateX(4px);
 }
@@ -270,7 +276,6 @@ p {
 .result-path {
     font-size: 0.75rem;
     color: var(--text-muted);
-    text-transform: capitalize;
 }
 
 .search-suggestions {
@@ -577,6 +582,11 @@ body {
     font-size: 1.5rem;
     color: var(--primary);
     cursor: pointer;
+    /* It's a <button>: reset native button styling */
+    background: none;
+    border: 0;
+    padding: 0;
+    font-family: inherit;
 }
 
 /* ── Dropdown ────────────────────────────────────────────── */
@@ -915,22 +925,25 @@ body {
     gap: 12px;
     flex-shrink: 0;
     transition: var(--transition);
-    opacity: 0.6;
-    filter: grayscale(100%);
     text-decoration: none;
     color: var(--text-muted);
+    position: relative;
 }
 
 .sponsor-logo span {
     font-size: 0.85rem;
     font-weight: 500;
     text-align: center;
+    opacity: 0.75;
+    transition: var(--transition);
 }
 
 .sponsor-logo:hover {
-    opacity: 1;
-    filter: grayscale(0%);
     color: var(--primary);
+}
+
+.sponsor-logo:hover span {
+    opacity: 1;
 }
 
 .sponsor-logo img {
@@ -939,6 +952,44 @@ body {
     max-width: 180px;
     object-fit: contain;
     display: block;
+    /* Greyscale on the logo only, so the gold sponsor tag keeps its colour */
+    opacity: 0.6;
+    filter: grayscale(100%);
+    transition: var(--transition);
+}
+
+.sponsor-logo:hover img {
+    opacity: 1;
+    filter: grayscale(0%);
+}
+
+/* Sponsor (as opposed to organiser) marker: gold name + small pill */
+.sponsor-logo.is-sponsor span {
+    color: #856A00;
+}
+
+.sponsor-tag {
+    position: absolute;
+    top: -14px;
+    right: -18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #FFD54F, var(--accent));
+    color: #5C4300;
+    font-size: 0.6rem;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    box-shadow: 0 2px 6px rgba(184, 134, 11, 0.35);
+    pointer-events: none;
+}
+
+.sponsor-tag i {
+    font-size: 0.55rem;
 }
 
 @keyframes scroll-carousel {
@@ -1560,6 +1611,42 @@ body {
     top: 0 !important;
 }
 
+/* ── Accessibility ───────────────────────────────────────── */
+/* Visible focus ring for keyboard users (mouse clicks stay clean) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* Respect the OS "reduce motion" setting: stop the logo carousels
+   and entrance animations */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .carousel-track,
+    .partners-track {
+        animation: none !important;
+        flex-wrap: wrap;
+        width: auto !important;
+    }
+
+    .carousel-track .clone,
+    .partners-track .clone {
+        display: none !important;
+    }
+}
+
 /* ── Print ───────────────────────────────────────────────── */
 @media print {
     body {
@@ -1569,7 +1656,10 @@ body {
     .top-bar,
     .navbar,
     .cta-card,
-    .footer {
+    .footer,
+    .search-overlay,
+    .sponsors-carousel,
+    .partners-section {
         display: none !important;
     }
 

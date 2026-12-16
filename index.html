@@ -8,7 +8,7 @@
     <meta name="base-path" content=".">
     <title>5th BCCCE 2027 - Civil Engineering Conference</title>
     <meta name="description"
-        content="5th International Balkans Conference on Challenges of Civil Engineering (BCCCE 2027), Tirana, Albania.">
+        content="5th International Balkans Conference on Challenges of Civil Engineering (BCCCE 2027), Tirana, Albania, organised by the Department of Civil Engineering at EPOKA University, with the Academy of Sciences of Albania as co-organiser.">
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css">
@@ -51,6 +51,38 @@
             max-width: 800px;
             margin: 0 auto;
             animation: fadeInUp 0.8s ease-out;
+        }
+
+        /* Organiser + co-organiser logos (EPOKA + Academy of Sciences of Albania) */
+        .hero-logos {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .hero-logos img {
+            display: block;
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
+        }
+
+        .hero-logo-epoka {
+            height: 60px;
+        }
+
+        .hero-logo-ash {
+            height: 80px;
+            /* Render the gold logo white, like the EPOKA logo */
+            filter: brightness(0) invert(1);
+        }
+
+        .hero-logo-divider {
+            width: 1px;
+            height: 56px;
+            background: rgba(255, 255, 255, 0.5);
         }
 
         .badge {
@@ -135,6 +167,13 @@
 
         .message-text strong {
             color: var(--text-main);
+        }
+
+        /* Link that reads as plain text */
+        .message-text .plain-link,
+        .message-text .plain-link:hover {
+            color: inherit;
+            text-decoration: none;
         }
 
         .signature {
@@ -352,9 +391,22 @@
                 padding: 80px 0;
             }
 
-            .hero-content img {
-                height: 45px !important;
-                margin-bottom: 16px !important;
+            .hero-logos {
+                flex-direction: column;
+                gap: 14px;
+                margin-bottom: 20px;
+            }
+
+            .hero-logo-divider {
+                display: none;
+            }
+
+            .hero-logo-epoka {
+                height: 40px;
+            }
+
+            .hero-logo-ash {
+                height: 60px;
             }
 
             .hero h1 {
@@ -407,8 +459,11 @@
     <!-- Hero Section -->
     <header class="hero">
         <div class="container hero-content">
-            <img src="./miscellaneous/EPOKA_Logo_horizontal_alt.png" alt="EPOKA Logo"
-                style="height: 60px; margin-bottom: 24px; display: block; margin-left: auto; margin-right: auto;">
+            <div class="hero-logos">
+                <img src="./miscellaneous/EPOKA_Logo_horizontal_alt.png" alt="EPOKA University" class="hero-logo-epoka">
+                <span class="hero-logo-divider" aria-hidden="true"></span>
+                <img src="./miscellaneous/ASH_logo.png" alt="Academy of Sciences of Albania" class="hero-logo-ash">
+            </div>
             <div class="badge"><i class="fas fa-calendar-alt"></i> 13–15 May 2027</div>
             <h1>5th International Balkans Conference on Challenges of Civil Engineering</h1>
             <p>Bringing together researchers, academics, and professionals to discuss recent developments and
@@ -435,9 +490,10 @@
 
             <div class="message-text">
                 <p>Dear Colleague,</p>
-                <p>The Department of Civil Engineering at EPOKA University is pleased to invite you to the <strong>5th
-                        International Balkans Conference on Challenges of Civil Engineering (BCCCE 2027)</strong>, which
-                    will take place in Tirana, Albania, on 13&ndash;15 May 2027.</p>
+                <p>The Department of Civil Engineering at EPOKA University, with the <a href="https://akad.gov.al/en/"
+                        target="_blank" rel="noopener noreferrer" class="plain-link">Academy of Sciences of Albania</a> as
+                    co-organiser, is pleased to invite you to the <strong>5th International Balkans Conference on Challenges of Civil Engineering (BCCCE
+                        2027)</strong>, which will take place in Tirana, Albania, on 13&ndash;15 May 2027.</p>
 
                 <p>The BCCCE conference series has become an established platform uniting researchers, academics, and
                     professionals to discuss recent developments and challenges in civil engineering. The conference

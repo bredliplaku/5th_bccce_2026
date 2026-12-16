@@ -4,18 +4,26 @@
 <head>
     <meta charset="UTF-8">
     <style>
-        /* CSS Robustness & Isolation Overrides */
-        :root {
-            --primary: #00539F;
-            --primary-dark: #003B73;
-            --primary-light: #EBF3FA;
-            --accent: #FFB81C;
-            --text-main: #1A1A1A;
-            --text-muted: #555555;
-            --bg-white: #FFFFFF;
-            --border: #E2E8F0;
-            --radius-rough: 2px;
-            --shadow-subtle: 0 4px 12px rgba(0, 0, 0, 0.05);
+        /* ── BCCCE section base ───────────────────────────────────────────
+           Shared by every section.html: keep the copies in step.
+           These pages are pasted into the EPOKA CMS, whose stylesheets put
+           Arial 12px #000 and float:left on every div/p/td and a red
+           underline on a:hover. Everything is scoped to .isolated-content
+           so it wins over those element rules. */
+        .isolated-content {
+            --brand: #00539F;
+            --brand-dark: #003B73;
+            --brand-tint: #EEF4FA;
+            --gold: #FFB81C;
+            --gold-tint: #FFF6DD;
+            --gold-line: #F1D58A;
+            --gold-text: #7A5B00;
+            --ink: #1B2631;
+            --text: #3A4550;
+            --muted: #66717D;
+            --rule: #D5DCE4;
+            --rule-soft: #E8EDF2;
+            --surface: #F6F8FB;
         }
 
         .isolated-content,
@@ -26,288 +34,370 @@
         }
 
         .isolated-content {
-            font-family: 'Google Sans Flex', 'Plus Jakarta Sans', sans-serif !important;
-            color: var(--text-main) !important;
-            line-height: 1.5 !important;
-            width: 100% !important;
-            max-width: 100% !important;
             display: block !important;
             clear: both !important;
-            padding: 15px 0 !important;
-            background: var(--bg-white) !important;
-            text-align: left !important;
-            overflow: hidden !important;
+            width: 100% !important;
+            max-width: 100% !important;
             min-width: 0 !important;
-            box-sizing: border-box !important;
-        }
-
-        /* Page Hero Styles (Centered Blue Bar) */
-        .page-hero-mini {
-            background: var(--primary) !important;
-            color: white !important;
-            padding: 10px 15px !important;
-            border-radius: var(--radius-rough) !important;
-            font-size: 0.85rem !important;
-            font-weight: 700 !important;
-            margin: 0 0 20px 0 !important;
-            display: block !important;
-            text-align: center !important;
-            text-transform: uppercase !important;
-            letter-spacing: 2px !important;
-            user-select: none !important;
-            width: 100% !important;
-        }
-
-        .page-hero-mini h1 {
-            font-size: 0.85rem !important;
-            margin: 0 !important;
-            color: white !important;
-            text-align: center !important;
-            display: block !important;
-        }
-
-        .intro-text {
-            font-size: 0.95rem !important;
-            color: var(--text-muted) !important;
-            margin: 0 auto 20px auto !important;
+            overflow: hidden !important;
+            padding: 12px 0 !important;
+            background: #FFFFFF !important;
+            font-family: Arial, Helvetica, sans-serif !important;  /* the CMS's own font */
+            font-size: 14px !important;
             line-height: 1.6 !important;
-            text-align: justify !important;
-            hyphens: auto !important;
-            -webkit-hyphens: auto !important;
-        }
-
-        .call-list-group {
-            display: flex !important;
-            flex-direction: column !important;
-            gap: 12px !important;
-            margin: 0 !important;
-            width: 100% !important;
-        }
-
-        .call-card {
-            background: var(--bg-white) !important;
-            padding: 20px !important;
-            border-radius: var(--radius-rough) !important;
-            border: 1px solid var(--border) !important;
-            display: flex !important;
-            flex-direction: column !important;
-            align-items: flex-start !important;
-            gap: 12px !important;
-            transition: all 0.2s ease-in-out !important;
-            width: 100% !important;
-            position: relative !important;
-            cursor: default !important;
-        }
-
-        .call-card:hover {
-            border-color: var(--primary) !important;
-            box-shadow: 0 4px 12px rgba(0, 83, 159, 0.05) !important;
-            background: #FAFBFF !important;
-        }
-
-        .card-header {
-            display: flex !important;
-            align-items: center !important;
-            gap: 12px !important;
-            width: 100% !important;
-        }
-
-        .icon-wrapper {
-            width: 38px !important;
-            height: 38px !important;
-            background: var(--primary-light) !important;
-            color: var(--primary) !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            border-radius: var(--radius-rough) !important;
-            flex-shrink: 0 !important;
-        }
-
-        .icon-wrapper svg {
-            width: 20px !important;
-            height: 20px !important;
-            fill: currentColor !important;
-        }
-
-        .call-card h2 {
-            font-size: 1.05rem !important;
-            color: var(--primary-dark) !important;
-            font-weight: 700 !important;
-            margin: 0 !important;
-            line-height: 1.3 !important;
-        }
-
-        .call-card p,
-        .call-card ul {
-            font-size: 0.9rem !important;
-            color: var(--text-muted) !important;
-            margin: 0 !important;
-            line-height: 1.5 !important;
-            width: 100% !important;
-        }
-
-        .call-card p {
-            text-align: justify !important;
-            hyphens: auto !important;
-            -webkit-hyphens: auto !important;
-        }
-
-        .call-card ul {
-            padding-left: 20px !important;
+            color: var(--text) !important;
             text-align: left !important;
+            cursor: default;
         }
 
-        .call-card li {
-            margin-bottom: 6px !important;
+        /* Buttons and inputs don't inherit the page font by default. */
+        .isolated-content button,
+        .isolated-content input {
+            font-family: inherit;
         }
 
-        .call-card li:last-child {
-            margin-bottom: 0 !important;
+        /* Undo the CMS element rules (size, colour, float, fixed width). */
+        .isolated-content div,
+        .isolated-content p,
+        .isolated-content td,
+        .isolated-content th,
+        .isolated-content li {
+            float: none;
+            width: auto;
+            font-size: inherit;
+            line-height: inherit;
+            color: inherit;
         }
 
-        .button-row {
-            display: flex !important;
-            flex-wrap: wrap !important;
-            gap: 10px !important;
-            margin-top: 4px !important;
-            width: 100% !important;
+        .isolated-content div,
+        .isolated-content td {
+            font-weight: inherit;
         }
 
-        .action-button-compact {
-            display: inline-flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            gap: 6px !important;
-            background: var(--primary) !important;
-            color: white !important;
-            padding: 8px 14px !important;
-            border-radius: var(--radius-rough) !important;
-            font-weight: 600 !important;
-            font-size: 0.82rem !important;
-            transition: all 0.2s ease-in-out !important;
-            cursor: pointer !important;
-            text-decoration: none !important;
-            border: 1px solid var(--primary-dark) !important;
-            box-shadow: var(--shadow-subtle) !important;
+        .isolated-content a {
+            color: var(--brand);
+            text-decoration: none;
+            cursor: pointer;
         }
 
-        .action-button-compact:hover {
-            background: var(--primary-dark) !important;
+        .isolated-content a:hover {
+            color: var(--brand-dark);
+            text-decoration: underline;
         }
 
-        .action-button-compact.secondary {
-            background: var(--bg-white) !important;
-            color: var(--primary) !important;
-            border: 1.5px solid var(--primary) !important;
-            box-shadow: none !important;
+        .isolated-content button {
+            cursor: pointer;
         }
 
-        .action-button-compact.secondary:hover {
-            background: var(--primary-light) !important;
-            color: var(--primary-dark) !important;
-            border-color: var(--primary-dark) !important;
+        .isolated-content input {
+            cursor: text;
         }
 
-        .action-button-compact svg {
-            width: 16px !important;
-            height: 16px !important;
-            fill: currentColor !important;
-            flex-shrink: 0 !important;
+        .isolated-content a:focus-visible,
+        .isolated-content button:focus-visible,
+        .isolated-content input:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 2px;
         }
 
-        /* SVG Overrides */
-        svg {
-            vertical-align: middle !important;
+        .isolated-content svg.icon {
+            display: inline-block;
+            flex-shrink: 0;
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+            vertical-align: middle;
+        }
+
+        /* Printing: drop interactive controls, keep blocks whole. */
+        @media print {
+            .isolated-content .filter-box,
+            .isolated-content .copy-btn,
+            .isolated-content .dir-btn,
+            .isolated-content .copy-toast,
+            .isolated-content .member-link {
+                display: none !important;
+            }
+
+            .isolated-content .panel,
+            .isolated-content .topic,
+            .isolated-content .member,
+            .isolated-content .reason {
+                break-inside: avoid;
+            }
+        }
+
+        /* Section title: EPOKA-blue bar with a gold rule. Not selectable. */
+        .isolated-content .sec-title {
+            display: block;
+            margin: 0 0 16px;
+            padding: 10px 14px 9px;
+            border-bottom: 3px solid var(--gold);
+            background: var(--brand);
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.35;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        /* Sub-heading followed by a thin rule to the right. */
+        .isolated-content .sec-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 26px 0 12px;
+            color: var(--brand-dark);
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.35;
+        }
+
+        .isolated-content .sec-heading::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--rule);
+        }
+
+        .isolated-content .lead {
+            margin: 0 0 18px;
+            text-align: justify;
+            hyphens: auto;
+            -webkit-hyphens: auto;
+        }
+
+        /* Panel: framed block with a tinted header. */
+        .isolated-content .panel {
+            border: 1px solid var(--rule);
+            border-radius: 3px;
+            background: #FFFFFF;
+            overflow: hidden;
+        }
+
+        .isolated-content .panel + .panel {
+            margin-top: 12px;
+        }
+
+        .isolated-content .panel-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--rule);
+            background: var(--surface);
+            color: var(--brand-dark);
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.35;
+        }
+
+        .isolated-content .panel-head .icon {
+            color: var(--brand);
+        }
+
+        .isolated-content .panel-body {
+            padding: 14px;
+        }
+
+        /* Small gold label, e.g. a committee role. */
+        .isolated-content .badge {
+            display: inline-block;
+            padding: 0 7px;
+            border: 1px solid var(--gold-line);
+            border-radius: 2px;
+            background: var(--gold-tint);
+            color: var(--gold-text);
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 18px;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            vertical-align: middle;
+        }
+
+        .isolated-content .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 15px;
+            border: 1px solid var(--brand);
+            border-radius: 3px;
+            background: var(--brand);
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.4;
+            text-decoration: none;
+        }
+
+        .isolated-content .btn .icon {
+            width: 16px;
+            height: 16px;
+        }
+
+        .isolated-content .btn:hover {
+            border-color: var(--brand-dark);
+            background: var(--brand-dark);
+            color: #FFFFFF;
+            text-decoration: none;
+        }
+
+        .isolated-content .btn-outline {
+            background: #FFFFFF;
+            color: var(--brand);
+        }
+
+        .isolated-content .btn-outline:hover {
+            border-color: var(--brand-dark);
+            background: var(--brand-tint);
+            color: var(--brand-dark);
+        }
+
+        .isolated-content .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* Notice box */
+        .isolated-content .note {
+            padding: 10px 12px;
+            border-left: 3px solid var(--brand);
+            background: var(--brand-tint);
+            font-size: 13px;
+        }
+
+        .isolated-content .note + .note {
+            margin-top: 8px;
+        }
+
+        .isolated-content .note strong {
+            color: var(--ink);
+        }
+
+        .isolated-content .note-gold {
+            border-left-color: var(--gold);
+            background: var(--gold-tint);
+        }
+
+        /* Bulleted list with square brand bullets */
+        .isolated-content .list {
+            margin: 0 0 0 18px;
+            list-style: square;
+        }
+
+        .isolated-content .list li {
+            margin-bottom: 4px;
+            padding-left: 2px;
+        }
+
+        .isolated-content .list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .isolated-content .list li::marker {
+            color: var(--brand);
+        }
+
+        /* ── Paper guidelines ────────────────────────────────────────── */
+        .isolated-content .step-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 24px;
+            height: 24px;
+            border-radius: 2px;
+            background: var(--brand);
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .isolated-content .btn-meta {
+            font-size: 12px;
+            font-weight: 400;
+            opacity: 0.85;
+        }
+
+        .isolated-content .step-body p {
+            margin: 0 0 12px;
+        }
+
+        .isolated-content .step-body .list + .btn-row {
+            margin-top: 14px;
         }
     </style>
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap"
-        rel="stylesheet">
 </head>
 
 <body>
 
-    <div class="isolated-content">
-        <!-- Hero Header Piece -->
-        <header class="page-hero-mini" id="call-hero">
-            <h1>Paper Guidelines</h1>
-        </header>
+    <div class="isolated-content" lang="en">
 
-        <p class="intro-text">
+        <p class="lead">
             We warmly welcome you to the official guidelines for conference submissions. We invite you to review the
             information below, which outlines our formatting practices and academic expectations to help you smoothly
             prepare your manuscript.
         </p>
 
-        <div class="call-list-group">
-            <div class="call-card">
-                <div class="card-header">
-                    <div class="icon-wrapper">
-                        <svg viewBox="0 0 24 24">
-                            <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
-                        </svg>
-                    </div>
-                    <h2>1. Paper Template</h2>
-                </div>
+        <div class="panel">
+            <h3 class="panel-head"><span class="step-num">1</span> Paper Template</h3>
+            <div class="panel-body step-body">
                 <p>Please download our MS Word or LaTeX template which contains detailed formatting guidelines.</p>
-                <div class="button-row">
-                    <a href="https://bccce.epoka.edu.al/2027/docs/BCCCE2027_Paper_Template.docx"
-                        class="action-button-compact" download="BCCCE2027_Paper_Template.docx">
-                        <svg viewBox="0 0 24 24">
+                <div class="btn-row">
+                    <a href="https://bccce.epoka.edu.al/2027/docs/BCCCE2027_Paper_Template.docx" class="btn"
+                        download="BCCCE2027_Paper_Template.docx">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
                         </svg>
-                        Word Template
+                        Word Template <span class="btn-meta">.docx · 3.3 MB</span>
                     </a>
                     <a href="https://bccce.epoka.edu.al/2027/docs/BCCCE2027_Paper_Template.tex"
-                        class="action-button-compact secondary" download="BCCCE2027_Paper_Template.tex">
-                        <svg viewBox="0 0 24 24">
+                        class="btn btn-outline" download="BCCCE2027_Paper_Template.tex">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
                         </svg>
-                        LaTeX Template
+                        LaTeX Template <span class="btn-meta">.tex · 11 KB</span>
                     </a>
                 </div>
             </div>
+        </div>
 
-            <div class="call-card">
-                <div class="card-header">
-                    <div class="icon-wrapper">
-                        <svg viewBox="0 0 24 24">
-                            <path
-                                d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" />
-                        </svg>
-                    </div>
-                    <h2>2. Guidelines</h2>
-                </div>
-                <ul>
+        <div class="panel">
+            <h3 class="panel-head"><span class="step-num">2</span> Guidelines</h3>
+            <div class="panel-body step-body">
+                <ul class="list">
                     <li>Works must be written in English.</li>
                     <li>Content must be original and not previously published or presented.</li>
                     <li>Provide accurate contact details for the primary author.</li>
                     <li>Indicate the relevant subtopic(s) for accurate peer-review allocation.</li>
-                    <li>Name your file using the format "BCCCE2027_Surname_Firstname" prior to upload.</li>
+                    <li>Name your file using the format &ldquo;BCCCE2027_Surname_Firstname&rdquo; prior to upload.</li>
                     <li>If submitting in LaTeX, package all source files (.tex, figures, .bib, etc.) into a single .zip
                         archive before upload.</li>
                 </ul>
             </div>
+        </div>
 
-            <div class="call-card">
-                <div class="card-header">
-                    <div class="icon-wrapper">
-                        <svg viewBox="0 0 24 24">
-                            <path
-                                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z" />
-                        </svg>
-                    </div>
-                    <h2>3. Submit to Portal</h2>
-                </div>
-                <ul>
+        <div class="panel">
+            <h3 class="panel-head"><span class="step-num">3</span> Submit to Portal</h3>
+            <div class="panel-body step-body">
+                <ul class="list">
                     <li>Submissions are exclusively processed via our secure online portal.</li>
                     <li>You will receive an account to track and modify your submission.</li>
                     <li>Submissions will be peer-reviewed and featured in our ISBN Book of Proceedings.</li>
                     <li>Publication requires successful presentation at the conference.</li>
                 </ul>
-                <div class="button-row">
-                    <a href="https://bccce.epoka.edu.al/online-submissions/" class="action-button-compact">
-                        <svg viewBox="0 0 24 24">
+                <div class="btn-row">
+                    <a href="https://bccce.epoka.edu.al/online-submissions/" class="btn">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z" />
                         </svg>
                         Submit Your Paper

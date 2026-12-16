@@ -4,20 +4,26 @@
 <head>
     <meta charset="UTF-8">
     <style>
-        /* CSS Robustness & Isolation Overrides */
-        :root {
-            --primary: #00539F;
-            --primary-dark: #003B73;
-            --primary-light: #EBF3FA;
-            --accent: #FFB81C;
-            --text-main: #1A1A1A;
-            --text-muted: #666666;
-            --bg-white: #FFFFFF;
-            --border: #E2E8F0;
-            --radius-sharp: 0px;
-            --radius-rough: 2px;
-            --shadow-subtle: 0 2px 4px rgba(0, 0, 0, 0.05);
-            --transition: all 0.2s ease-in-out;
+        /* ── BCCCE section base ───────────────────────────────────────────
+           Shared by every section.html: keep the copies in step.
+           These pages are pasted into the EPOKA CMS, whose stylesheets put
+           Arial 12px #000 and float:left on every div/p/td and a red
+           underline on a:hover. Everything is scoped to .isolated-content
+           so it wins over those element rules. */
+        .isolated-content {
+            --brand: #00539F;
+            --brand-dark: #003B73;
+            --brand-tint: #EEF4FA;
+            --gold: #FFB81C;
+            --gold-tint: #FFF6DD;
+            --gold-line: #F1D58A;
+            --gold-text: #7A5B00;
+            --ink: #1B2631;
+            --text: #3A4550;
+            --muted: #66717D;
+            --rule: #D5DCE4;
+            --rule-soft: #E8EDF2;
+            --surface: #F6F8FB;
         }
 
         .isolated-content,
@@ -28,367 +34,475 @@
         }
 
         .isolated-content {
-            font-family: 'Google Sans Flex', sans-serif !important;
-            color: var(--text-main) !important;
-            line-height: 1.5 !important;
+            display: block !important;
+            clear: both !important;
             width: 100% !important;
             max-width: 100% !important;
-            margin: 0 auto !important;
-            display: block !important;
-            clear: both !important;
-            padding: 15px 20px !important;
-            background: var(--bg-white) !important;
-            text-align: left !important;
-        }
-
-        .isolated-content h1,
-        .isolated-content h2,
-        .isolated-content h3 {
-            color: var(--primary-dark) !important;
-            font-weight: 700 !important;
-            line-height: 1.1 !important;
-            margin: 0 0 12px 0 !important;
-            display: block !important;
-            width: 100% !important;
-            clear: both !important;
-        }
-
-        /* Page Hero Styles (Centered Blue Bar) */
-        .page-hero-mini {
-            background: var(--primary) !important;
-            color: white !important;
-            padding: 10px 20px !important;
-            border-radius: var(--radius-rough) !important;
-            font-size: 0.85rem !important;
-            font-weight: 700 !important;
-            margin-bottom: 5px !important;
-            display: block !important;
-            text-align: center !important;
-            text-transform: uppercase !important;
-            letter-spacing: 3px !important;
-            user-select: none !important;
-            width: 100% !important;
-        }
-
-        .page-hero-mini h1 {
-            font-size: 0.85rem !important;
-            margin: 0 !important;
-            color: white !important;
-            text-align: center !important;
-            display: block !important;
-        }
-
-        .page-hero-mini h1 span {
-            color: white !important;
-        }
-
-        .page-hero-mini p {
-            display: none !important;
-            /* Hide subtext to keep it compact like topics */
-        }
-
-        /* Top Action Section */
-        .top-action {
-            display: block !important;
-            width: 100% !important;
-            text-align: center !important;
-            margin: 16px 0 32px 0 !important;
-            clear: both !important;
-        }
-
-        .action-button {
-            display: inline-flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            gap: 10px !important;
-            background: var(--primary) !important;
-            color: white !important;
-            padding: 12px 24px !important;
-            border-radius: var(--radius-rough) !important;
-            font-weight: 600 !important;
-            font-size: 1rem !important;
-            box-shadow: var(--shadow-subtle) !important;
-            transition: var(--transition) !important;
-            cursor: pointer !important;
-            text-decoration: none !important;
-            border: 1px solid var(--primary-dark) !important;
-        }
-
-        .action-button:hover {
-            background: var(--primary-dark) !important;
-            border-radius: var(--radius-rough) !important;
-        }
-
-        .action-button svg {
-            width: 18px !important;
-            height: 18px !important;
-            fill: currentColor !important;
-            display: inline-block !important;
-        }
-
-        /* Headings & Dividers */
-        .section-heading-container {
-            display: block !important;
-            width: 100% !important;
-            text-align: center !important;
-            margin-top: 10px !important;
-            clear: both !important;
-        }
-
-        .section-heading {
-            background: var(--primary) !important;
-            color: white !important;
-            padding: 10px 20px !important;
-            border-radius: var(--radius-rough) !important;
-            font-size: 0.85rem !important;
-            font-weight: 700 !important;
-            margin-bottom: 12px !important;
-            display: block !important;
-            width: 100% !important;
-            clear: both !important;
-            text-align: center !important;
-            text-transform: uppercase !important;
-            letter-spacing: 3px !important;
-            user-select: none !important;
-            -webkit-user-select: none !important;
-            -moz-user-select: none !important;
-            -ms-user-select: none !important;
-        }
-
-        .section-divider {
-            display: none !important;
-        }
-
-        .intro-text {
-            font-size: 0.9rem !important;
-            color: var(--text-muted) !important;
-            text-align: justify !important;
-            margin-bottom: 24px !important;
-            display: block !important;
-            width: 100% !important;
-        }
-
-        /* Topic Cards Flex Layout */
-        .topics-container-flex {
-            display: grid !important;
-            grid-template-columns: 1fr !important;
-            gap: 3px !important;
-            width: 100% !important;
-            justify-items: stretch !important;
-            clear: both !important;
-        }
-
-        .topic-card {
-            background: var(--bg-white) !important;
-            padding: 12px 14px 12px 20px !important;
-            border-radius: 0 !important;
-            border: 1px solid var(--border) !important;
-            display: flex !important;
-            align-items: center !important;
-            gap: 16px !important;
-            width: 100% !important;
-            box-sizing: border-box !important;
-            position: relative !important;
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            min-width: 0 !important;
             overflow: hidden !important;
-        }
-
-        .topic-card::before {
-            content: "" !important;
-            position: absolute !important;
-            left: 0 !important;
-            top: 12px !important;
-            bottom: 12px !important;
-            width: 4px !important;
-            background: var(--topic-color) !important;
-            border-radius: 0 4px 4px 0 !important;
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
-        }
-
-        .topic-card:first-child {
-            border-top-left-radius: 8px !important;
-            border-top-right-radius: 8px !important;
-        }
-
-        .topic-card:last-child {
-            border-bottom-left-radius: 8px !important;
-            border-bottom-right-radius: 8px !important;
-        }
-
-        .topic-card:hover {
-            z-index: 10 !important;
-            border-radius: 12px !important;
-            background: #FAFBFF !important;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05) !important;
+            padding: 12px 0 !important;
+            background: #FFFFFF !important;
+            font-family: Arial, Helvetica, sans-serif !important;  /* the CMS's own font */
+            font-size: 14px !important;
+            line-height: 1.6 !important;
+            color: var(--text) !important;
+            text-align: left !important;
             cursor: default;
         }
 
-        .topic-icon {
-            width: 44px !important;
-            height: 44px !important;
-            background: var(--topic-bg) !important;
-            color: var(--topic-color) !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            border-radius: var(--radius-rough) !important;
-            flex-shrink: 0 !important;
+        /* Buttons and inputs don't inherit the page font by default. */
+        .isolated-content button,
+        .isolated-content input {
+            font-family: inherit;
         }
 
-        .topic-icon i {
-            font-size: 1.25rem !important;
-            color: var(--topic-color) !important;
+        /* Undo the CMS element rules (size, colour, float, fixed width). */
+        .isolated-content div,
+        .isolated-content p,
+        .isolated-content td,
+        .isolated-content th,
+        .isolated-content li {
+            float: none;
+            width: auto;
+            font-size: inherit;
+            line-height: inherit;
+            color: inherit;
         }
 
-        .topic-icon svg {
-            display: none !important;
+        .isolated-content div,
+        .isolated-content td {
+            font-weight: inherit;
         }
 
-        .topic-title {
-            font-size: 0.85rem !important;
-            color: var(--primary-dark) !important;
-            font-weight: 600 !important;
-            line-height: 1.3 !important;
-            margin: 0 !important;
-            text-align: left !important;
-            hyphens: auto !important;
-            word-break: break-word !important;
+        .isolated-content a {
+            color: var(--brand);
+            text-decoration: none;
+            cursor: pointer;
         }
 
-        /* Local Search Filter */
-        .local-filter-wrapper {
-            margin: 10px 0 10px 0 !important;
-            display: flex !important;
-            justify-content: center !important;
-            width: 100% !important;
+        .isolated-content a:hover {
+            color: var(--brand-dark);
+            text-decoration: underline;
         }
 
-        .local-filter-container {
-            position: relative !important;
-            width: 100% !important;
-            max-width: none !important;
+        .isolated-content button {
+            cursor: pointer;
         }
 
-        .local-filter-input {
-            width: 100% !important;
-            padding: 8px 14px 8px 40px !important;
-            border: 1px solid var(--border) !important;
-            border-radius: var(--radius-rough) !important;
-            font-family: inherit !important;
-            font-size: 0.9rem !important;
-            outline: none !important;
-            transition: all 0.2s ease !important;
-            background: var(--bg-white) !important;
+        .isolated-content input {
+            cursor: text;
         }
 
-        .local-filter-input:focus {
-            border-color: var(--primary) !important;
-            box-shadow: 0 0 0 3px rgba(0, 83, 159, 0.08) !important;
+        .isolated-content a:focus-visible,
+        .isolated-content button:focus-visible,
+        .isolated-content input:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 2px;
         }
 
-        .topic-card.hidden {
-            display: none !important;
+        .isolated-content svg.icon {
+            display: inline-block;
+            flex-shrink: 0;
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+            vertical-align: middle;
         }
 
-        /* SVG Overrides for CMS compatibility */
-        svg {
-            vertical-align: middle !important;
-            max-width: 100% !important;
+        /* Printing: drop interactive controls, keep blocks whole. */
+        @media print {
+            .isolated-content .filter-box,
+            .isolated-content .copy-btn,
+            .isolated-content .dir-btn,
+            .isolated-content .copy-toast,
+            .isolated-content .member-link {
+                display: none !important;
+            }
+
+            .isolated-content .panel,
+            .isolated-content .topic,
+            .isolated-content .member,
+            .isolated-content .reason {
+                break-inside: avoid;
+            }
+        }
+
+        /* Section title: EPOKA-blue bar with a gold rule. Not selectable. */
+        .isolated-content .sec-title {
+            display: block;
+            margin: 0 0 16px;
+            padding: 10px 14px 9px;
+            border-bottom: 3px solid var(--gold);
+            background: var(--brand);
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.35;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        /* Sub-heading followed by a thin rule to the right. */
+        .isolated-content .sec-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 26px 0 12px;
+            color: var(--brand-dark);
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.35;
+        }
+
+        .isolated-content .sec-heading::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--rule);
+        }
+
+        .isolated-content .lead {
+            margin: 0 0 18px;
+            text-align: justify;
+            hyphens: auto;
+            -webkit-hyphens: auto;
+        }
+
+        /* Panel: framed block with a tinted header. */
+        .isolated-content .panel {
+            border: 1px solid var(--rule);
+            border-radius: 3px;
+            background: #FFFFFF;
+            overflow: hidden;
+        }
+
+        .isolated-content .panel + .panel {
+            margin-top: 12px;
+        }
+
+        .isolated-content .panel-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--rule);
+            background: var(--surface);
+            color: var(--brand-dark);
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.35;
+        }
+
+        .isolated-content .panel-head .icon {
+            color: var(--brand);
+        }
+
+        .isolated-content .panel-body {
+            padding: 14px;
+        }
+
+        /* Small gold label, e.g. a committee role. */
+        .isolated-content .badge {
+            display: inline-block;
+            padding: 0 7px;
+            border: 1px solid var(--gold-line);
+            border-radius: 2px;
+            background: var(--gold-tint);
+            color: var(--gold-text);
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 18px;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            vertical-align: middle;
+        }
+
+        .isolated-content .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 15px;
+            border: 1px solid var(--brand);
+            border-radius: 3px;
+            background: var(--brand);
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.4;
+            text-decoration: none;
+        }
+
+        .isolated-content .btn .icon {
+            width: 16px;
+            height: 16px;
+        }
+
+        .isolated-content .btn:hover {
+            border-color: var(--brand-dark);
+            background: var(--brand-dark);
+            color: #FFFFFF;
+            text-decoration: none;
+        }
+
+        .isolated-content .btn-outline {
+            background: #FFFFFF;
+            color: var(--brand);
+        }
+
+        .isolated-content .btn-outline:hover {
+            border-color: var(--brand-dark);
+            background: var(--brand-tint);
+            color: var(--brand-dark);
+        }
+
+        .isolated-content .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* Notice box */
+        .isolated-content .note {
+            padding: 10px 12px;
+            border-left: 3px solid var(--brand);
+            background: var(--brand-tint);
+            font-size: 13px;
+        }
+
+        .isolated-content .note + .note {
+            margin-top: 8px;
+        }
+
+        .isolated-content .note strong {
+            color: var(--ink);
+        }
+
+        .isolated-content .note-gold {
+            border-left-color: var(--gold);
+            background: var(--gold-tint);
+        }
+
+        /* Bulleted list with square brand bullets */
+        .isolated-content .list {
+            margin: 0 0 0 18px;
+            list-style: square;
+        }
+
+        .isolated-content .list li {
+            margin-bottom: 4px;
+            padding-left: 2px;
+        }
+
+        .isolated-content .list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .isolated-content .list li::marker {
+            color: var(--brand);
+        }
+
+        /* ── Topics ──────────────────────────────────────────────────── */
+        .isolated-content .filter-box {
+            position: relative;
+            margin: 0 0 12px;
+            color: var(--muted);
+        }
+
+        .isolated-content .filter-box .icon {
+            position: absolute;
+            top: 50%;
+            left: 11px;
+            width: 17px;
+            height: 17px;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+
+        .isolated-content .filter {
+            display: block;
+            width: 100%;
+            padding: 9px 10px 9px 36px;
+            border: 1px solid var(--rule);
+            border-radius: 3px;
+            background: #FFFFFF;
+            color: var(--ink);
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .isolated-content .filter:focus {
+            border-color: var(--brand);
+            outline: none;
+        }
+
+        .isolated-content .topic-list {
+            display: grid;
+            gap: 8px;
+            list-style: none;
+        }
+
+        .isolated-content .topic {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 10px 14px 10px 10px;
+            border: 1px solid var(--rule);
+            border-radius: 3px;
+            background: #FFFFFF;
+        }
+
+        .isolated-content .topic:hover {
+            border-color: var(--brand);
+        }
+
+        .isolated-content .topic.hidden {
+            display: none;
+        }
+
+        .isolated-content .topic-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            border-radius: 2px;
+            background: var(--brand-tint);
+            color: var(--brand);
+        }
+
+        .isolated-content .topic-icon .icon {
+            width: 22px;
+            height: 22px;
+        }
+
+        .isolated-content .topic-num {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 1.4;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .isolated-content .topic-title {
+            color: var(--ink);
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .isolated-content .no-match {
+            display: none;
+            padding: 10px 0;
+            color: var(--muted);
+        }
+
+        .isolated-content .no-match.show {
+            display: block;
         }
     </style>
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 
 <body>
 
-    <div class="isolated-content" id="topics-section">
-        <!-- Hero Header Piece -->
-        <header class="page-hero-mini">
-            <h1>Main Tracks and Submission Areas</h1>
-        </header>
+    <div class="isolated-content" lang="en" id="topics-section">
 
-        <!-- Main Content Section -->
-        <section class="topics-section">
+        <div class="filter-box">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                    d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+            </svg>
+            <input type="search" class="filter" id="topics-filter" placeholder="Search topics by keyword"
+                aria-label="Search topics by keyword" autocomplete="off" spellcheck="false">
+        </div>
 
-            <div class="local-filter-wrapper">
-                <div class="local-filter-container">
-                    <svg style="position:absolute; left:12px; top:50%; transform:translateY(-50%); width:16px; height:16px; fill:var(--text-muted); pointer-events:none;"
-                        viewBox="0 0 24 24">
-                        <path
-                            d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
-                    </svg>
-                    <input type="text" class="local-filter-input" id="topics-filter"
-                        placeholder="Search keywords...">
-                </div>
-            </div>
-
-            <div class="topics-container-flex">
-                <div class="topic-card" style="--topic-color: #E53935; --topic-bg: #FFEBEE;">
-                    <div class="topic-icon">
-                        <i class="fa-solid fa-house-crack"></i>
-                    </div>
+        <ol class="topic-list">
+            <li class="topic" id="track-01">
+                <span class="topic-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3.5 18.49l6-6.01 4 4L22 6.92l-1.41-1.41-7.09 7.97-4-4L2 16.99z" />
+                    </svg></span>
+                <div><span class="topic-num">Track 01</span>
                     <h3 class="topic-title">Advanced Seismic Resilience and Performance-Based Design</h3>
                 </div>
-
-                <div class="topic-card" style="--topic-color: #1A237E; --topic-bg: #E8EAF6;">
-                    <div class="topic-icon">
-                        <i class="fa-solid fa-microchip"></i>
-                    </div>
+            </li>
+            <li class="topic" id="track-02">
+                <span class="topic-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M15 9H9v6h6V9zm-2 4h-2v-2h2v2zm8-2V9h-2V7c0-1.1-.9-2-2-2h-2V3h-2v2h-2V3H9v2H7c-1.1 0-2 .9-2 2v2H3v2h2v2H3v2h2v2c0 1.1.9 2 2 2h2v2h2v-2h2v2h2v-2h2c1.1 0 2-.9 2-2v-2h2v-2h-2v-2h2zm-4 6H7V7h10v10z" />
+                    </svg></span>
+                <div><span class="topic-num">Track 02</span>
                     <h3 class="topic-title">Innovation and Digital Technologies in Civil Engineering</h3>
                 </div>
-
-                <div class="topic-card" style="--topic-color: #2E7D32; --topic-bg: #E8F5E9;">
-                    <div class="topic-icon">
-                        <i class="fa-solid fa-arrows-spin"></i>
-                    </div>
+            </li>
+            <li class="topic" id="track-03">
+                <span class="topic-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M12 6v3l4-4-4-4v3c-4.42 0-8 3.58-8 8 0 1.57.46 3.03 1.24 4.26L6.7 14.8c-.45-.83-.7-1.79-.7-2.8 0-3.31 2.69-6 6-6zm6.76 1.74L17.3 9.2c.44.84.7 1.79.7 2.8 0 3.31-2.69 6-6 6v-3l-4 4 4 4v-3c4.42 0 8-3.58 8-8 0-1.57-.46-3.03-1.24-4.26z" />
+                    </svg></span>
+                <div><span class="topic-num">Track 03</span>
                     <h3 class="topic-title">Lifecycle Engineering and Sustainable Management</h3>
                 </div>
-
-                <div class="topic-card" style="--topic-color: #BF360C; --topic-bg: #FBE9E7;">
-                    <div class="topic-icon">
-                        <i class="fa-solid fa-landmark"></i>
-                    </div>
+            </li>
+            <li class="topic" id="track-04">
+                <span class="topic-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zm-4.5-9L2 6v2h19V6l-9.5-5z" />
+                    </svg></span>
+                <div><span class="topic-num">Track 04</span>
                     <h3 class="topic-title">Architectural Heritage Preservation and Historical Structures</h3>
                 </div>
-
-                <div class="topic-card" style="--topic-color: #0277BD; --topic-bg: #E1F5FE;">
-                    <div class="topic-icon">
-                        <i class="fa-solid fa-droplet"></i>
-                    </div>
+            </li>
+            <li class="topic" id="track-05">
+                <span class="topic-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 2c-5.33 4.55-8 8.48-8 11.8 0 4.98 3.8 8.2 8 8.2s8-3.22 8-8.2c0-3.32-2.67-7.25-8-11.8z" />
+                    </svg></span>
+                <div><span class="topic-num">Track 05</span>
                     <h3 class="topic-title">Water Resources, Climate Change, and Disaster Management</h3>
                 </div>
-
-                <div class="topic-card" style="--topic-color: #5D4037; --topic-bg: #EFEBE9;">
-                    <div class="topic-icon">
-                        <i class="fa-solid fa-road"></i>
-                    </div>
+            </li>
+            <li class="topic" id="track-06">
+                <span class="topic-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M15 11V5l-3-3-3 3v2H3v14h18V11h-6zm-8 8H5v-2h2v2zm0-4H5v-2h2v2zm0-4H5V9h2v2zm6 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V9h2v2zm0-4h-2V5h2v2zm6 12h-2v-2h2v2zm0-4h-2v-2h2v2z" />
+                    </svg></span>
+                <div><span class="topic-num">Track 06</span>
                     <h3 class="topic-title">Urban Development, Transportation, and Geotechnical Engineering</h3>
                 </div>
-
-                <div class="topic-card" style="--topic-color: #4A148C; --topic-bg: #F3E5F5;">
-                    <div class="topic-icon">
-                        <i class="fa-solid fa-scale-balanced"></i>
-                    </div>
+            </li>
+            <li class="topic" id="track-07">
+                <span class="topic-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M1 21h12v2H1zM5.245 8.07l2.83-2.827 14.14 14.142-2.828 2.828zM12.317 1l5.657 5.656-2.83 2.83-5.654-5.66zM3.825 9.485l5.657 5.657-2.828 2.828-5.657-5.657z" />
+                    </svg></span>
+                <div><span class="topic-num">Track 07</span>
                     <h3 class="topic-title">Engineering Law, Policy, and Governance for Sustainability</h3>
                 </div>
-
-                <div class="topic-card" style="--topic-color: #37474F; --topic-bg: #ECEFF1;">
-                    <div class="topic-icon">
-                        <i class="fa-solid fa-puzzle-piece"></i>
-                    </div>
+            </li>
+            <li class="topic" id="track-08">
+                <span class="topic-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M11.99 18.54l-7.37-5.73L3 14.07l9 7 9-7-1.63-1.27-7.38 5.74zM12 16l7.36-5.73L21 9l-9-7-9 7 1.63 1.27L12 16z" />
+                    </svg></span>
+                <div><span class="topic-num">Track 08</span>
                     <h3 class="topic-title">Construction Materials and Environmental Impact</h3>
                 </div>
-            </div>
-        </section>
+            </li>
+        </ol>
+        <p class="no-match" id="topics-no-match">No topics match your search.</p>
 
         <script>
             (function () {
                 const filterInput = document.getElementById('topics-filter');
-                const cards = document.querySelectorAll('#topics-section .topic-card');
+                const topics = document.querySelectorAll('#topics-section .topic');
+                const noMatch = document.getElementById('topics-no-match');
 
-                if (!filterInput || cards.length === 0) return;
+                if (!filterInput || topics.length === 0) return;
 
                 function normalizeText(str) {
                     return str
@@ -400,16 +514,22 @@
 
                 filterInput.addEventListener('input', function (e) {
                     const query = normalizeText(e.target.value.trim());
+                    let shown = 0;
 
-                    cards.forEach(card => {
-                        const title = normalizeText(card.querySelector('.topic-title').textContent);
-
-                        if (title.includes(query)) {
-                            card.classList.remove('hidden');
-                        } else {
-                            card.classList.add('hidden');
-                        }
+                    topics.forEach(topic => {
+                        const match = normalizeText(topic.textContent).includes(query);
+                        topic.classList.toggle('hidden', !match);
+                        if (match) shown++;
                     });
+
+                    if (noMatch) noMatch.classList.toggle('show', shown === 0);
+                });
+
+                filterInput.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape' && filterInput.value) {
+                        filterInput.value = '';
+                        filterInput.dispatchEvent(new Event('input'));
+                    }
                 });
             })();
         </script>

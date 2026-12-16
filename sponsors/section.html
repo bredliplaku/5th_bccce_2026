@@ -4,24 +4,26 @@
 <head>
     <meta charset="UTF-8">
     <style>
-        /* CSS Robustness & Isolation Overrides */
-        :root {
-            --primary: #00539F;
-            --primary-dark: #003B73;
-            --primary-light: #EBF3FA;
-            --accent: #FFB81C;
-            --text-main: #1A1A1A;
-            --text-muted: #555555;
-            --bg-white: #FFFFFF;
-            --border: #E2E8F0;
-            --radius-rough: 2px;
-            --shadow-subtle: 0 2px 4px rgba(0, 0, 0, 0.05);
-            /* Tier Colors */
-            --tier-type2: #4DD0E1;
-            --tier-type1: #29B6F6;
-            --tier-silver: #9E9E9E;
-            --tier-gold: #FFB300;
-            --tier-platinum: #1A237E;
+        /* ── BCCCE section base ───────────────────────────────────────────
+           Shared by every section.html: keep the copies in step.
+           These pages are pasted into the EPOKA CMS, whose stylesheets put
+           Arial 12px #000 and float:left on every div/p/td and a red
+           underline on a:hover. Everything is scoped to .isolated-content
+           so it wins over those element rules. */
+        .isolated-content {
+            --brand: #00539F;
+            --brand-dark: #003B73;
+            --brand-tint: #EEF4FA;
+            --gold: #FFB81C;
+            --gold-tint: #FFF6DD;
+            --gold-line: #F1D58A;
+            --gold-text: #7A5B00;
+            --ink: #1B2631;
+            --text: #3A4550;
+            --muted: #66717D;
+            --rule: #D5DCE4;
+            --rule-soft: #E8EDF2;
+            --surface: #F6F8FB;
         }
 
         .isolated-content,
@@ -32,707 +34,825 @@
         }
 
         .isolated-content {
-            font-family: 'Google Sans Flex', 'Plus Jakarta Sans', sans-serif !important;
-            color: var(--text-main) !important;
-            line-height: 1.5 !important;
-            width: 100% !important;
-            max-width: 100% !important;
-            margin: 0 auto !important;
             display: block !important;
             clear: both !important;
-            padding: 15px 0 !important;
-            background: var(--bg-white) !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            overflow: hidden !important;
+            padding: 12px 0 !important;
+            background: #FFFFFF !important;
+            font-family: Arial, Helvetica, sans-serif !important;  /* the CMS's own font */
+            font-size: 14px !important;
+            line-height: 1.6 !important;
+            color: var(--text) !important;
             text-align: left !important;
-        }
-
-        /* Page Hero Styles (Centered Blue Bar) */
-        .page-hero-mini {
-            background: var(--primary) !important;
-            color: white !important;
-            padding: 10px 20px !important;
-            border-radius: var(--radius-rough) !important;
-            font-size: 0.85rem !important;
-            font-weight: 700 !important;
-            margin-bottom: 24px !important;
-            display: block !important;
-            text-align: center !important;
-            text-transform: uppercase !important;
-            letter-spacing: 3px !important;
-            user-select: none !important;
-            width: 100% !important;
-        }
-
-        .page-hero-mini h1 {
-            font-size: 0.85rem !important;
-            margin: 0 !important;
-            color: white !important;
-            text-align: center !important;
-            display: block !important;
-        }
-
-        /* Why Sponsor Carousel */
-        .why-sponsor-section {
-            margin-bottom: 20px !important;
-            width: 100% !important;
-        }
-
-        .why-sponsor-title {
-            font-size: 1.1rem !important;
-            color: var(--primary-dark) !important;
-            font-weight: 700 !important;
-            margin-bottom: 16px !important;
-            text-align: center !important;
-            text-transform: uppercase !important;
-            letter-spacing: 1.5px !important;
-        }
-
-        .carousel-container {
-            display: flex !important;
-            overflow-x: auto !important;
-            scroll-snap-type: x mandatory !important;
-            gap: 16px !important;
-            padding-bottom: 5px !important;
-            margin: 0 !important;
-            -webkit-overflow-scrolling: touch !important;
-            scrollbar-width: none !important;
-            /* Firefox */
-            -ms-overflow-style: none !important;
-            /* IE 10+ */
-            scroll-behavior: smooth !important;
-            width: 100% !important;
-            max-width: 100% !important;
-            box-sizing: border-box !important;
-        }
-
-        .carousel-container::-webkit-scrollbar {
-            display: none !important;
-            /* Chrome/Safari/Opera */
-        }
-
-        .carousel-card {
-            flex: 0 0 100% !important;
-            width: 100% !important;
-            max-width: 100% !important;
-            scroll-snap-align: center !important;
-            background: var(--bg-white) !important;
-            border: 1px solid var(--border) !important;
-            padding: 20px !important;
-            border-radius: var(--radius-rough) !important;
-            box-shadow: var(--shadow-subtle) !important;
-            display: flex !important;
-            flex-direction: column !important;
-            gap: 12px !important;
-            box-sizing: border-box !important;
-            overflow: hidden !important;
-        }
-
-        .carousel-card:hover {
-            border-color: var(--primary-light) !important;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
-        }
-
-        .carousel-card h3 {
-            font-size: 0.9rem !important;
-            color: var(--primary) !important;
-            margin: 0 !important;
-            padding: 0 !important;
-            text-transform: uppercase !important;
-            font-weight: 700 !important;
-            line-height: 1.3 !important;
-            word-wrap: break-word !important;
-            overflow-wrap: break-word !important;
-            white-space: normal !important;
-            max-width: 100% !important;
-            box-sizing: border-box !important;
-        }
-
-        .carousel-card p {
-            font-size: 0.85rem !important;
-            color: var(--text-muted) !important;
-            text-align: justify !important;
-            line-height: 1.5 !important;
-            margin: 0 !important;
-            padding: 0 !important;
-            hyphens: auto !important;
-            -webkit-hyphens: auto !important;
-            word-wrap: break-word !important;
-            overflow-wrap: break-word !important;
-            white-space: normal !important;
-            max-width: 100% !important;
-            box-sizing: border-box !important;
-        }
-
-        /* Navigation Buttons under Carousel */
-        .carousel-nav-container {
-            display: flex !important;
-            justify-content: center !important;
-            align-items: center !important;
-            gap: 16px !important;
-            margin: 10px auto 12px auto !important;
-            width: 100% !important;
-            text-align: center !important;
-        }
-
-        .carousel-btn {
-            background: var(--primary-light) !important;
-            border: 1px solid var(--primary) !important;
-            color: var(--primary) !important;
-            width: 26px !important;
-            height: 26px !important;
-            border-radius: 50% !important;
-            cursor: pointer !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            transition: all 0.2s ease-in-out !important;
-            box-shadow: var(--shadow-subtle) !important;
-            padding: 0 !important;
-            margin: 0 !important;
-        }
-
-        .carousel-btn:hover {
-            background: var(--primary) !important;
-            color: white !important;
-            box-shadow: 0 4px 12px rgba(0, 83, 159, 0.2) !important;
-        }
-
-        .carousel-btn svg {
-            width: 16px !important;
-            height: 16px !important;
-            fill: currentColor !important;
-        }
-
-        /* Tier Section Styles */
-        .tier-section {
-            margin-bottom: 40px !important;
-            display: block !important;
-            width: 100% !important;
-            clear: both !important;
-            transition: transform 0.3s ease !important;
-        }
-
-        .tier-label {
-            font-size: 0.8rem !important;
-            font-weight: 900 !important;
-            color: var(--tier-color) !important;
-            text-transform: uppercase !important;
-            letter-spacing: 2px !important;
-            margin: 0 auto 12px auto !important;
-            text-align: center !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            gap: 10px !important;
-            width: 100% !important;
-            max-width: 100% !important;
-        }
-
-        .tier-label::before,
-        .tier-label::after {
-            content: "" !important;
-            height: 1px !important;
-            background: var(--tier-color) !important;
-            flex: 1 !important;
-            opacity: 0.2 !important;
-        }
-
-        .benefit-grid {
-            display: grid !important;
-            grid-template-columns: 1fr !important;
-            gap: 3px !important;
-            width: 100% !important;
-            padding: 0 !important;
-        }
-
-        .benefit-card {
-            background: var(--bg-white) !important;
-            padding: 18px 22px !important;
-            border: 1px solid var(--border) !important;
-            display: flex !important;
-            flex-direction: column !important;
-            align-items: flex-start !important;
-            gap: 12px !important;
-            width: 100% !important;
-            box-sizing: border-box !important;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
-            position: relative !important;
-            border-radius: 0 !important;
-            overflow: hidden !important;
-        }
-
-        .benefit-card::before {
-            content: "" !important;
-            position: absolute !important;
-            left: 0 !important;
-            top: 12px !important;
-            bottom: 12px !important;
-            width: 4px !important;
-            background: var(--tier-color) !important;
-            border-radius: 0 4px 4px 0 !important;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
-        }
-
-        .benefit-card:first-child {
-            border-top-left-radius: 12px !important;
-            border-top-right-radius: 12px !important;
-        }
-
-        .benefit-card:last-child {
-            border-bottom-left-radius: 12px !important;
-            border-bottom-right-radius: 12px !important;
-        }
-
-        .benefit-card:hover {
-            z-index: 10 !important;
-            border-radius: 12px !important;
-            background: #FAFBFF !important;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05) !important;
             cursor: default;
         }
 
-        .benefit-header {
-            display: flex !important;
-            align-items: center !important;
-            gap: 12px !important;
-            width: 100% !important;
+        /* Buttons and inputs don't inherit the page font by default. */
+        .isolated-content button,
+        .isolated-content input {
+            font-family: inherit;
         }
 
-        .benefit-icon {
-            width: 32px !important;
-            height: 32px !important;
-            background: var(--tier-bg, #F5F7FA) !important;
-            color: var(--tier-color) !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            border-radius: 50% !important;
-            flex-shrink: 0 !important;
+        /* Undo the CMS element rules (size, colour, float, fixed width). */
+        .isolated-content div,
+        .isolated-content p,
+        .isolated-content td,
+        .isolated-content th,
+        .isolated-content li {
+            float: none;
+            width: auto;
+            font-size: inherit;
+            line-height: inherit;
+            color: inherit;
         }
 
-        .benefit-icon svg {
-            width: 18px !important;
-            height: 18px !important;
-            fill: currentColor !important;
+        .isolated-content div,
+        .isolated-content td {
+            font-weight: inherit;
         }
 
-        .benefit-title {
-            font-size: 0.95rem !important;
-            color: var(--tier-title-color, var(--text-main)) !important;
-            font-weight: 700 !important;
-            line-height: 1.3 !important;
+        .isolated-content a {
+            color: var(--brand);
+            text-decoration: none;
+            cursor: pointer;
         }
 
-        .benefit-card ul {
-            padding-left: 44px !important;
-            margin: 0 !important;
-            font-size: 0.85rem !important;
-            color: var(--text-muted) !important;
-            line-height: 1.5 !important;
+        .isolated-content a:hover {
+            color: var(--brand-dark);
+            text-decoration: underline;
         }
 
-        .benefit-card li {
-            margin-bottom: 6px !important;
-            text-align: justify !important;
-            hyphens: auto !important;
-            -webkit-hyphens: auto !important;
-            word-wrap: break-word !important;
-            overflow-wrap: break-word !important;
-            white-space: normal !important;
+        .isolated-content button {
+            cursor: pointer;
         }
 
-        .benefit-card li:last-child {
-            margin-bottom: 0 !important;
+        .isolated-content input {
+            cursor: text;
         }
 
-        /* SVG Overrides */
-        svg {
-            vertical-align: middle !important;
+        .isolated-content a:focus-visible,
+        .isolated-content button:focus-visible,
+        .isolated-content input:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 2px;
+        }
+
+        .isolated-content svg.icon {
+            display: inline-block;
+            flex-shrink: 0;
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+            vertical-align: middle;
+        }
+
+        /* Printing: drop interactive controls, keep blocks whole. */
+        @media print {
+            .isolated-content .filter-box,
+            .isolated-content .copy-btn,
+            .isolated-content .dir-btn,
+            .isolated-content .copy-toast,
+            .isolated-content .member-link {
+                display: none !important;
+            }
+
+            .isolated-content .panel,
+            .isolated-content .topic,
+            .isolated-content .member,
+            .isolated-content .reason {
+                break-inside: avoid;
+            }
+        }
+
+        /* Section title: EPOKA-blue bar with a gold rule. Not selectable. */
+        .isolated-content .sec-title {
+            display: block;
+            margin: 0 0 16px;
+            padding: 10px 14px 9px;
+            border-bottom: 3px solid var(--gold);
+            background: var(--brand);
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.35;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        /* Sub-heading followed by a thin rule to the right. */
+        .isolated-content .sec-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 26px 0 12px;
+            color: var(--brand-dark);
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.35;
+        }
+
+        .isolated-content .sec-heading::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--rule);
+        }
+
+        .isolated-content .lead {
+            margin: 0 0 18px;
+            text-align: justify;
+            hyphens: auto;
+            -webkit-hyphens: auto;
+        }
+
+        /* Panel: framed block with a tinted header. */
+        .isolated-content .panel {
+            border: 1px solid var(--rule);
+            border-radius: 3px;
+            background: #FFFFFF;
+            overflow: hidden;
+        }
+
+        .isolated-content .panel + .panel {
+            margin-top: 12px;
+        }
+
+        .isolated-content .panel-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--rule);
+            background: var(--surface);
+            color: var(--brand-dark);
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.35;
+        }
+
+        .isolated-content .panel-head .icon {
+            color: var(--brand);
+        }
+
+        .isolated-content .panel-body {
+            padding: 14px;
+        }
+
+        /* Small gold label, e.g. a committee role. */
+        .isolated-content .badge {
+            display: inline-block;
+            padding: 0 7px;
+            border: 1px solid var(--gold-line);
+            border-radius: 2px;
+            background: var(--gold-tint);
+            color: var(--gold-text);
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 18px;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            vertical-align: middle;
+        }
+
+        .isolated-content .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 15px;
+            border: 1px solid var(--brand);
+            border-radius: 3px;
+            background: var(--brand);
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.4;
+            text-decoration: none;
+        }
+
+        .isolated-content .btn .icon {
+            width: 16px;
+            height: 16px;
+        }
+
+        .isolated-content .btn:hover {
+            border-color: var(--brand-dark);
+            background: var(--brand-dark);
+            color: #FFFFFF;
+            text-decoration: none;
+        }
+
+        .isolated-content .btn-outline {
+            background: #FFFFFF;
+            color: var(--brand);
+        }
+
+        .isolated-content .btn-outline:hover {
+            border-color: var(--brand-dark);
+            background: var(--brand-tint);
+            color: var(--brand-dark);
+        }
+
+        .isolated-content .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* Notice box */
+        .isolated-content .note {
+            padding: 10px 12px;
+            border-left: 3px solid var(--brand);
+            background: var(--brand-tint);
+            font-size: 13px;
+        }
+
+        .isolated-content .note + .note {
+            margin-top: 8px;
+        }
+
+        .isolated-content .note strong {
+            color: var(--ink);
+        }
+
+        .isolated-content .note-gold {
+            border-left-color: var(--gold);
+            background: var(--gold-tint);
+        }
+
+        /* Bulleted list with square brand bullets */
+        .isolated-content .list {
+            margin: 0 0 0 18px;
+            list-style: square;
+        }
+
+        .isolated-content .list li {
+            margin-bottom: 4px;
+            padding-left: 2px;
+        }
+
+        .isolated-content .list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .isolated-content .list li::marker {
+            color: var(--brand);
+        }
+
+        /* ── Sponsorship ─────────────────────────────────────────────── */
+        /* "Why sponsor" carousel: one reason per slide, swipeable,
+           advances on its own and pauses on hover or keyboard focus. */
+        .isolated-content .carousel-track {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-x: contain;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .isolated-content .carousel-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .isolated-content .carousel-track:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: -2px;
+        }
+
+        .isolated-content .slide {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            flex: 0 0 100%;
+            min-width: 0;
+            padding: 18px 18px 16px;
+            scroll-snap-align: start;
+            scroll-snap-stop: always;
+        }
+
+        .isolated-content .slide-text {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .isolated-content .carousel-nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            padding: 7px 14px;
+            border-top: 1px solid var(--rule-soft);
+            background: var(--surface);
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .isolated-content .carousel-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border: 1px solid var(--rule);
+            border-radius: 2px;
+            background: #FFFFFF;
+            color: var(--brand);
+        }
+
+        .isolated-content .carousel-btn:hover {
+            border-color: var(--brand);
+            background: var(--brand-tint);
+        }
+
+        .isolated-content .carousel-dots {
+            display: flex;
+            gap: 2px;
+        }
+
+        .isolated-content .carousel-dot {
+            position: relative;
+            width: 26px;
+            height: 24px;
+            border: 0;
+            background: none;
+        }
+
+        .isolated-content .carousel-dot::before {
+            content: "";
+            position: absolute;
+            top: 10px;
+            left: 3px;
+            right: 3px;
+            height: 4px;
+            border-radius: 2px;
+            background: var(--rule);
+            transition: background-color 0.2s;
+        }
+
+        .isolated-content .carousel-dot:hover::before {
+            background: var(--muted);
+        }
+
+        .isolated-content .carousel-dot[aria-current="true"]::before {
+            background: var(--brand);
+        }
+
+        /* Printed: all four reasons, one under the other. */
+        @media print {
+            .isolated-content .carousel-nav {
+                display: none !important;
+            }
+
+            .isolated-content .carousel-track {
+                display: block;
+                overflow: visible;
+            }
+
+            .isolated-content .slide + .slide {
+                border-top: 1px solid var(--rule-soft);
+            }
+        }
+
+        .isolated-content .reason-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            border-radius: 2px;
+            background: var(--brand-tint);
+            color: var(--brand);
+        }
+
+        .isolated-content .reason-icon .icon {
+            width: 22px;
+            height: 22px;
+        }
+
+        .isolated-content .slide h3 {
+            margin: 0 0 4px;
+            color: var(--brand-dark);
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .isolated-content .slide p {
+            text-align: justify;
+            hyphens: auto;
+            -webkit-hyphens: auto;
+        }
+
+        /* Packages: one panel per tier, coloured top rule and header */
+        .isolated-content .tier {
+            --tier: var(--brand);
+            --tier-tint: var(--brand-tint);
+            --tier-text: var(--brand-dark);
+            border-top: 4px solid var(--tier);
+        }
+
+        .isolated-content .tier-platinum { --tier: #5B6670; --tier-tint: #F1F3F5; --tier-text: #3B4651; }
+        .isolated-content .tier-gold { --tier: #E0A800; --tier-tint: #FFF7E0; --tier-text: #7A5B00; }
+        .isolated-content .tier-silver { --tier: #A8B0B8; --tier-tint: #F4F5F7; --tier-text: #555F69; }
+        .isolated-content .tier-type1 { --tier: #00539F; --tier-tint: #EEF4FA; --tier-text: #003B73; }
+        .isolated-content .tier-type2 { --tier: #5B8FC9; --tier-tint: #F2F7FC; --tier-text: #2F5F95; }
+
+        .isolated-content .tier .panel-head {
+            justify-content: space-between;
+            background: var(--tier-tint);
+            color: var(--tier-text);
+        }
+
+        .isolated-content .tier-name {
+            font-size: 15px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .isolated-content .tier-price {
+            color: var(--ink);
+            font-size: 17px;
+            white-space: nowrap;
+        }
+
+        .isolated-content .benefit {
+            display: flex;
+            gap: 12px;
+            padding: 10px 14px;
+        }
+
+        .isolated-content .benefit + .benefit {
+            border-top: 1px solid var(--rule-soft);
+        }
+
+        .isolated-content .benefit-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 7px;
+            flex: 0 0 140px;
+            color: var(--ink);
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.45;
+        }
+
+        .isolated-content .benefit-label .icon {
+            width: 16px;
+            height: 16px;
+            margin-top: 1px;
+            color: var(--tier);
+        }
+
+        .isolated-content .benefit .list {
+            flex: 1;
+            min-width: 0;
+            margin-left: 16px;
+            font-size: 13.5px;
+        }
+
+        .isolated-content .benefit .list li::marker {
+            color: var(--tier);
+        }
+
+        .isolated-content .enquiry {
+            margin-top: 16px;
+        }
+
+        @media (max-width: 480px) {
+            .isolated-content .benefit {
+                flex-direction: column;
+                gap: 6px;
+            }
+
+            .isolated-content .benefit-label {
+                flex-basis: auto;
+            }
         }
     </style>
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap"
-        rel="stylesheet">
 </head>
 
 <body>
 
-    <div class="isolated-content">
+    <div class="isolated-content" lang="en">
+        <h2 class="sec-title">Why Sponsor? Why Exhibit?</h2>
 
-        <!-- Hero Header Piece -->
-        <header class="page-hero-mini">
-            <h1>Why Sponsor? Why Exhibit?</h1>
-        </header>
-
-        <!-- Why Sponsor Carousel section -->
-        <div class="why-sponsor-section">
-            <div class="carousel-container" id="whyCarousel">
-                <div class="carousel-card">
-                    <h3>National and International Audience</h3>
-                    <p>BCCCE attracts delegates from across Albania and also from more than 20 countries around the
-                        world. Here is your opportunity to see and be seen by a truly national audience, and to also
-                        present your company to a motivated international audience.</p>
+        <div class="panel carousel" id="why-sponsor" role="region" aria-roledescription="carousel"
+            aria-label="Why sponsor or exhibit">
+            <div class="carousel-track" tabindex="0">
+                <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 4">
+                    <span class="reason-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
+                        </svg></span>
+                    <div class="slide-text">
+                        <h3>National and International Audience</h3>
+                        <p>BCCCE attracts delegates from across Albania and also from more than 20 countries around the
+                            world. Here is your opportunity to see and be seen by a truly national audience, and to also
+                            present your company to a motivated international audience.</p>
+                    </div>
                 </div>
-                <div class="carousel-card">
-                    <h3>Educated and Experienced Attendees</h3>
-                    <p>BCCCE delegates are university educated. Many have undertaken post-graduate studies and possess
-                        post-graduate degrees. Delegates are experienced professionals, working in their respective
-                        fields for many years, many for their effective careers.</p>
+                <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 4">
+                    <span class="reason-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z" />
+                        </svg></span>
+                    <div class="slide-text">
+                        <h3>Educated and Experienced Attendees</h3>
+                        <p>BCCCE delegates are university educated. Many have undertaken post-graduate studies and
+                            possess post-graduate degrees. Delegates are experienced professionals, working in their
+                            respective fields for many years, many for their effective careers.</p>
+                    </div>
                 </div>
-                <div class="carousel-card">
-                    <h3>Designers, Specifiers and Decision Makers</h3>
-                    <p>BCCCE delegates are engineers who design and specify for a wide range of civil works in Albania
-                        and around Balkan countries. They also manage those who design, specify and purchase for a wide
-                        variety of projects, applications, clients and enterprises.</p>
+                <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4">
+                    <span class="reason-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" />
+                        </svg></span>
+                    <div class="slide-text">
+                        <h3>Designers, Specifiers and Decision Makers</h3>
+                        <p>BCCCE delegates are engineers who design and specify for a wide range of civil works in
+                            Albania and around Balkan countries. They also manage those who design, specify and purchase
+                            for a wide variety of projects, applications, clients and enterprises.</p>
+                    </div>
                 </div>
-                <div class="carousel-card">
-                    <h3>High Profile Targeted Promotion Opportunity</h3>
-                    <p>BCCCE is the premiere gathering of civil engineering profession in Albania, with delegates
-                        attending from around the world. Put your firm in front of those who make the decisions that can
-                        benefit your business. By sponsoring the 2027 BCCCE in Tirana, you will have exclusive access to
-                        this demographic. Also, by sponsoring our conference, you align yourself with this major event,
-                        showcasing your firm to our provincial, national and international delegates.</p>
+                <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4">
+                    <span class="reason-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                        </svg></span>
+                    <div class="slide-text">
+                        <h3>High Profile Targeted Promotion Opportunity</h3>
+                        <p>BCCCE is the premier gathering of civil engineering profession in Albania, with delegates
+                            attending from around the world. Put your firm in front of those who make the decisions that
+                            can benefit your business. By sponsoring the 2027 BCCCE in Tirana, you will have exclusive
+                            access to this demographic. Also, by sponsoring our conference, you align yourself with this
+                            major event, showcasing your firm to our provincial, national and international delegates.</p>
+                    </div>
                 </div>
             </div>
-            <div class="carousel-nav-container">
-                <button class="carousel-btn" id="prevSlide" aria-label="Previous slide">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6z" />
-                    </svg>
-                </button>
-                <button class="carousel-btn" id="nextSlide" aria-label="Next slide">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z" />
-                    </svg>
-                </button>
+            <div class="carousel-nav">
+                <button type="button" class="carousel-btn carousel-prev" aria-label="Previous reason"><svg class="icon"
+                        viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M15.41 16.59 10.83 12l4.58-4.59L14 6l-6 6 6 6z" />
+                    </svg></button>
+                <div class="carousel-dots"></div>
+                <button type="button" class="carousel-btn carousel-next" aria-label="Next reason"><svg class="icon"
+                        viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M8.59 16.59 13.17 12 8.59 7.41 10 6l6 6-6 6z" />
+                    </svg></button>
             </div>
         </div>
 
-        <div class="tier-stack">
+        <h3 class="sec-heading" id="packages">Sponsorship Packages</h3>
 
-            <!-- Platinum: €5,000 -->
-            <div class="tier-section"
-                style="--tier-color: var(--tier-platinum); --tier-bg: #E8EAF6; --tier-title-color: #1A237E;">
-                <div class="tier-label" style="font-size: 0.9rem !important; color: #1A237E !important;">
-                    <span>✨ Platinum Level • 5,000 € ✨</span>
-                </div>
-                <div class="benefit-grid"
-                    style="box-shadow: 0 10px 30px rgba(26, 35, 126, 0.1) !important; border-radius: 12px !important; overflow: hidden !important;">
+        <!-- Benefit group icons: document = promotional documents, play = conference,
+             people = activities, star = other advantages. -->
 
-                    <div class="benefit-card"
-                        style="background: linear-gradient(to right, #ffffff, #f8f9ff) !important;">
-                        <div class="benefit-header">
-                            <div class="benefit-icon">
-                                <svg viewBox="0 0 24 24">
-                                    <path
-                                        d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" />
-                                </svg>
-                            </div>
-                            <div class="benefit-title">Promotional documents</div>
-                        </div>
-                        <ul>
-                            <li>Logo on the outside back cover of preliminary conference program</li>
-                            <li>Logo on the conference website with a link to the company
-                                website</li>
-                        </ul>
-                    </div>
-
-                    <div class="benefit-card"
-                        style="background: linear-gradient(to right, #ffffff, #f8f9ff) !important;">
-                        <div class="benefit-header">
-                            <div class="benefit-icon">
-                                <svg viewBox="0 0 24 24">
-                                    <path
-                                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z" />
-                                </svg>
-                            </div>
-                            <div class="benefit-title">Conference</div>
-                        </div>
-                        <ul>
-                            <li>Logo on the outside back cover of the official conference program</li>
-                            <li>Logo on the outside back cover of the conference proceedings</li>
-                            <li>Logo on the conference kit given to the conference attendees</li>
-                            <li>Logo on the main conference sign</li>
-                        </ul>
-                    </div>
-
-                    <div class="benefit-card"
-                        style="background: linear-gradient(to right, #ffffff, #f8f9ff) !important;">
-                        <div class="benefit-header">
-                            <div class="benefit-icon">
-                                <svg viewBox="0 0 24 24">
-                                    <path
-                                        d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
-                                </svg>
-                            </div>
-                            <div class="benefit-title">Activities</div>
-                        </div>
-                        <ul>
-                            <li>Official sponsor of the conference banquet</li>
-                            <li>Official sponsor of technical presentation</li>
-                        </ul>
-                    </div>
-
-                    <div class="benefit-card"
-                        style="background: linear-gradient(to right, #ffffff, #f8f9ff) !important;">
-                        <div class="benefit-header">
-                            <div class="benefit-icon">
-                                <svg viewBox="0 0 24 24">
-                                    <path
-                                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-                                </svg>
-                            </div>
-                            <div class="benefit-title">Other advantages</div>
-                        </div>
-                        <ul>
-                            <li>Exhibit booth</li>
-                            <li>One complete registration for the conference including technical presentations and
-                                social activities</li>
-                        </ul>
-                    </div>
-
-                </div>
+        <!-- Platinum -->
+        <div class="panel tier tier-platinum" id="platinum">
+            <div class="panel-head">
+                <span class="tier-name">Platinum Level</span>
+                <span class="tier-price">5,000 €</span>
             </div>
-
-            <!-- Gold: €3,000 -->
-            <div class="tier-section" style="--tier-color: var(--tier-gold); --tier-bg: #FFF8E1;">
-                <div class="tier-label">Gold Level • 3,000 €</div>
-                <div class="benefit-grid">
-
-                    <div class="benefit-card">
-                        <div class="benefit-header">
-                            <div class="benefit-icon"><svg viewBox="0 0 24 24">
-                                    <path
-                                        d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" />
-                                </svg></div>
-                            <div class="benefit-title">Promotional documents</div>
-                        </div>
-                        <ul>
-                            <li>Logo on the outside back cover of preliminary conference program</li>
-                            <li>Logo on the conference website with a link to the company
-                                site</li>
-                            <li>Logo on the outside back cover of the official conference program</li>
-                        </ul>
-                    </div>
-
-                    <div class="benefit-card">
-                        <div class="benefit-header">
-                            <div class="benefit-icon"><svg viewBox="0 0 24 24">
-                                    <path
-                                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z" />
-                                </svg></div>
-                            <div class="benefit-title">Conference</div>
-                        </div>
-                        <ul>
-                            <li>Logo on the outside back cover of the conference proceedings</li>
-                            <li>Logo on the main conference sign</li>
-                            <li>Official sponsor of the networking and welcome reception</li>
-                        </ul>
-                    </div>
-
-                    <div class="benefit-card">
-                        <div class="benefit-header">
-                            <div class="benefit-icon"><svg viewBox="0 0 24 24">
-                                    <path
-                                        d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
-                                </svg></div>
-                            <div class="benefit-title">Activities</div>
-                        </div>
-                        <ul>
-                            <li>Official sponsor of technical presentation</li>
-                        </ul>
-                    </div>
-
-                    <div class="benefit-card">
-                        <div class="benefit-header">
-                            <div class="benefit-icon"><svg viewBox="0 0 24 24">
-                                    <path
-                                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-                                </svg></div>
-                            <div class="benefit-title">Other advantages</div>
-                        </div>
-                        <ul>
-                            <li>One complete registration for the conference including technical presentations and
-                                social activities</li>
-                        </ul>
-                    </div>
-
-                </div>
+            <div class="benefit">
+                <div class="benefit-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" /></svg>Promotional documents</div>
+                <ul class="list">
+                    <li>Logo on the outside back cover of preliminary conference program</li>
+                    <li>Logo on the conference website with a link to the company website</li>
+                </ul>
             </div>
-
-            <!-- Silver: €1,500 -->
-            <div class="tier-section" style="--tier-color: var(--tier-silver); --tier-bg: #F5F5F5;">
-                <div class="tier-label">Silver Level • 1,500 €</div>
-                <div class="benefit-grid">
-
-                    <div class="benefit-card">
-                        <div class="benefit-header">
-                            <div class="benefit-icon"><svg viewBox="0 0 24 24">
-                                    <path
-                                        d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" />
-                                </svg></div>
-                            <div class="benefit-title">Promotional documents</div>
-                        </div>
-                        <ul>
-                            <li>Logo on the conference website with a link to the company
-                                website</li>
-                            <li>Logo on the outside back cover of the official conference program</li>
-                        </ul>
-                    </div>
-
-                    <div class="benefit-card">
-                        <div class="benefit-header">
-                            <div class="benefit-icon"><svg viewBox="0 0 24 24">
-                                    <path
-                                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z" />
-                                </svg></div>
-                            <div class="benefit-title">Conference</div>
-                        </div>
-                        <ul>
-                            <li>Logo on the outside back cover of the conference proceedings</li>
-                            <li>Logo on the main conference sign</li>
-                        </ul>
-                    </div>
-
-                    <div class="benefit-card">
-                        <div class="benefit-header">
-                            <div class="benefit-icon"><svg viewBox="0 0 24 24">
-                                    <path
-                                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-                                </svg></div>
-                            <div class="benefit-title">Other advantages</div>
-                        </div>
-                        <ul>
-                            <li>Official sponsor of a technical presentation conference room</li>
-                        </ul>
-                    </div>
-
-                </div>
+            <div class="benefit">
+                <div class="benefit-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z" /></svg>Conference</div>
+                <ul class="list">
+                    <li>Logo on the outside back cover of the official conference program</li>
+                    <li>Logo on the outside back cover of the conference proceedings</li>
+                    <li>Logo on the conference kit given to the conference attendees</li>
+                    <li>Logo on the main conference sign</li>
+                </ul>
             </div>
-
-            <!-- Type 1: €1,000 -->
-            <div class="tier-section" style="--tier-color: var(--tier-type1); --tier-bg: #E1F5FE;">
-                <div class="tier-label">Type 1 Sponsor • 1,000 €</div>
-                <div class="benefit-grid">
-
-                    <div class="benefit-card">
-                        <div class="benefit-header">
-                            <div class="benefit-icon"><svg viewBox="0 0 24 24">
-                                    <path
-                                        d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" />
-                                </svg></div>
-                            <div class="benefit-title">Promotional documents</div>
-                        </div>
-                        <ul>
-                            <li>Logo on the conference website with a link to the company
-                                site</li>
-                        </ul>
-                    </div>
-
-                    <div class="benefit-card">
-                        <div class="benefit-header">
-                            <div class="benefit-icon"><svg viewBox="0 0 24 24">
-                                    <path
-                                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z" />
-                                </svg></div>
-                            <div class="benefit-title">Conference</div>
-                        </div>
-                        <ul>
-                            <li>Logo on the outside back cover of the official conference program</li>
-                            <li>Logo on the outside back cover of the conference proceedings</li>
-                        </ul>
-                    </div>
-
-                </div>
+            <div class="benefit">
+                <div class="benefit-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" /></svg>Activities</div>
+                <ul class="list">
+                    <li>Official sponsor of the conference banquet</li>
+                    <li>Official sponsor of technical presentation</li>
+                </ul>
             </div>
-
-            <!-- Type 2: €500 -->
-            <div class="tier-section" style="--tier-color: var(--tier-type2); --tier-bg: #E0F7FA;">
-                <div class="tier-label">Type 2 Sponsor • 500 €</div>
-                <div class="benefit-grid">
-
-                    <div class="benefit-card">
-                        <div class="benefit-header">
-                            <div class="benefit-icon"><svg viewBox="0 0 24 24">
-                                    <path
-                                        d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" />
-                                </svg></div>
-                            <div class="benefit-title">Promotional documents</div>
-                        </div>
-                        <ul>
-                            <li>Sponsor’s logo featured on the home page of the BCCCE 2027 Conference website:
-                                www.bccce.epoka.edu.al with link to sponsor’s website.</li>
-                        </ul>
-                    </div>
-
-                </div>
+            <div class="benefit">
+                <div class="benefit-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>Other advantages</div>
+                <ul class="list">
+                    <li>Exhibit booth</li>
+                    <li>One complete registration for the conference including technical presentations and social
+                        activities</li>
+                </ul>
             </div>
-
         </div>
 
+        <!-- Gold -->
+        <div class="panel tier tier-gold" id="gold">
+            <div class="panel-head">
+                <span class="tier-name">Gold Level</span>
+                <span class="tier-price">3,000 €</span>
+            </div>
+            <div class="benefit">
+                <div class="benefit-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" /></svg>Promotional documents</div>
+                <ul class="list">
+                    <li>Logo on the outside back cover of preliminary conference program</li>
+                    <li>Logo on the conference website with a link to the company website</li>
+                    <li>Logo on the outside back cover of the official conference program</li>
+                </ul>
+            </div>
+            <div class="benefit">
+                <div class="benefit-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z" /></svg>Conference</div>
+                <ul class="list">
+                    <li>Logo on the outside back cover of the conference proceedings</li>
+                    <li>Logo on the main conference sign</li>
+                    <li>Official sponsor of the networking and welcome reception</li>
+                </ul>
+            </div>
+            <div class="benefit">
+                <div class="benefit-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" /></svg>Activities</div>
+                <ul class="list">
+                    <li>Official sponsor of technical presentation</li>
+                </ul>
+            </div>
+            <div class="benefit">
+                <div class="benefit-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>Other advantages</div>
+                <ul class="list">
+                    <li>One complete registration for the conference including technical presentations and social
+                        activities</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Silver -->
+        <div class="panel tier tier-silver" id="silver">
+            <div class="panel-head">
+                <span class="tier-name">Silver Level</span>
+                <span class="tier-price">1,500 €</span>
+            </div>
+            <div class="benefit">
+                <div class="benefit-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" /></svg>Promotional documents</div>
+                <ul class="list">
+                    <li>Logo on the conference website with a link to the company website</li>
+                    <li>Logo on the outside back cover of the official conference program</li>
+                </ul>
+            </div>
+            <div class="benefit">
+                <div class="benefit-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z" /></svg>Conference</div>
+                <ul class="list">
+                    <li>Logo on the outside back cover of the conference proceedings</li>
+                    <li>Logo on the main conference sign</li>
+                </ul>
+            </div>
+            <div class="benefit">
+                <div class="benefit-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>Other advantages</div>
+                <ul class="list">
+                    <li>Official sponsor of a technical presentation conference room</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Type 1 -->
+        <div class="panel tier tier-type1" id="type-1">
+            <div class="panel-head">
+                <span class="tier-name">Type 1 Sponsor</span>
+                <span class="tier-price">1,000 €</span>
+            </div>
+            <div class="benefit">
+                <div class="benefit-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" /></svg>Promotional documents</div>
+                <ul class="list">
+                    <li>Logo on the conference website with a link to the company website</li>
+                </ul>
+            </div>
+            <div class="benefit">
+                <div class="benefit-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z" /></svg>Conference</div>
+                <ul class="list">
+                    <li>Logo on the outside back cover of the official conference program</li>
+                    <li>Logo on the outside back cover of the conference proceedings</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Type 2 -->
+        <div class="panel tier tier-type2" id="type-2">
+            <div class="panel-head">
+                <span class="tier-name">Type 2 Sponsor</span>
+                <span class="tier-price">500 €</span>
+            </div>
+            <div class="benefit">
+                <div class="benefit-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" /></svg>Promotional documents</div>
+                <ul class="list">
+                    <li>Sponsor’s logo featured on the home page of the BCCCE 2027 Conference website:
+                        www.bccce.epoka.edu.al with link to sponsor’s website.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="note enquiry">For sponsorship and exhibition enquiries, please contact the Conference Secretariat
+            at <a href="mailto:bccce@epoka.edu.al?subject=BCCCE%202027%20Sponsorship">bccce@epoka.edu.al</a>.</div>
+
+        <script>
+            (function () {
+                // "Why sponsor" carousel. Every slide is as wide as the track, so slide i starts at i × width.
+                const root = document.getElementById('why-sponsor');
+                if (!root) return;
+                const track = root.querySelector('.carousel-track');
+                const slides = Array.from(track.children);
+                const dotsBox = root.querySelector('.carousel-dots');
+                const DELAY = 6000;
+                const reduceMotion = window.matchMedia &&
+                    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                let index = 0;
+                let timer = null;
+                let hovered = false;
+                let keyboardFocus = false;
+
+                const dots = slides.map((slide, i) => {
+                    const dot = document.createElement('button');
+                    dot.type = 'button';
+                    dot.className = 'carousel-dot';
+                    dot.setAttribute('aria-label', `Show reason ${i + 1} of ${slides.length}`);
+                    dot.addEventListener('click', () => { goTo(i); restart(); });
+                    dotsBox.appendChild(dot);
+                    return dot;
+                });
+
+                function mark(i) {
+                    index = i;
+                    dots.forEach((dot, j) => dot.setAttribute('aria-current', j === i ? 'true' : 'false'));
+                }
+
+                function goTo(i) {
+                    const n = (i + slides.length) % slides.length;
+                    track.scrollTo({ left: n * track.clientWidth, behavior: reduceMotion ? 'auto' : 'smooth' });
+                    mark(n);
+                }
+
+                function stop() {
+                    clearInterval(timer);
+                    timer = null;
+                }
+
+                function restart() {
+                    stop();
+                    if (reduceMotion || hovered || keyboardFocus) return;
+                    timer = setInterval(() => {
+                        if (!document.hidden) goTo(index + 1);
+                    }, DELAY);
+                }
+
+                root.querySelector('.carousel-prev').addEventListener('click', () => { goTo(index - 1); restart(); });
+                root.querySelector('.carousel-next').addEventListener('click', () => { goTo(index + 1); restart(); });
+
+                track.addEventListener('keydown', e => {
+                    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+                    e.preventDefault();
+                    goTo(index + (e.key === 'ArrowRight' ? 1 : -1));
+                });
+
+                // Keep the dots in step when the reader swipes or scrolls by hand:
+                // once the track has stopped moving, mark the slide it rests on.
+                let settle = null;
+                track.addEventListener('scroll', () => {
+                    clearTimeout(settle);
+                    settle = setTimeout(() => {
+                        const i = Math.round(track.scrollLeft / track.clientWidth);
+                        if (i !== index && i >= 0 && i < slides.length) mark(i);
+                    }, 150);
+                }, { passive: true });
+
+                // Pause while the pointer is over it, a finger is on it, or it has keyboard focus.
+                root.addEventListener('mouseenter', () => { hovered = true; restart(); });
+                root.addEventListener('mouseleave', () => { hovered = false; restart(); });
+                track.addEventListener('touchstart', () => { hovered = true; restart(); }, { passive: true });
+                track.addEventListener('touchend', () => { hovered = false; restart(); }, { passive: true });
+                root.addEventListener('focusin', e => {
+                    try { keyboardFocus = e.target.matches(':focus-visible'); } catch (err) { keyboardFocus = false; }
+                    restart();
+                });
+                root.addEventListener('focusout', e => {
+                    if (root.contains(e.relatedTarget)) return;
+                    keyboardFocus = false;
+                    restart();
+                });
+
+                window.addEventListener('resize', () => { track.scrollLeft = index * track.clientWidth; });
+
+                mark(0);
+                restart();
+            })();
+        </script>
     </div>
 
-    <!-- Interactive Carousel Scripts -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const carousel = document.getElementById('whyCarousel');
-            const prevBtn = document.getElementById('prevSlide');
-            const nextBtn = document.getElementById('nextSlide');
-            let slideInterval;
-            const skipDelay = 5000;
-
-            if (!carousel || !prevBtn || !nextBtn) return;
-
-            function getSlideWidth() {
-                // Add the 16px gap to get full slide step width
-                return carousel.firstElementChild.offsetWidth + 16;
-            }
-
-            function slideNext() {
-                const maxScroll = carousel.scrollWidth - carousel.clientWidth;
-                // If we're at or very near the end, loop back
-                if (carousel.scrollLeft >= maxScroll - 10) {
-                    carousel.scrollTo({ left: 0 });
-                } else {
-                    carousel.scrollBy({ left: getSlideWidth() });
-                }
-            }
-
-            function slidePrev() {
-                // If we're at or near the start, jump to the end
-                if (carousel.scrollLeft <= 10) {
-                    carousel.scrollTo({ left: carousel.scrollWidth });
-                } else {
-                    carousel.scrollBy({ left: -getSlideWidth() });
-                }
-            }
-
-            function startAutoSlide() {
-                stopAutoSlide();
-                slideInterval = setInterval(slideNext, skipDelay);
-            }
-
-            function stopAutoSlide() {
-                if (slideInterval) clearInterval(slideInterval);
-            }
-
-            // Click Handlers
-            nextBtn.addEventListener('click', function () {
-                slideNext();
-                startAutoSlide(); // Reset auto timer
-            });
-
-            prevBtn.addEventListener('click', function () {
-                slidePrev();
-                startAutoSlide(); // Reset auto timer
-            });
-
-            // Pause on hover
-            carousel.addEventListener('mouseenter', stopAutoSlide);
-            carousel.addEventListener('mouseleave', startAutoSlide);
-
-            // Initiate
-            startAutoSlide();
-        });
-    </script>
 </body>
 
 </html>

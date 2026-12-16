@@ -4,18 +4,26 @@
 <head>
     <meta charset="UTF-8">
     <style>
-        /* CSS Robustness & Isolation Overrides */
-        :root {
-            --primary: #00539F;
-            --primary-dark: #003B73;
-            --primary-light: #EBF3FA;
-            --accent: #FFB81C;
-            --text-main: #1A1A1A;
-            --text-muted: #666666;
-            --bg-white: #FFFFFF;
-            --border: #E2E8F0;
-            --radius-rough: 2px;
-            --shadow-subtle: 0 4px 12px rgba(0, 0, 0, 0.05);
+        /* ── BCCCE section base ───────────────────────────────────────────
+           Shared by every section.html: keep the copies in step.
+           These pages are pasted into the EPOKA CMS, whose stylesheets put
+           Arial 12px #000 and float:left on every div/p/td and a red
+           underline on a:hover. Everything is scoped to .isolated-content
+           so it wins over those element rules. */
+        .isolated-content {
+            --brand: #00539F;
+            --brand-dark: #003B73;
+            --brand-tint: #EEF4FA;
+            --gold: #FFB81C;
+            --gold-tint: #FFF6DD;
+            --gold-line: #F1D58A;
+            --gold-text: #7A5B00;
+            --ink: #1B2631;
+            --text: #3A4550;
+            --muted: #66717D;
+            --rule: #D5DCE4;
+            --rule-soft: #E8EDF2;
+            --surface: #F6F8FB;
         }
 
         .isolated-content,
@@ -26,522 +34,538 @@
         }
 
         .isolated-content {
-            font-family: 'Google Sans Flex', sans-serif !important;
-            color: var(--text-main) !important;
-            line-height: 1.5 !important;
+            display: block !important;
+            clear: both !important;
             width: 100% !important;
             max-width: 100% !important;
-            margin: 0 auto !important;
-            display: block !important;
-            clear: both !important;
-            background: var(--bg-white) !important;
-            text-align: left !important;
-        }
-
-        .section-header {
-            background: var(--primary) !important;
-            color: white !important;
-            padding: 8px 16px !important;
-            border-radius: var(--radius-rough) !important;
-            font-size: 0.8rem !important;
-            font-weight: 700 !important;
-            margin-bottom: 8px !important;
-            display: block !important;
-            width: 100% !important;
-            clear: both !important;
-            text-align: center !important;
-            text-transform: uppercase !important;
-            letter-spacing: 2.5px !important;
-            user-select: none !important;
-            -webkit-user-select: none !important;
-            -moz-user-select: none !important;
-            -ms-user-select: none !important;
-        }
-
-        .section-header:not(:first-child) {
-            margin-top: 24px !important;
-        }
-
-        /* Committee Grid Piece */
-        .committee-grid {
-            display: grid !important;
-            grid-template-columns: 1fr !important;
-            gap: 3px !important;
-            width: 100% !important;
-            justify-items: stretch !important;
-            clear: both !important;
-            background: transparent !important;
-        }
-
-        .member-card {
-            background: var(--bg-white) !important;
-            border: 1px solid var(--border) !important;
-            border-left: 4px solid var(--primary) !important;
-            padding: 8px 14px !important;
-            display: flex !important;
-            flex-direction: row !important;
-            /* Side-by-side if photo exists */
-            align-items: center !important;
-            justify-content: flex-start !important;
-            gap: 12px !important;
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
-            width: 100% !important;
-            box-sizing: border-box !important;
-            position: relative !important;
-            border-radius: 0 !important;
-        }
-
-        .member-info-container {
-            flex: 1 !important;
-            display: flex !important;
-            flex-direction: column !important;
             min-width: 0 !important;
-        }
-
-        .has-link .member-info-container {
-            padding-right: 28px !important;
-        }
-
-        .member-card:first-child {
-            border-top-left-radius: 0 !important;
-            border-top-right-radius: 6px !important;
-        }
-
-        .member-card:last-child {
-            border-bottom-left-radius: 0 !important;
-            border-bottom-right-radius: 6px !important;
-        }
-
-        /* Material Pop-out on Hover */
-        .member-card:hover {
-            border-radius: 6px !important;
-            border-left-color: var(--primary-dark) !important;
-            z-index: 10 !important;
-            transform: scale(1.008) !important;
-            background: #FAFBFF !important;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;
+            overflow: hidden !important;
+            padding: 12px 0 !important;
+            background: #FFFFFF !important;
+            font-family: Arial, Helvetica, sans-serif !important;  /* the CMS's own font */
+            font-size: 14px !important;
+            line-height: 1.6 !important;
+            color: var(--text) !important;
+            text-align: left !important;
             cursor: default;
         }
 
-        .member-name {
-            color: var(--primary) !important;
-            font-weight: 700 !important;
-            font-size: 0.92rem !important;
-            line-height: 1.3 !important;
-            margin-bottom: 1px !important;
-            display: flex !important;
-            justify-content: space-between !important;
-            align-items: center !important;
-            padding-right: 0 !important;
+        /* Buttons and inputs don't inherit the page font by default. */
+        .isolated-content button,
+        .isolated-content input {
+            font-family: inherit;
         }
 
-        .member-position {
-            font-size: 0.6rem !important;
-            background: var(--accent) !important;
-            color: #1A1A1A !important;
-            padding: 2px 6px !important;
-            border-radius: var(--radius-rough) !important;
-            text-transform: uppercase !important;
-            font-weight: 800 !important;
-            letter-spacing: 0.5px !important;
-            margin-left: 10px !important;
-            flex-shrink: 0 !important;
+        /* Undo the CMS element rules (size, colour, float, fixed width). */
+        .isolated-content div,
+        .isolated-content p,
+        .isolated-content td,
+        .isolated-content th,
+        .isolated-content li {
+            float: none;
+            width: auto;
+            font-size: inherit;
+            line-height: inherit;
+            color: inherit;
         }
 
-        /* Profile Photo Styles */
-        .member-photo-wrapper {
-            width: 38px !important;
-            height: 38px !important;
-            border-radius: 50% !important;
-            overflow: hidden !important;
-            flex-shrink: 0 !important;
-            border: 1px solid var(--border) !important;
-            background: var(--primary-light) !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: center !important;
+        .isolated-content div,
+        .isolated-content td {
+            font-weight: inherit;
         }
 
-        .member-photo {
-            width: 100% !important;
-            height: 100% !important;
-            object-fit: cover !important;
-            image-rendering: auto !important;
-            image-rendering: -webkit-optimize-contrast !important;
+        .isolated-content a {
+            color: var(--brand);
+            text-decoration: none;
+            cursor: pointer;
         }
 
-        .member-details-row {
-            display: block !important;
-            margin-top: 2px !important;
-            line-height: 1.35 !important;
+        .isolated-content a:hover {
+            color: var(--brand-dark);
+            text-decoration: underline;
         }
 
-        .member-affiliation {
-            color: var(--text-muted) !important;
-            font-size: 0.78rem !important;
-            display: inline !important;
+        .isolated-content button {
+            cursor: pointer;
         }
 
-        .member-country {
-            font-weight: 600 !important;
-            color: var(--text-main) !important;
-            font-size: 0.74rem !important;
-            text-transform: uppercase !important;
-            letter-spacing: 0.5px !important;
-            display: inline !important;
-            white-space: nowrap !important;
+        .isolated-content input {
+            cursor: text;
         }
 
-        .member-country::before {
-            content: " · ";
+        .isolated-content a:focus-visible,
+        .isolated-content button:focus-visible,
+        .isolated-content input:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 2px;
+        }
+
+        .isolated-content svg.icon {
+            display: inline-block;
+            flex-shrink: 0;
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+            vertical-align: middle;
+        }
+
+        /* Printing: drop interactive controls, keep blocks whole. */
+        @media print {
+            .isolated-content .filter-box,
+            .isolated-content .copy-btn,
+            .isolated-content .dir-btn,
+            .isolated-content .copy-toast,
+            .isolated-content .member-link {
+                display: none !important;
+            }
+
+            .isolated-content .panel,
+            .isolated-content .topic,
+            .isolated-content .member,
+            .isolated-content .reason {
+                break-inside: avoid;
+            }
+        }
+
+        /* Section title: EPOKA-blue bar with a gold rule. Not selectable. */
+        .isolated-content .sec-title {
+            display: block;
+            margin: 0 0 16px;
+            padding: 10px 14px 9px;
+            border-bottom: 3px solid var(--gold);
+            background: var(--brand);
+            color: #FFFFFF;
+            font-size: 13px;
             font-weight: 700;
-            color: var(--primary);
-            margin: 0 4px;
+            line-height: 1.35;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
         }
 
-        .member-country:empty::before {
-            display: none !important;
-        }
-
-        /* External Link Icon */
-        .member-link {
-            position: absolute !important;
-            top: 50% !important;
-            transform: translateY(-50%) !important;
-            right: 12px !important;
-            background: var(--primary-light) !important;
-            color: var(--primary) !important;
-            width: 22px !important;
-            height: 22px !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            border-radius: 50% !important;
-            text-decoration: none !important;
-            transition: all 0.2s ease !important;
-            opacity: 0.65 !important;
-        }
-
-        .member-link:hover {
-            background: var(--primary) !important;
-            color: white !important;
-            opacity: 1 !important;
-            transform: translateY(-50%) scale(1.08) !important;
-        }
-
-        .member-link svg {
-            width: 12px !important;
-            height: 12px !important;
-            fill: currentColor !important;
-        }
-
-        /* Local Search Filter */
-        .local-filter-wrapper {
-            margin: 12px 0 16px 0 !important;
-            display: flex !important;
-            justify-content: center !important;
-            width: 100% !important;
-        }
-
-        .local-filter-container {
-            position: relative !important;
-            width: 100% !important;
-            max-width: 400px !important;
-        }
-
-        .local-filter-container i {
-            position: absolute !important;
-            left: 14px !important;
-            top: 50% !important;
-            transform: translateY(-50%) !important;
-            color: var(--text-muted) !important;
-            font-size: 0.9rem !important;
-            pointer-events: none !important;
-        }
-
-        .local-filter-input {
-            width: 100% !important;
-            padding: 9px 14px 9px 38px !important;
-            border: 1px solid var(--border) !important;
-            border-radius: var(--radius-rough) !important;
-            font-family: inherit !important;
-            font-size: 0.9rem !important;
-            outline: none !important;
-            transition: all 0.2s ease !important;
-            background: var(--bg-white) !important;
-        }
-
-        .local-filter-input:focus {
-            border-color: var(--primary) !important;
-            box-shadow: 0 0 0 3px rgba(0, 83, 159, 0.08) !important;
-        }
-
-        .member-card.hidden {
-            display: none !important;
-        }
-
-        /* Compatibility Helpers */
-        .isolated-content * {
-            max-width: 100% !important;
-        }
-
-        /* Loading & Error States */
-        #committee-loading {
+        /* Sub-heading followed by a thin rule to the right. */
+        .isolated-content .sec-heading {
             display: flex;
-            flex-direction: column;
             align-items: center;
-            justify-content: center;
-            padding: 50px;
-            color: var(--text-muted);
-            width: 100%;
+            gap: 12px;
+            margin: 26px 0 12px;
+            color: var(--brand-dark);
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.35;
         }
 
-        .spinner {
+        .isolated-content .sec-heading::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--rule);
+        }
+
+        .isolated-content .lead {
+            margin: 0 0 18px;
+            text-align: justify;
+            hyphens: auto;
+            -webkit-hyphens: auto;
+        }
+
+        /* Panel: framed block with a tinted header. */
+        .isolated-content .panel {
+            border: 1px solid var(--rule);
+            border-radius: 3px;
+            background: #FFFFFF;
+            overflow: hidden;
+        }
+
+        .isolated-content .panel + .panel {
+            margin-top: 12px;
+        }
+
+        .isolated-content .panel-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--rule);
+            background: var(--surface);
+            color: var(--brand-dark);
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.35;
+        }
+
+        .isolated-content .panel-head .icon {
+            color: var(--brand);
+        }
+
+        .isolated-content .panel-body {
+            padding: 14px;
+        }
+
+        /* Small gold label, e.g. a committee role. */
+        .isolated-content .badge {
+            display: inline-block;
+            padding: 0 7px;
+            border: 1px solid var(--gold-line);
+            border-radius: 2px;
+            background: var(--gold-tint);
+            color: var(--gold-text);
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 18px;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            vertical-align: middle;
+        }
+
+        .isolated-content .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 15px;
+            border: 1px solid var(--brand);
+            border-radius: 3px;
+            background: var(--brand);
+            color: #FFFFFF;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.4;
+            text-decoration: none;
+        }
+
+        .isolated-content .btn .icon {
+            width: 16px;
+            height: 16px;
+        }
+
+        .isolated-content .btn:hover {
+            border-color: var(--brand-dark);
+            background: var(--brand-dark);
+            color: #FFFFFF;
+            text-decoration: none;
+        }
+
+        .isolated-content .btn-outline {
+            background: #FFFFFF;
+            color: var(--brand);
+        }
+
+        .isolated-content .btn-outline:hover {
+            border-color: var(--brand-dark);
+            background: var(--brand-tint);
+            color: var(--brand-dark);
+        }
+
+        .isolated-content .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* Notice box */
+        .isolated-content .note {
+            padding: 10px 12px;
+            border-left: 3px solid var(--brand);
+            background: var(--brand-tint);
+            font-size: 13px;
+        }
+
+        .isolated-content .note + .note {
+            margin-top: 8px;
+        }
+
+        .isolated-content .note strong {
+            color: var(--ink);
+        }
+
+        .isolated-content .note-gold {
+            border-left-color: var(--gold);
+            background: var(--gold-tint);
+        }
+
+        /* Bulleted list with square brand bullets */
+        .isolated-content .list {
+            margin: 0 0 0 18px;
+            list-style: square;
+        }
+
+        .isolated-content .list li {
+            margin-bottom: 4px;
+            padding-left: 2px;
+        }
+
+        .isolated-content .list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .isolated-content .list li::marker {
+            color: var(--brand);
+        }
+
+        /* ── Committees ──────────────────────────────────────────────── */
+        .isolated-content .member-list {
+            margin: 0 0 24px;
+        }
+
+        .isolated-content .member {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+            padding: 10px 14px;
+        }
+
+        .isolated-content .member + .member {
+            border-top: 1px solid var(--rule-soft);
+        }
+
+        .isolated-content .member.hidden {
+            display: none;
+        }
+
+        .isolated-content .member-photo {
+            display: block;
+            flex: 0 0 40px;
             width: 40px;
             height: 40px;
-            border: 4px solid var(--primary-light);
-            border-top: 4px solid var(--primary);
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin: 0 auto 12px auto;
+            border: 1px solid var(--rule);
+            border-radius: 2px;
+            object-fit: cover;
         }
 
-        @keyframes spin {
-            0% {
-                transform: rotate(0deg);
-            }
-
-            100% {
-                transform: rotate(360deg);
-            }
+        .isolated-content .member-text {
+            flex: 1;
+            min-width: 0;
         }
 
-        #committee-error {
-            text-align: center;
-            padding: 50px;
-            color: #d93025;
+        .isolated-content .member-name {
+            color: var(--brand-dark);
+            font-size: 14px;
             font-weight: 700;
-            background: #fdf2f2;
-            border-radius: var(--radius-rough);
-            border: 1px solid #fecaca;
+            line-height: 1.4;
         }
 
-        #international-section {
-            margin-top: 20px !important;
+        .isolated-content .member .badge {
+            margin-left: 6px;
         }
 
-        #committee-content,
-        #local-section,
-        #international-section {
-            width: 100% !important;
-            display: flex !important;
-            flex-direction: column !important;
-            align-items: stretch !important;
+        .isolated-content .member-meta {
+            display: block;
+            margin-top: 1px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.45;
         }
 
-        @media (max-width: 600px) {
-            .committee-grid {
-                grid-template-columns: 1fr !important;
-            }
+        .isolated-content .member-meta strong {
+            color: var(--text);
+            font-weight: 700;
+        }
+
+        .isolated-content .member-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 28px;
+            height: 28px;
+            border: 1px solid var(--rule);
+            border-radius: 2px;
+            color: var(--muted);
+        }
+
+        .isolated-content .member-link:hover {
+            border-color: var(--brand);
+            background: var(--brand-tint);
+            color: var(--brand);
+        }
+
+        .isolated-content .member-link .icon {
+            width: 15px;
+            height: 15px;
+        }
+
+        .isolated-content .filter-box {
+            position: relative;
+            margin: 0 0 12px;
+            color: var(--muted);
+        }
+
+        .isolated-content .filter-box .icon {
+            position: absolute;
+            top: 50%;
+            left: 11px;
+            width: 17px;
+            height: 17px;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+
+        .isolated-content .filter {
+            display: block;
+            width: 100%;
+            padding: 9px 10px 9px 36px;
+            border: 1px solid var(--rule);
+            border-radius: 3px;
+            background: #FFFFFF;
+            color: var(--ink);
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .isolated-content .filter:focus {
+            border-color: var(--brand);
+            outline: none;
+        }
+
+        .isolated-content .status {
+            padding: 10px 0;
+            color: var(--muted);
+        }
+
+        /* "47 members" / "6 of 47 members" above the list */
+        .isolated-content .status.count {
+            padding: 0 0 8px;
+            font-size: 12px;
+        }
+
+        .isolated-content #international-grid:empty {
+            display: none;
         }
     </style>
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap"
-        rel="stylesheet">
 </head>
 
 <body>
 
-    <div class="isolated-content" id="committee-section">
-        <div class="local-filter-wrapper">
-            <div class="local-filter-container">
-                <svg style="position:absolute; left:12px; top:50%; transform:translateY(-50%); width:16px; height:16px; fill:var(--text-muted); pointer-events:none;"
-                    viewBox="0 0 24 24">
-                    <path
-                        d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
-                </svg>
-                <input type="text" class="local-filter-input" id="committee-filter"
-                    placeholder="Search by name, university or country...">
+    <div class="isolated-content" lang="en" id="committee-section">
+
+        <h2 class="sec-title" id="organising-committee">Organising Committee</h2>
+
+        <!-- One .member per person. Optional role: <span class="badge">…</span> after the name. -->
+        <div class="panel member-list" id="local-grid">
+            <div class="member">
+                <div class="member-text">
+                    <span class="member-name">Dr. Julinda Keçi</span><span class="badge">Head of Department</span>
+                    <span class="member-meta">Department of Civil Engineering · <strong>EPOKA University</strong></span>
+                </div>
+                <a class="member-link" href="https://orcid.org/0000-0003-4273-0979" target="_blank"
+                    rel="noopener noreferrer" title="View profile"
+                    aria-label="View profile of Dr. Julinda Keçi (opens in a new tab)"><svg class="icon"
+                        viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" /></svg></a>
+            </div>
+            <div class="member">
+                <div class="member-text">
+                    <span class="member-name">Dr. Marsed Leti</span><span class="badge">Chair</span>
+                    <span class="member-meta">Department of Civil Engineering · <strong>EPOKA University</strong></span>
+                </div>
+                <a class="member-link" href="https://orcid.org/0000-0002-9965-3487" target="_blank"
+                    rel="noopener noreferrer" title="View profile"
+                    aria-label="View profile of Dr. Marsed Leti (opens in a new tab)"><svg class="icon"
+                        viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" /></svg></a>
+            </div>
+            <div class="member">
+                <div class="member-text">
+                    <span class="member-name">Dr. Anila Xhahysa</span><span
+                        class="badge">Co-Chair</span>
+                    <span class="member-meta">Department of Civil Engineering · <strong>EPOKA University</strong></span>
+                </div>
+                <a class="member-link" href="https://scholar.google.com/citations?user=98jo_9cAAAAJ" target="_blank"
+                    rel="noopener noreferrer" title="View profile"
+                    aria-label="View profile of Dr. Anila Xhahysa (opens in a new tab)"><svg class="icon"
+                        viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" /></svg></a>
+            </div>
+            <div class="member">
+                <div class="member-text">
+                    <span class="member-name">Prof. Dr. Ahmet Öztaş</span>
+                    <span class="member-meta">Department of Civil Engineering · <strong>EPOKA University</strong></span>
+                </div>
+                <a class="member-link" href="https://orcid.org/0000-0001-5115-215X" target="_blank"
+                    rel="noopener noreferrer" title="View profile"
+                    aria-label="View profile of Prof. Dr. Ahmet Öztaş (opens in a new tab)"><svg class="icon"
+                        viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" /></svg></a>
+            </div>
+            <div class="member">
+                <div class="member-text">
+                    <span class="member-name">Prof. Dr. Hüseyin Bilgin</span>
+                    <span class="member-meta">Department of Civil Engineering · <strong>EPOKA University</strong></span>
+                </div>
+                <a class="member-link" href="https://orcid.org/0000-0002-5261-3939" target="_blank"
+                    rel="noopener noreferrer" title="View profile"
+                    aria-label="View profile of Prof. Dr. Hüseyin Bilgin (opens in a new tab)"><svg class="icon"
+                        viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" /></svg></a>
+            </div>
+            <div class="member">
+                <div class="member-text">
+                    <span class="member-name">Assoc. Prof. Dr. Mirjam Ndini</span>
+                    <span class="member-meta">Department of Civil Engineering · <strong>EPOKA University</strong></span>
+                </div>
+                <a class="member-link" href="https://scholar.google.com/citations?user=U-BF_3wAAAAJ" target="_blank"
+                    rel="noopener noreferrer" title="View profile"
+                    aria-label="View profile of Assoc. Prof. Dr. Mirjam Ndini (opens in a new tab)"><svg class="icon"
+                        viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" /></svg></a>
+            </div>
+            <div class="member">
+                <div class="member-text">
+                    <span class="member-name">Dr. Armando Demaj</span>
+                    <span class="member-meta">Department of Civil Engineering · <strong>EPOKA University</strong></span>
+                </div>
+                <a class="member-link" href="https://orcid.org/0000-0001-9749-7495" target="_blank"
+                    rel="noopener noreferrer" title="View profile"
+                    aria-label="View profile of Dr. Armando Demaj (opens in a new tab)"><svg class="icon"
+                        viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" /></svg></a>
+            </div>
+            <div class="member">
+                <div class="member-text">
+                    <span class="member-name">Bredli Plaku</span><span class="badge">Secretariat</span>
+                    <span class="member-meta">Department of Civil Engineering · <strong>EPOKA University</strong></span>
+                </div>
+                <a class="member-link" href="https://orcid.org/0009-0001-3147-3340" target="_blank"
+                    rel="noopener noreferrer" title="View profile"
+                    aria-label="View profile of Bredli Plaku (opens in a new tab)"><svg class="icon"
+                        viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z" /></svg></a>
             </div>
         </div>
 
-        <div id="committee-content">
-            <!-- Organising Committee -->
-            <div id="local-section">
-                <div class="section-header">Organising Committee</div>
-                <div class="committee-grid" id="local-grid">
-                    <!-- Local Committee Members -->
-                    <div class="member-card has-link">
-                        <div class="member-info-container">
-                            <div class="member-name">Dr. Julinda Keçi<span class="member-position">Head of
-                                    Department</span></div>
-                            <div class="member-details-row">
-                                <div class="member-affiliation">Department of Civil Engineering</div>
-                                <div class="member-country">EPOKA University</div>
-                            </div>
-                        </div>
-                        <a href="https://orcid.org/0000-0003-4273-0979" target="_blank" class="member-link"
-                            title="View Profile">
-                            <svg viewBox="0 0 24 24">
-                                <path
-                                    d="M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z" />
-                            </svg>
-                        </a>
-                    </div>
+        <div id="international-section">
+            <h2 class="sec-title" id="scientific-committee">International Scientific Committee</h2>
 
-                    <div class="member-card has-link">
-                        <div class="member-info-container">
-                            <div class="member-name">Dr. Marsed Leti<span class="member-position">Chair</span></div>
-                            <div class="member-details-row">
-                                <div class="member-affiliation">Department of Civil Engineering</div>
-                                <div class="member-country">EPOKA University</div>
-                            </div>
-                        </div>
-                        <a href="https://orcid.org/0000-0002-9965-3487" target="_blank" class="member-link"
-                            title="View Profile">
-                            <svg viewBox="0 0 24 24">
-                                <path
-                                    d="M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z" />
-                            </svg>
-                        </a>
-                    </div>
-
-                    <div class="member-card has-link">
-                        <div class="member-info-container">
-                            <div class="member-name">Dr. Anila Xhahysa<span class="member-position">Co-Chair</span>
-                            </div>
-                            <div class="member-details-row">
-                                <div class="member-affiliation">Department of Civil Engineering</div>
-                                <div class="member-country">EPOKA University</div>
-                            </div>
-                        </div>
-                        <a href="https://scholar.google.com/citations?user=98jo_9cAAAAJ" target="_blank"
-                            class="member-link" title="View Profile">
-                            <svg viewBox="0 0 24 24">
-                                <path
-                                    d="M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z" />
-                            </svg>
-                        </a>
-                    </div>
-
-                    <div class="member-card has-link">
-                        <div class="member-info-container">
-                            <div class="member-name">Prof. Dr. Ahmet Öztaş</div>
-                            <div class="member-details-row">
-                                <div class="member-affiliation">Department of Civil Engineering</div>
-                                <div class="member-country">EPOKA University</div>
-                            </div>
-                        </div>
-                        <a href="https://orcid.org/0000-0001-5115-215X" target="_blank" class="member-link"
-                            title="View Profile">
-                            <svg viewBox="0 0 24 24">
-                                <path
-                                    d="M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z" />
-                            </svg>
-                        </a>
-                    </div>
-
-                    <div class="member-card has-link">
-                        <div class="member-info-container">
-                            <div class="member-name">Prof. Dr. Hüseyin Bilgin</div>
-                            <div class="member-details-row">
-                                <div class="member-affiliation">Department of Civil Engineering</div>
-                                <div class="member-country">EPOKA University</div>
-                            </div>
-                        </div>
-                        <a href="https://orcid.org/0000-0002-5261-3939" target="_blank" class="member-link"
-                            title="View Profile">
-                            <svg viewBox="0 0 24 24">
-                                <path
-                                    d="M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z" />
-                            </svg>
-                        </a>
-                    </div>
-
-                    <div class="member-card has-link">
-                        <div class="member-info-container">
-                            <div class="member-name">Assoc. Prof. Dr. Mirjam Ndini</div>
-                            <div class="member-details-row">
-                                <div class="member-affiliation">Department of Civil Engineering</div>
-                                <div class="member-country">EPOKA University</div>
-                            </div>
-                        </div>
-                        <a href="https://scholar.google.com/citations?user=U-BF_3wAAAAJ" target="_blank"
-                            class="member-link" title="View Profile">
-                            <svg viewBox="0 0 24 24">
-                                <path
-                                    d="M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z" />
-                            </svg>
-                        </a>
-                    </div>
-
-                    <div class="member-card has-link">
-                        <div class="member-info-container">
-                            <div class="member-name">Dr. Armando Demaj</div>
-                            <div class="member-details-row">
-                                <div class="member-affiliation">Department of Civil Engineering</div>
-                                <div class="member-country">EPOKA University</div>
-                            </div>
-                        </div>
-                        <a href="https://orcid.org/0000-0001-9749-7495" target="_blank" class="member-link"
-                            title="View Profile">
-                            <svg viewBox="0 0 24 24">
-                                <path
-                                    d="M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z" />
-                            </svg>
-                        </a>
-                    </div>
-
-                    <div class="member-card has-link">
-                        <div class="member-info-container">
-                            <div class="member-name">Bredli Plaku<span class="member-position">Secretariat</span>
-                            </div>
-                            <div class="member-details-row">
-                                <div class="member-affiliation">Department of Civil Engineering</div>
-                                <div class="member-country">EPOKA University</div>
-                            </div>
-                        </div>
-                        <a href="https://orcid.org/0009-0001-3147-3340" target="_blank" class="member-link"
-                            title="View Profile">
-                            <svg viewBox="0 0 24 24">
-                                <path
-                                    d="M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z" />
-                            </svg>
-                        </a>
-                    </div>
-                </div>
+            <div class="filter-box">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                        d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+                </svg>
+                <input type="search" class="filter" id="committee-filter"
+                    placeholder="Search by name, institution or country"
+                    aria-label="Search the International Scientific Committee" autocomplete="off" spellcheck="false">
             </div>
 
-            <!-- International Scientific Committee -->
-            <div id="international-section">
-                <div class="section-header">International Scientific Committee</div>
+            <p class="status" id="committee-loading">Loading committee members…</p>
+            <p class="status" id="committee-error" style="display: none;">The committee list could not be loaded.
+                Please refresh the page.</p>
+            <p class="status count" id="committee-count" aria-live="polite" style="display: none;"></p>
 
-                <!-- State Indicators (Loading/Error shown inside International section) -->
-                <div id="committee-loading">
-                    <div class="spinner"></div>
-                </div>
-
-                <div id="committee-error" style="display: none;">
-                    Connection failed, refresh page please.
-                </div>
-
-                <div class="committee-grid" id="international-grid"></div>
-            </div>
+            <div class="panel member-list" id="international-grid"></div>
         </div>
 
         <script>
             (function () {
+                // International Scientific Committee: rows of the Google Sheet behind this Apps Script.
+                // Columns: Title, Full Name, Position, Institution, Country, Link, Profile Photo.
                 const BRAIN_URL = 'https://script.google.com/macros/s/AKfycbwFV22Ay6_06-MMIAPS_WIOx79dxnUvosJzNrnuw8PKzqKkWvs9XJ1RdyYtPLjo0QqC/exec';
+                const CACHE_KEY = 'committee_data_cache';
+                const SVG_NS = 'http://www.w3.org/2000/svg';
+                const LINK_ICON = 'M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z';
 
                 const loading = document.getElementById('committee-loading');
                 const error = document.getElementById('committee-error');
-                const content = document.getElementById('committee-content');
-                const localGrid = document.getElementById('local-grid');
-                const internationalGrid = document.getElementById('international-grid');
-                const localSection = document.getElementById('local-section');
-                const internationalSection = document.getElementById('international-section');
+                const count = document.getElementById('committee-count');
+                const grid = document.getElementById('international-grid');
+                const section = document.getElementById('international-section');
                 const filterInput = document.getElementById('committee-filter');
-
-                const CACHE_KEY = 'committee_data_cache';
 
                 function normalizeText(str) {
                     return str
@@ -551,142 +575,150 @@
                         .replace(/[\u0300-\u036f]/g, '');
                 }
 
-                async function fetchData() {
-                    // 1. Try to load from cache first
-                    const cachedData = localStorage.getItem(CACHE_KEY);
-                    if (cachedData) {
-                        try {
-                            const data = JSON.parse(cachedData);
-                            if (Array.isArray(data) && data.length > 0) {
-                                renderCommittee(data);
-                                loading.style.display = 'none';
-                                content.style.display = 'block';
-                            }
-                        } catch (e) {
-                            console.warn('Failed to parse cached data', e);
-                        }
+                function field(item, ...keys) {
+                    for (const key of keys) {
+                        const value = (item[key] || '').toString().trim();
+                        if (value) return value;
+                    }
+                    return '';
+                }
+
+                function safeUrl(url) {
+                    return /^https?:\/\//i.test(url) ? url : '';
+                }
+
+                function el(tag, className, text) {
+                    const node = document.createElement(tag);
+                    if (className) node.className = className;
+                    if (text) node.textContent = text;
+                    return node;
+                }
+
+                function openInNewTab(a, href) {
+                    a.href = href;
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                }
+
+                function linkIcon(href, name) {
+                    const a = el('a', 'member-link');
+                    openInNewTab(a, href);
+                    a.title = 'View profile';
+                    a.setAttribute('aria-label', `View profile of ${name} (opens in a new tab)`);
+                    const svg = document.createElementNS(SVG_NS, 'svg');
+                    svg.setAttribute('class', 'icon');
+                    svg.setAttribute('viewBox', '0 0 24 24');
+                    const path = document.createElementNS(SVG_NS, 'path');
+                    path.setAttribute('d', LINK_ICON);
+                    svg.appendChild(path);
+                    a.appendChild(svg);
+                    return a;
+                }
+
+                function createMember(item) {
+                    const title = field(item, 'Title', 'Academic Title');
+                    const name = [title, field(item, 'Full Name')].filter(Boolean).join(' ');
+                    const position = field(item, 'Position');
+                    const institution = field(item, 'Institution');
+                    const country = field(item, 'Country');
+                    const link = safeUrl(field(item, 'Link'));
+                    const photo = safeUrl(field(item, 'Profile Photo', 'Profile Photo with link'));
+
+                    const member = el('div', 'member');
+
+                    if (photo) {
+                        const img = el('img', 'member-photo');
+                        img.src = photo;
+                        img.alt = name;
+                        img.loading = 'lazy';
+                        img.onerror = () => img.remove();
+                        member.appendChild(img);
                     }
 
-                    // 2. Fetch fresh data in the background
+                    const text = el('div', 'member-text');
+                    text.appendChild(el('span', 'member-name', name));
+                    if (position) text.appendChild(el('span', 'badge', position));
+
+                    if (institution || country) {
+                        const meta = el('span', 'member-meta');
+                        if (institution) meta.appendChild(document.createTextNode(institution));
+                        if (institution && country) meta.appendChild(document.createTextNode(' · '));
+                        if (country) meta.appendChild(el('strong', '', country));
+                        text.appendChild(meta);
+                    }
+                    member.appendChild(text);
+
+                    if (link) member.appendChild(linkIcon(link, name));
+                    return member;
+                }
+
+                function render(data) {
+                    const items = data
+                        .filter(item => field(item, 'Full Name') !== '')
+                        .sort((a, b) => field(a, 'Full Name').localeCompare(field(b, 'Full Name')));
+
+                    grid.replaceChildren(...items.map(createMember));
+                    section.style.display = items.length > 0 ? 'block' : 'none';
+                    applyFilter();
+                }
+
+                function applyFilter() {
+                    const query = normalizeText(filterInput.value.trim());
+                    const total = grid.children.length;
+                    let shown = 0;
+                    grid.querySelectorAll('.member').forEach(member => {
+                        const match = normalizeText(member.textContent).includes(query);
+                        member.classList.toggle('hidden', !match);
+                        if (match) shown++;
+                    });
+                    grid.style.display = shown === 0 ? 'none' : '';
+
+                    count.style.display = total > 0 ? 'block' : 'none';
+                    if (shown === 0) count.textContent = 'No members match your search.';
+                    else if (shown === total) count.textContent = `${total} members`;
+                    else count.textContent = `${shown} of ${total} members`;
+                }
+
+                async function fetchData() {
+                    // Show the cached list straight away, then refresh it in the background.
+                    let hasCache = false;
+                    try {
+                        const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+                        if (Array.isArray(cached) && cached.length > 0) {
+                            render(cached);
+                            loading.style.display = 'none';
+                            hasCache = true;
+                        }
+                    } catch (e) {
+                        console.warn('Failed to parse cached committee data', e);
+                    }
+
                     try {
                         const response = await fetch(BRAIN_URL);
                         if (!response.ok) throw new Error('API request failed');
                         const data = await response.json();
-
                         if (!Array.isArray(data)) throw new Error('Invalid data format');
 
-                        // 3. Update UI and Cache
-                        renderCommittee(data);
+                        render(data);
                         localStorage.setItem(CACHE_KEY, JSON.stringify(data));
-
                         loading.style.display = 'none';
-                        content.style.display = 'block';
                         error.style.display = 'none';
                     } catch (err) {
                         console.error('Committee sync error:', err);
-                        // Only show error if we have no cached data to display
-                        if (!localStorage.getItem(CACHE_KEY)) {
+                        if (!hasCache) {
                             loading.style.display = 'none';
                             error.style.display = 'block';
                         }
                     }
                 }
 
-                function renderCommittee(data) {
-                    internationalGrid.innerHTML = '';
-
-                    // Filter out rows where "Full Name" is missing or empty
-                    const internationalItems = data.filter(item => {
-                        const name = (item['Full Name'] || '').toString().trim();
-                        return name !== '';
-                    });
-
-                    // International items sorted alphabetically by Full Name
-                    internationalItems.sort((a, b) => {
-                        const nameA = (a['Full Name'] || '').toLowerCase();
-                        const nameB = (b['Full Name'] || '').toLowerCase();
-                        return nameA.localeCompare(nameB);
-                    });
-
-                    internationalItems.forEach(item => internationalGrid.appendChild(createCard(item)));
-
-                    internationalSection.style.display = internationalItems.length > 0 ? 'block' : 'none';
-                }
-
-                function createCard(item) {
-                    const card = document.createElement('div');
-                    card.className = 'member-card';
-
-                    const acadTitle = (item['Title'] || item['Academic Title'] || '').trim();
-                    const titleSpacing = acadTitle ? ' ' : '';
-                    const fullName = item['Full Name'] || '';
-                    const position = item['Position'] ? `<span class="member-position">${item['Position']}</span>` : '';
-                    const institution = item['Institution'] || '';
-                    const country = item['Country'] || '';
-                    const link = (item['Link'] || '').trim();
-                    const photoUrl = (item['Profile Photo'] || item['Profile Photo with link'] || '').trim();
-
-                    let cardHTML = '';
-
-                    if (photoUrl) {
-                        cardHTML += `
-                            <div class="member-photo-wrapper">
-                                <img src="${photoUrl}" class="member-photo" alt="${fullName}" onerror="this.parentElement.style.display='none'">
-                            </div>
-                        `;
+                filterInput.addEventListener('input', applyFilter);
+                filterInput.addEventListener('keydown', e => {
+                    if (e.key === 'Escape' && filterInput.value) {
+                        filterInput.value = '';
+                        applyFilter();
                     }
-
-                    cardHTML += `
-                        <div class="member-info-container">
-                            <div class="member-name">${acadTitle}${titleSpacing}${fullName}${position}</div>
-                            <div class="member-details-row">
-                                <div class="member-affiliation">${institution}</div>
-                                <div class="member-country">${country}</div>
-                            </div>
-                        </div>
-                    `;
-
-                    if (link) {
-                        card.classList.add('has-link');
-                        cardHTML += `
-                            <a href="${link}" target="_blank" class="member-link" title="View Profile">
-                                <svg viewBox="0 0 24 24">
-                                    <path d="M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z" />
-                                </svg>
-                            </a>
-                        `;
-                    }
-
-                    card.innerHTML = cardHTML;
-                    return card;
-                }
-
-                // Updated Search Filter
-                filterInput.addEventListener('input', function (e) {
-                    const query = normalizeText(e.target.value.trim());
-                    const allCards = document.querySelectorAll('.member-card');
-
-                    allCards.forEach(card => {
-                        const searchText = normalizeText(card.innerText);
-                        if (searchText.includes(query)) {
-                            card.classList.remove('hidden');
-                        } else {
-                            card.classList.add('hidden');
-                        }
-                    });
-
-                    // Hide headers if section is empty after filtering
-                    [
-                        { section: localSection, grid: localGrid },
-                        { section: internationalSection, grid: internationalGrid }
-                    ].forEach(({ section, grid }) => {
-                        const visibleCards = grid.querySelectorAll('.member-card:not(.hidden)');
-                        if (grid.children.length > 0) {
-                            section.style.display = visibleCards.length > 0 ? 'block' : 'none';
-                        }
-                    });
                 });
-
                 fetchData();
             })();
         </script>

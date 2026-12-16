@@ -4,19 +4,26 @@
 <head>
     <meta charset="UTF-8">
     <style>
-        /* CSS Robustness & Isolation Overrides */
-        :root {
-            --primary: #00539F;
-            --primary-dark: #003B73;
-            --primary-light: #EBF3FA;
-            --accent: #FFB81C;
-            --text-main: #1A1A1A;
-            --text-muted: #666666;
-            --bg-white: #FFFFFF;
-            --border: #E2E8F0;
-            --radius-rough: 2px;
-            --shadow-subtle: 0 4px 12px rgba(0, 0, 0, 0.05);
-            --transition: all 0.2s ease-in-out;
+        /* ── BCCCE section base ───────────────────────────────────────────
+           Shared by every section.html: keep the copies in step.
+           These pages are pasted into the EPOKA CMS, whose stylesheets put
+           Arial 12px #000 and float:left on every div/p/td and a red
+           underline on a:hover. Everything is scoped to .isolated-content
+           so it wins over those element rules. */
+        .isolated-content {
+            --brand: #00539F;
+            --brand-dark: #003B73;
+            --brand-tint: #EEF4FA;
+            --gold: #FFB81C;
+            --gold-tint: #FFF6DD;
+            --gold-line: #F1D58A;
+            --gold-text: #7A5B00;
+            --ink: #1B2631;
+            --text: #3A4550;
+            --muted: #66717D;
+            --rule: #D5DCE4;
+            --rule-soft: #E8EDF2;
+            --surface: #F6F8FB;
         }
 
         .isolated-content,
@@ -24,159 +31,159 @@
             box-sizing: border-box !important;
             margin: 0;
             padding: 0;
-            cursor: default !important;
         }
 
         .isolated-content {
-            font-family: 'Merriweather', serif !important;
-            color: var(--text-main) !important;
-            line-height: 1.5 !important;
-            width: 100% !important;
-            max-width: 100% !important;
-            margin: 0 auto !important;
             display: block !important;
             clear: both !important;
-            background: var(--bg-white) !important;
-            text-align: left !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
             overflow: hidden !important;
+            padding: 12px 0 !important;
+            background: #FFFFFF !important;
+            font-family: Arial, Helvetica, sans-serif !important;  /* the CMS's own font */
+            font-size: 14px !important;
+            line-height: 1.6 !important;
+            color: var(--text) !important;
+            text-align: left !important;
+            cursor: default;
         }
 
-        .isolated-content h1,
-        .isolated-content h2,
-        .isolated-content h3 {
-            color: var(--primary-dark) !important;
-            font-weight: 700 !important;
-            line-height: 1.1 !important;
-            margin: 0 0 16px 0 !important;
-            display: block !important;
-            width: 100% !important;
-            clear: both !important;
+        /* Buttons and inputs don't inherit the page font by default. */
+        .isolated-content button,
+        .isolated-content input {
+            font-family: inherit;
         }
 
-        .isolated-content p {
-            margin: 0 0 8px 0 !important;
-            text-align: justify !important;
-            font-size: 0.85rem !important;
-            word-wrap: break-word !important;
-            overflow-wrap: break-word !important;
-            display: block !important;
-            width: 100% !important;
+        /* Undo the CMS element rules (size, colour, float, fixed width). */
+        .isolated-content div,
+        .isolated-content p,
+        .isolated-content td,
+        .isolated-content th,
+        .isolated-content li {
+            float: none;
+            width: auto;
+            font-size: inherit;
+            line-height: inherit;
+            color: inherit;
         }
 
-
-
-        /* Organiser's Message Section */
-        .message-section {
-            padding: 0 !important;
-            /* Remove padding to match hero width */
-            display: block !important;
-            width: 100% !important;
-            clear: both !important;
+        .isolated-content div,
+        .isolated-content td {
+            font-weight: inherit;
         }
 
-        .message-card {
-            background: transparent !important;
-            padding: 10px 0 !important;
-            border: none !important;
-            width: 100% !important;
-            /* Full width as requested */
-            max-width: 100% !important;
-            margin: 0 auto !important;
-            display: block !important;
+        .isolated-content a {
+            color: var(--brand);
+            text-decoration: none;
+            cursor: pointer;
         }
 
-        .message-header {
-            background: var(--primary) !important;
-            color: white !important;
-            padding: 10px 20px !important;
-            border-radius: var(--radius-rough) !important;
-            font-size: 0.85rem !important;
-            font-weight: 700 !important;
-            margin-bottom: 24px !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            text-transform: uppercase !important;
-            letter-spacing: 3px !important;
-            user-select: none !important;
+        .isolated-content a:hover {
+            color: var(--brand-dark);
+            text-decoration: underline;
         }
 
-        .message-header svg {
-            width: 20px !important;
-            height: 20px !important;
-            color: white !important;
-            fill: currentColor !important;
-            margin-right: 12px !important;
+        .isolated-content button {
+            cursor: pointer;
         }
 
-        .message-header h2 {
-            font-size: 0.85rem !important;
-            margin: 0 !important;
-            text-align: center !important;
-            color: white !important;
+        .isolated-content input {
+            cursor: text;
         }
 
-        .message-text {
-            color: var(--text-muted) !important;
-            line-height: 1.5 !important;
-            font-size: 0.75rem !important;
+        .isolated-content a:focus-visible,
+        .isolated-content button:focus-visible,
+        .isolated-content input:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 2px;
         }
 
-        .message-text p {
-            margin-bottom: 8px !important;
+        .isolated-content svg.icon {
+            display: inline-block;
+            flex-shrink: 0;
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+            vertical-align: middle;
         }
 
-        .message-text strong {
-            color: var(--text-main) !important;
+        /* Printing: drop interactive controls, keep blocks whole. */
+        @media print {
+            .isolated-content .filter-box,
+            .isolated-content .copy-btn,
+            .isolated-content .dir-btn,
+            .isolated-content .copy-toast,
+            .isolated-content .member-link {
+                display: none !important;
+            }
+
+            .isolated-content .panel,
+            .isolated-content .topic,
+            .isolated-content .member,
+            .isolated-content .reason {
+                break-inside: avoid;
+            }
         }
 
-        .signature {
-            margin-top: 8px !important;
-            color: var(--primary-dark) !important;
-            font-weight: 600 !important;
-            font-size: 0.75rem !important;
+        /* ── Welcome message ─────────────────────────────────────────── */
+        .isolated-content .message p {
+            margin: 0 0 12px;
+            text-align: justify;
+            hyphens: auto;
+            -webkit-hyphens: auto;
         }
 
-        /* Compatibility Helpers */
-        .isolated-content * {
-            max-width: 100% !important;
+        .isolated-content .message strong {
+            color: var(--ink);
+            font-weight: 700;
         }
 
-        svg {
-            vertical-align: middle !important;
+        /* Link that reads as plain text (also beats the CMS red a:hover) */
+        .isolated-content .message a.plain-link,
+        .isolated-content .message a.plain-link:hover {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .isolated-content .signature {
+            margin-top: 18px;
+            padding-top: 10px;
+            border-top: 1px solid var(--rule);
+            color: var(--muted);
+        }
+
+        .isolated-content .signature strong {
+            display: block;
+            color: var(--brand-dark);
+            font-weight: 700;
         }
     </style>
-    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-    <div class="isolated-content">
-        <!-- Organiser's Message Stack Piece -->
-        <section class="message-section">
-            <div class="message-card">
+    <div class="isolated-content" lang="en">
+        <div class="message">
+            <p>The Department of Civil Engineering at EPOKA University, with the <a href="https://akad.gov.al/en/"
+                    target="_blank" rel="noopener noreferrer" class="plain-link">Academy of Sciences of Albania</a> as
+                co-organiser, is pleased to invite you to the <strong>5th International Balkans Conference on Challenges of Civil
+                    Engineering</strong>, which will take place in Tirana, Albania, on 13&ndash;15 May 2027.</p>
 
-                <div class="message-text">
-                    <p>The Department of Civil Engineering at EPOKA University is pleased to invite you to the
-                        <strong>5th International Balkans Conference on Challenges of Civil Engineering</strong>, which
-                        will take place in Tirana, Albania, on 13&ndash;15 May 2027.
-                    </p>
+            <p>The BCCCE conference series has become an established platform uniting researchers, academics,
+                and professionals to discuss recent developments and challenges in civil engineering. The
+                conference promotes scientific exchange, collaboration, and the dissemination of innovative
+                research across various crucial areas of the discipline.</p>
 
-                    <p>The BCCCE conference series has become an established platform uniting researchers, academics,
-                        and professionals to discuss recent developments and challenges in civil engineering. The
-                        conference promotes scientific exchange, collaboration, and the dissemination of innovative
-                        research across various crucial areas of the discipline.</p>
+            <p>We look forward to your participation in this excellent forum and warmly invite you to join us in
+                Tirana, a vibrant and enjoyable city to visit.</p>
 
-                    <p>We look forward to your participation in this excellent forum and warmly invite you to join us in
-                        Tirana, a vibrant and enjoyable city to visit.</p>
-
-                    <div class="signature">
-                        Sincerely,<br>
-                        The 5th BCCCE Organising Committee
-                    </div>
-                </div>
+            <div class="signature">
+                Sincerely,
+                <strong>The 5th BCCCE Organising Committee</strong>
             </div>
-        </section>
+        </div>
     </div>
 
 </body>
