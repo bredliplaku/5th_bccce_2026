@@ -42,6 +42,16 @@
             margin-bottom: 24px;
             border-bottom: 2px solid var(--primary-light);
             padding-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Logo of the institution the card is about (miscellaneous/*-mark.svg) */
+        .contact-info-card .card-mark {
+            flex-shrink: 0;
+            width: auto;
+            height: 32px;
         }
 
         .address-text {
@@ -159,7 +169,7 @@
                 <!-- Contact Details -->
                 <div class="contact-info-card">
                     <span class="contact-eyebrow">Secretariat</span>
-                    <h2>Mailing Address</h2>
+                    <h2><img class="card-mark" src="../miscellaneous/epoka-mark.svg" alt="" width="25" height="32">Mailing Address</h2>
                     <div class="address-text">
                         <strong>BCCCE 2027 Conference Secretariat</strong><br>
                         Department of Civil Engineering,<br>
@@ -203,7 +213,7 @@
                 <!-- Co-organiser: Academy of Sciences of Albania -->
                 <div class="contact-info-card">
                     <span class="contact-eyebrow">Co-organiser</span>
-                    <h2>Academy of Sciences of Albania</h2>
+                    <h2><img class="card-mark" src="../miscellaneous/academy-mark.svg" alt="" width="32" height="32">Academy of Sciences of Albania</h2>
                     <div class="address-text">
                         <strong>Academy of Sciences of Albania</strong><br>
                         Shëtitorja Murat Toptani<br>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="54" height="70" viewBox="17 15 540 700" role="img" aria-label="EPOKA University">
+<mask id="epoka-mark-cut">
+<rect x="0" y="0" width="600" height="760" fill="#fff"/>
+<circle cx="287" cy="352" r="48" fill="#000"/>
+<path d="M300 312L287 38L274 312ZM316.7 322.3L412.8 105.2L293.6 310.5ZM280.4 310.5L161.2 105.2L257.3 322.3ZM327 339L493.3 202.1L311.7 318ZM262.3 318L80.7 202.1L247 339ZM328.5 358.6L525 314.3L324.5 332.9ZM249.5 332.9L49 314.3L245.5 358.6Z" fill="#000"/>
+</mask>
+<path mask="url(#epoka-mark-cut)" fill="#004891" d="M27 75Q287 -25 547 75L547 392Q287 300 27 392Z"/>
+<path fill="#0094D9" d="M68 520Q287 420 506 520Q451 655 287 705Q123 655 68 520Z"/>
+</svg>

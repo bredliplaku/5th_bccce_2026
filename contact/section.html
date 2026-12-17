@@ -419,6 +419,12 @@
             min-width: 0;
         }
 
+        /* Organiser logo at the left of a map heading */
+        .isolated-content .panel-head .org-logo {
+            display: block;
+            flex-shrink: 0;
+        }
+
         .isolated-content .place-name {
             display: flex;
             flex-wrap: wrap;
@@ -541,10 +547,15 @@
 
         <div class="panel">
             <div class="panel-head">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                        d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
-                </svg>
+                <svg class="org-logo" width="23" height="30" viewBox="17 15 540 700" aria-hidden="true" focusable="false">
+                    <mask id="contact-epoka-cut">
+                    <rect x="0" y="0" width="600" height="760" fill="#fff"/>
+                    <circle cx="287" cy="352" r="48" fill="#000"/>
+                    <path d="M300 312L287 38L274 312ZM316.7 322.3L412.8 105.2L293.6 310.5ZM280.4 310.5L161.2 105.2L257.3 322.3ZM327 339L493.3 202.1L311.7 318ZM262.3 318L80.7 202.1L247 339ZM328.5 358.6L525 314.3L324.5 332.9ZM249.5 332.9L49 314.3L245.5 358.6Z" fill="#000"/>
+                    </mask>
+                    <path mask="url(#contact-epoka-cut)" fill="#004891" d="M27 75Q287 -25 547 75L547 392Q287 300 27 392Z"/>
+                    <path fill="#0094D9" d="M68 520Q287 420 506 520Q451 655 287 705Q123 655 68 520Z"/>
+                    </svg>
                 <div class="place-text">
                     <span class="place-name">EPOKA University<span class="badge">Organiser</span></span>
                     <span class="place-addr">Rruga Tiranë-Rinas, Km. 12, 1032 Vorë, Tirana, Albania</span>
@@ -564,10 +575,36 @@
 
         <div class="panel">
             <div class="panel-head">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                        d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
-                </svg>
+                <svg class="org-logo" width="30" height="30" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                    <defs>
+                    <path id="contact-academy-top" d="M15.9 71.3A40.2 40.2 0 1 1 84.1 71.3"/>
+                    <path id="contact-academy-bottom" d="M20.2 85.5A46.4 46.4 0 0 0 79.8 85.5"/>
+                    </defs>
+                    <g fill="none" stroke="#A68100">
+                    <circle cx="50" cy="50" r="48.8" stroke-width="2.4"/>
+                    <circle cx="50" cy="50" r="37" stroke-width="2"/>
+                    <g stroke-width="1.7" stroke-linecap="round">
+                    <path d="M50 31Q36 52 50 73Q64 52 50 31Z"/>
+                    <ellipse cx="50" cy="52" rx="25" ry="7" transform="rotate(27 50 52)"/>
+                    <ellipse cx="50" cy="52" rx="25" ry="7" transform="rotate(-27 50 52)"/>
+                    <circle cx="50" cy="57" r="5.3"/>
+                    <path d="M43.6 29.6Q46.4 31.6 48 36M44.5 34.5Q37 30.5 28.5 33.5M45.5 37.8Q38 34 29.5 37M46.3 41Q39 37.6 31 40.4"/>
+                    <path d="M43.6 29.6Q46.4 31.6 48 36M44.5 34.5Q37 30.5 28.5 33.5M45.5 37.8Q38 34 29.5 37M46.3 41Q39 37.6 31 40.4" transform="matrix(-1 0 0 1 100 0)"/>
+                    </g>
+                    </g>
+                    <g fill="#A68100">
+                    <path d="M44.6 30.6C45 26.4 43 23.3 39.8 23.3C37.5 23.3 36 24.8 35.4 26.8L33.8 29.9L36.5 28.8C37.6 30.3 39.5 31 41.6 30.8Z"/>
+                    <path d="M44.6 30.6C45 26.4 43 23.3 39.8 23.3C37.5 23.3 36 24.8 35.4 26.8L33.8 29.9L36.5 28.8C37.6 30.3 39.5 31 41.6 30.8Z" transform="matrix(-1 0 0 1 100 0)"/>
+                    <text x="50" y="59.6" font-size="7.5" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-weight="bold">&#931;</text>
+                    <text x="50" y="82" font-size="7.8" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-weight="bold">1972</text>
+                    <text font-size="8" font-family="'Times New Roman', Georgia, serif" font-weight="bold" letter-spacing="0.2">
+                    <textPath href="#contact-academy-top" xlink:href="#contact-academy-top" startOffset="50%" text-anchor="middle">AKADEMIA E SHKENCAVE E SHQIPËRISË</textPath>
+                    </text>
+                    <text font-size="8" font-family="'Times New Roman', Georgia, serif" font-weight="bold" letter-spacing="1.2">
+                    <textPath href="#contact-academy-bottom" xlink:href="#contact-academy-bottom" startOffset="50%" text-anchor="middle">TIRANË</textPath>
+                    </text>
+                    </g>
+                    </svg>
                 <div class="place-text">
                     <span class="place-name">Academy of Sciences of Albania<span class="badge">Co-organiser</span></span>
                     <span class="place-addr">Shëtitorja Murat Toptani, Tiranë 1000, Albania</span>

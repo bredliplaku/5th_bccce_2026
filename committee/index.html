@@ -101,14 +101,26 @@
             margin-bottom: 30px;
         }
 
-        /* Organising Committee: one ruled heading per institution */
+        /* Organising Committee: one titled group per institution. Cards take the
+           institution's colour on their left edge: blue EPOKA, gold Academy. */
+        .org-epoka {
+            --org: var(--primary);
+            --org-dark: var(--primary-dark);
+        }
+
+        .org-academy {
+            --org: #A68100;  /* Academy of Sciences gold, from its logo */
+            --org-dark: #7A5F00;
+        }
+
+        /* Group title: logo and name, then a hairline rule to the right */
         .committee-group-title {
             display: flex;
             align-items: center;
-            gap: 16px;
+            gap: 10px;
             margin: 0 0 20px;
             color: var(--primary-dark);
-            font-size: 1.05rem;
+            font-size: 1.1rem;
             font-weight: 700;
             line-height: 1.35;
             text-align: left;
@@ -117,9 +129,27 @@
         .committee-group-title::after {
             content: "";
             flex: 1;
-            min-width: 40px;
+            min-width: 24px;
             height: 1px;
+            margin-left: 6px;
             background: var(--border);
+        }
+
+        /* Miniature of the institution's logo, traced as SVG */
+        .committee-group-title .org-logo {
+            display: block;
+            flex-shrink: 0;
+        }
+
+        /* Academy cards take the Academy colour (EPOKA cards keep the default blue) */
+        .org-academy .member-card,
+        .member-card.org-academy {
+            border-left-color: var(--org);
+        }
+
+        .org-academy .member-card:hover,
+        .member-card.org-academy:hover {
+            border-left-color: var(--org-dark);
         }
 
         /* Search & Loading Features */
@@ -304,18 +334,15 @@
                 </div>
 
                 <div id="committee-content">
-                    <!-- Organising Committee -->
-                    <div id="local-section">
+                    <!-- Advisory Board -->
+                    <div id="advisory-section" class="committee-section">
                         <div class="committee-section-title">
-                            <h2 class="section-heading">Organising <span
-                                    class="section-subheading">Committee</span></h2>
+                            <h2 class="section-heading">Advisory <span
+                                    class="section-subheading">Board</span></h2>
                             <div class="section-divider"></div>
                         </div>
-                        <!-- Heads of the two organising institutions first, then one titled
-                             .committee-group per institution. Under a group title, leave out the
-                             affiliation lines: the title already names the institution. -->
                         <div class="committee-group">
-                        <div class="committee-grid" id="heads-grid">
+                        <div class="committee-grid" id="advisory-grid">
                             <div class="member-card">
                                 <div class="member-info-container">
                                     <div class="member-name">Prof. Dr. Hüseyin Bilgin</div>
@@ -324,7 +351,7 @@
                                 </div>
                             </div>
 
-                            <div class="member-card">
+                            <div class="member-card org-academy">
                                 <div class="member-info-container">
                                     <div class="member-name">Acad. Skënder Gjinushi</div>
                                     <div class="member-roles"><span class="member-position">President</span></div>
@@ -333,14 +360,35 @@
                             </div>
                         </div>
                         </div>
+                    </div>
 
-                        <div class="committee-group">
-                        <h3 class="committee-group-title">Department of Civil Engineering, EPOKA University</h3>
+                    <!-- Organising Committee: one titled .committee-group per institution, with .org-epoka or
+                         .org-academy for the card colour (Advisory cards take the same class). Under a group
+                         title, use .member-affiliation only for a sub-unit: the title names the institution. -->
+                    <div id="local-section" class="committee-section" style="margin-top: 60px;">
+                        <div class="committee-section-title">
+                            <h2 class="section-heading">Organising <span
+                                    class="section-subheading">Committee</span></h2>
+                            <div class="section-divider"></div>
+                        </div>
+
+                        <div class="committee-group org-epoka">
+                        <h3 class="committee-group-title"><svg class="org-logo" width="19" height="24" viewBox="17 15 540 700" aria-hidden="true" focusable="false">
+                            <mask id="epoka-shield-cut">
+                            <rect x="0" y="0" width="600" height="760" fill="#fff"/>
+                            <circle cx="287" cy="352" r="48" fill="#000"/>
+                            <path d="M300 312L287 38L274 312ZM316.7 322.3L412.8 105.2L293.6 310.5ZM280.4 310.5L161.2 105.2L257.3 322.3ZM327 339L493.3 202.1L311.7 318ZM262.3 318L80.7 202.1L247 339ZM328.5 358.6L525 314.3L324.5 332.9ZM249.5 332.9L49 314.3L245.5 358.6Z" fill="#000"/>
+                            </mask>
+                            <path mask="url(#epoka-shield-cut)" fill="#004891" d="M27 75Q287 -25 547 75L547 392Q287 300 27 392Z"/>
+                            <path fill="#0094D9" d="M68 520Q287 420 506 520Q451 655 287 705Q123 655 68 520Z"/>
+                            </svg>
+                            EPOKA University</h3>
                         <div class="committee-grid" id="local-grid">
                             <div class="member-card">
                                 <div class="member-info-container">
                                     <div class="member-name">Dr. Julinda Keçi</div>
                                     <div class="member-roles"><span class="member-position">Head of Department</span></div>
+                                    <div class="member-affiliation">Department of Civil Engineering</div>
                                 </div>
                             </div>
 
@@ -348,6 +396,7 @@
                                 <div class="member-info-container">
                                     <div class="member-name">Dr. Marsed Leti</div>
                                     <div class="member-roles"><span class="member-position">Chair</span></div>
+                                    <div class="member-affiliation">Department of Civil Engineering</div>
                                 </div>
                             </div>
 
@@ -355,24 +404,28 @@
                                 <div class="member-info-container">
                                     <div class="member-name">Dr. Anila Xhahysa</div>
                                     <div class="member-roles"><span class="member-position">Co-Chair</span></div>
+                                    <div class="member-affiliation">Department of Civil Engineering</div>
                                 </div>
                             </div>
 
                             <div class="member-card">
                                 <div class="member-info-container">
                                     <div class="member-name">Prof. Dr. Ahmet Öztaş</div>
+                                    <div class="member-affiliation">Department of Civil Engineering</div>
                                 </div>
                             </div>
 
                             <div class="member-card">
                                 <div class="member-info-container">
                                     <div class="member-name">Assoc. Prof. Dr. Mirjam Ndini</div>
+                                    <div class="member-affiliation">Department of Civil Engineering</div>
                                 </div>
                             </div>
 
                             <div class="member-card">
                                 <div class="member-info-container">
                                     <div class="member-name">Dr. Armando Demaj</div>
+                                    <div class="member-affiliation">Department of Civil Engineering</div>
                                 </div>
                             </div>
 
@@ -380,25 +433,57 @@
                                 <div class="member-info-container">
                                     <div class="member-name">Bredli Plaku</div>
                                     <div class="member-roles"><span class="member-position">Secretariat</span></div>
+                                    <div class="member-affiliation">Department of Civil Engineering</div>
                                 </div>
                             </div>
                         </div>
                         </div>
 
-                        <div class="committee-group">
-                        <h3 class="committee-group-title">Research Unit for Geosciences and Geoengineering, Academy of
-                            Sciences of Albania</h3>
+                        <div class="committee-group org-academy">
+                        <h3 class="committee-group-title"><svg class="org-logo" width="24" height="24" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                            <defs>
+                            <path id="academy-seal-top" d="M15.9 71.3A40.2 40.2 0 1 1 84.1 71.3"/>
+                            <path id="academy-seal-bottom" d="M20.2 85.5A46.4 46.4 0 0 0 79.8 85.5"/>
+                            </defs>
+                            <g fill="none" stroke="#A68100">
+                            <circle cx="50" cy="50" r="48.8" stroke-width="2.4"/>
+                            <circle cx="50" cy="50" r="37" stroke-width="2"/>
+                            <g stroke-width="1.7" stroke-linecap="round">
+                            <path d="M50 31Q36 52 50 73Q64 52 50 31Z"/>
+                            <ellipse cx="50" cy="52" rx="25" ry="7" transform="rotate(27 50 52)"/>
+                            <ellipse cx="50" cy="52" rx="25" ry="7" transform="rotate(-27 50 52)"/>
+                            <circle cx="50" cy="57" r="5.3"/>
+                            <path d="M43.6 29.6Q46.4 31.6 48 36M44.5 34.5Q37 30.5 28.5 33.5M45.5 37.8Q38 34 29.5 37M46.3 41Q39 37.6 31 40.4"/>
+                            <path d="M43.6 29.6Q46.4 31.6 48 36M44.5 34.5Q37 30.5 28.5 33.5M45.5 37.8Q38 34 29.5 37M46.3 41Q39 37.6 31 40.4" transform="matrix(-1 0 0 1 100 0)"/>
+                            </g>
+                            </g>
+                            <g fill="#A68100">
+                            <path d="M44.6 30.6C45 26.4 43 23.3 39.8 23.3C37.5 23.3 36 24.8 35.4 26.8L33.8 29.9L36.5 28.8C37.6 30.3 39.5 31 41.6 30.8Z"/>
+                            <path d="M44.6 30.6C45 26.4 43 23.3 39.8 23.3C37.5 23.3 36 24.8 35.4 26.8L33.8 29.9L36.5 28.8C37.6 30.3 39.5 31 41.6 30.8Z" transform="matrix(-1 0 0 1 100 0)"/>
+                            <text x="50" y="59.6" font-size="7.5" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-weight="bold">&#931;</text>
+                            <text x="50" y="82" font-size="7.8" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-weight="bold">1972</text>
+                            <text font-size="8" font-family="'Times New Roman', Georgia, serif" font-weight="bold" letter-spacing="0.2">
+                            <textPath href="#academy-seal-top" xlink:href="#academy-seal-top" startOffset="50%" text-anchor="middle">AKADEMIA E SHKENCAVE E SHQIPËRISË</textPath>
+                            </text>
+                            <text font-size="8" font-family="'Times New Roman', Georgia, serif" font-weight="bold" letter-spacing="1.2">
+                            <textPath href="#academy-seal-bottom" xlink:href="#academy-seal-bottom" startOffset="50%" text-anchor="middle">TIRANË</textPath>
+                            </text>
+                            </g>
+                            </svg>
+                            Academy of Sciences of Albania</h3>
                         <div class="committee-grid" id="academy-grid">
                             <div class="member-card">
                                 <div class="member-info-container">
                                     <div class="member-name">Acad. Assoc. Rrapo Ormëni</div>
-                                    <div class="member-roles"><span class="member-position">Head of Unit</span><span class="member-position">Co-Chair</span></div>
+                                    <div class="member-roles"><span class="member-position">Co-Chair</span></div>
+                                    <div class="member-affiliation">Research Unit for Geosciences and Geoengineering</div>
                                 </div>
                             </div>
 
                             <div class="member-card">
                                 <div class="member-info-container">
                                     <div class="member-name">Acad. Neki Frashëri</div>
+                                    <div class="member-affiliation">Section of Natural and Technical Sciences</div>
                                 </div>
                             </div>
 
@@ -406,6 +491,7 @@
                                 <div class="member-info-container">
                                     <div class="member-name">Eljora Sema</div>
                                     <div class="member-roles"><span class="member-position">Secretariat</span></div>
+                                    <div class="member-affiliation">Section of Natural and Technical Sciences</div>
                                 </div>
                             </div>
                         </div>
@@ -448,7 +534,6 @@
             const CACHE_TTL = 3600000; // 1 hour
 
             const internationalGrid = document.getElementById('international-grid');
-            const localSection = document.getElementById('local-section');
             const internationalSection = document.getElementById('international-section');
             const loadingDiv = document.getElementById('committee-loading');
             const errorDiv = document.getElementById('committee_error') || document.getElementById('committee-error');
@@ -530,51 +615,61 @@
                 internationalSection.style.display = internationalItems.length > 0 ? 'block' : 'none';
             }
 
+            function el(tag, className, text) {
+                const node = document.createElement(tag);
+                if (className) node.className = className;
+                if (text) node.textContent = text;
+                return node;
+            }
+
+            function safeUrl(url) {
+                return /^https?:\/\//i.test(url) ? url : '';
+            }
+
             function createCard(item) {
-                const card = document.createElement('div');
-                card.className = 'member-card';
+                const card = el('div', 'member-card');
 
-                const acadTitle = (item['Academic Title'] || item['Title'] || '').trim();
-                const fullName = item['Full Name'] || '';
-                const position = item['Position'] ? `<div class="member-roles"><span class="member-position">${item['Position']}</span></div>` : '';
-                const institution = item['Institution'] || '';
-                const country = item['Country'] || '';
-                const link = (item['Link'] || '').trim();
-                const photoUrl = (item['Profile Photo'] || item['Profile Photo with link'] || '').trim();
-                const titleSpacing = acadTitle ? ' ' : '';
-
-                if (link) card.classList.add('has-link');
-
-                let cardHTML = '';
+                const acadTitle = (item['Academic Title'] || item['Title'] || '').toString().trim();
+                const fullName = (item['Full Name'] || '').toString().trim();
+                const name = [acadTitle, fullName].filter(Boolean).join(' ');
+                const position = (item['Position'] || '').toString().trim();
+                const institution = (item['Institution'] || '').toString();
+                const country = (item['Country'] || '').toString();
+                const link = safeUrl((item['Link'] || '').toString().trim());
+                const photoUrl = safeUrl((item['Profile Photo'] || item['Profile Photo with link'] || '').toString().trim());
 
                 if (photoUrl) {
-                    cardHTML += `
-                        <div class="member-photo-wrapper">
-                            <img src="${photoUrl}" class="member-photo" alt="${fullName}" onerror="this.parentElement.style.display='none'">
-                        </div>
-                    `;
+                    const wrapper = el('div', 'member-photo-wrapper');
+                    const img = el('img', 'member-photo');
+                    img.src = photoUrl;
+                    img.alt = name;
+                    img.onerror = () => { wrapper.style.display = 'none'; };
+                    wrapper.appendChild(img);
+                    card.appendChild(wrapper);
                 }
 
-                cardHTML += `
-                    <div class="member-info-container">
-                        <div class="member-name">${acadTitle}${titleSpacing}${fullName}</div>
-                        ${position}
-                        <div class="member-affiliation">${institution}</div>
-                        <div class="member-country">${country}</div>
-                    </div>
-                `;
+                const info = el('div', 'member-info-container');
+                info.appendChild(el('div', 'member-name', name));
+                if (position) {
+                    const roles = el('div', 'member-roles');
+                    roles.appendChild(el('span', 'member-position', position));
+                    info.appendChild(roles);
+                }
+                info.appendChild(el('div', 'member-affiliation', institution));
+                info.appendChild(el('div', 'member-country', country));
+                card.appendChild(info);
 
                 if (link) {
-                    cardHTML += `
-                        <a href="${link}" target="_blank" rel="noopener noreferrer" class="member-link" title="View Profile">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z" />
-                            </svg>
-                        </a>
-                    `;
+                    card.classList.add('has-link');
+                    const a = el('a', 'member-link');
+                    a.href = link;
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                    a.title = 'View Profile';
+                    a.innerHTML = '<svg viewBox="0 0 24 24"><path d="M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z" /></svg>';
+                    card.appendChild(a);
                 }
 
-                card.innerHTML = cardHTML;
                 return card;
             }
 
@@ -597,8 +692,10 @@
                 document.querySelectorAll('.committee-group').forEach(group => {
                     group.style.display = hasVisible(group.querySelector('.committee-grid')) ? '' : 'none';
                 });
-                const localVisible = Array.from(localSection.querySelectorAll('.committee-grid')).some(hasVisible);
-                localSection.style.display = localVisible ? 'block' : 'none';
+                document.querySelectorAll('.committee-section').forEach(section => {
+                    const visible = Array.from(section.querySelectorAll('.committee-grid')).some(hasVisible);
+                    section.style.display = visible ? 'block' : 'none';
+                });
                 internationalSection.style.display = hasVisible(internationalGrid) ? 'block' : 'none';
             });
 

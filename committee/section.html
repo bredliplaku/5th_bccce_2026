@@ -311,9 +311,20 @@
             margin: 0 0 24px;
         }
 
-        /* Organising Committee: one ruled heading per institution */
-        .isolated-content .sec-heading::after {
-            min-width: 32px;  /* keep some rule when a long name wraps */
+        /* Organising Committee: one .sec-heading per institution, with its logo */
+        .isolated-content .org-heading {
+            gap: 8px;
+        }
+
+        .isolated-content .org-heading::after {
+            min-width: 24px;
+            margin-left: 4px;
+        }
+
+        /* Miniature of the institution's logo, traced as SVG */
+        .isolated-content .org-heading .org-logo {
+            display: block;
+            flex-shrink: 0;
         }
 
         .isolated-content .member {
@@ -467,13 +478,11 @@
 
     <div class="isolated-content" lang="en" id="committee-section">
 
-        <h2 class="sec-title" id="organising-committee">Organising Committee</h2>
+        <!-- One .member per person. Optional roles: a .member-roles div of
+             <span class="badge">…</span> after .member-text. -->
+        <h2 class="sec-title" id="advisory-board">Advisory Board</h2>
 
-        <!-- Heads of the two organising institutions first, then one .sec-heading + .member-list
-             per institution. One .member per person. Optional roles: a .member-roles div of
-             <span class="badge">…</span> after .member-text. Under a .sec-heading, leave out
-             .member-meta: the heading names the place. -->
-        <div class="panel member-list" id="heads-grid">
+        <div class="panel member-list" id="advisory-grid">
             <div class="member">
                 <div class="member-text">
                     <span class="member-name">Prof. Dr. Hüseyin Bilgin</span>
@@ -490,66 +499,116 @@
             </div>
         </div>
 
-        <h3 class="sec-heading" id="committee-epoka">Department of Civil Engineering, EPOKA University</h3>
+        <h2 class="sec-title" id="organising-committee">Organising Committee</h2>
+
+        <!-- Per institution: a .sec-heading (logo and name), then a .panel of members.
+             Use .member-meta only for a sub-unit: the heading already names the institution. -->
+        <h3 class="sec-heading org-heading" id="committee-epoka"><svg class="org-logo" width="15" height="20" viewBox="17 15 540 700" aria-hidden="true" focusable="false">
+            <mask id="epoka-shield-cut">
+            <rect x="0" y="0" width="600" height="760" fill="#fff"/>
+            <circle cx="287" cy="352" r="48" fill="#000"/>
+            <path d="M300 312L287 38L274 312ZM316.7 322.3L412.8 105.2L293.6 310.5ZM280.4 310.5L161.2 105.2L257.3 322.3ZM327 339L493.3 202.1L311.7 318ZM262.3 318L80.7 202.1L247 339ZM328.5 358.6L525 314.3L324.5 332.9ZM249.5 332.9L49 314.3L245.5 358.6Z" fill="#000"/>
+            </mask>
+            <path mask="url(#epoka-shield-cut)" fill="#004891" d="M27 75Q287 -25 547 75L547 392Q287 300 27 392Z"/>
+            <path fill="#0094D9" d="M68 520Q287 420 506 520Q451 655 287 705Q123 655 68 520Z"/>
+            </svg>EPOKA University</h3>
         <div class="panel member-list" id="local-grid">
             <div class="member">
                 <div class="member-text">
                     <span class="member-name">Dr. Julinda Keçi</span>
+                    <span class="member-meta">Department of Civil Engineering</span>
                 </div>
                 <div class="member-roles"><span class="badge">Head of Department</span></div>
             </div>
             <div class="member">
                 <div class="member-text">
                     <span class="member-name">Dr. Marsed Leti</span>
+                    <span class="member-meta">Department of Civil Engineering</span>
                 </div>
                 <div class="member-roles"><span class="badge">Chair</span></div>
             </div>
             <div class="member">
                 <div class="member-text">
                     <span class="member-name">Dr. Anila Xhahysa</span>
+                    <span class="member-meta">Department of Civil Engineering</span>
                 </div>
                 <div class="member-roles"><span class="badge">Co-Chair</span></div>
             </div>
             <div class="member">
                 <div class="member-text">
                     <span class="member-name">Prof. Dr. Ahmet Öztaş</span>
+                    <span class="member-meta">Department of Civil Engineering</span>
                 </div>
             </div>
             <div class="member">
                 <div class="member-text">
                     <span class="member-name">Assoc. Prof. Dr. Mirjam Ndini</span>
+                    <span class="member-meta">Department of Civil Engineering</span>
                 </div>
             </div>
             <div class="member">
                 <div class="member-text">
                     <span class="member-name">Dr. Armando Demaj</span>
+                    <span class="member-meta">Department of Civil Engineering</span>
                 </div>
             </div>
             <div class="member">
                 <div class="member-text">
                     <span class="member-name">Bredli Plaku</span>
+                    <span class="member-meta">Department of Civil Engineering</span>
                 </div>
                 <div class="member-roles"><span class="badge">Secretariat</span></div>
             </div>
         </div>
 
-        <h3 class="sec-heading" id="committee-academy">Research Unit for Geosciences and Geoengineering, Academy of
-            Sciences of Albania</h3>
+        <h3 class="sec-heading org-heading" id="committee-academy"><svg class="org-logo" width="20" height="20" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+            <defs>
+            <path id="academy-seal-top" d="M15.9 71.3A40.2 40.2 0 1 1 84.1 71.3"/>
+            <path id="academy-seal-bottom" d="M20.2 85.5A46.4 46.4 0 0 0 79.8 85.5"/>
+            </defs>
+            <g fill="none" stroke="#A68100">
+            <circle cx="50" cy="50" r="48.8" stroke-width="2.4"/>
+            <circle cx="50" cy="50" r="37" stroke-width="2"/>
+            <g stroke-width="1.7" stroke-linecap="round">
+            <path d="M50 31Q36 52 50 73Q64 52 50 31Z"/>
+            <ellipse cx="50" cy="52" rx="25" ry="7" transform="rotate(27 50 52)"/>
+            <ellipse cx="50" cy="52" rx="25" ry="7" transform="rotate(-27 50 52)"/>
+            <circle cx="50" cy="57" r="5.3"/>
+            <path d="M43.6 29.6Q46.4 31.6 48 36M44.5 34.5Q37 30.5 28.5 33.5M45.5 37.8Q38 34 29.5 37M46.3 41Q39 37.6 31 40.4"/>
+            <path d="M43.6 29.6Q46.4 31.6 48 36M44.5 34.5Q37 30.5 28.5 33.5M45.5 37.8Q38 34 29.5 37M46.3 41Q39 37.6 31 40.4" transform="matrix(-1 0 0 1 100 0)"/>
+            </g>
+            </g>
+            <g fill="#A68100">
+            <path d="M44.6 30.6C45 26.4 43 23.3 39.8 23.3C37.5 23.3 36 24.8 35.4 26.8L33.8 29.9L36.5 28.8C37.6 30.3 39.5 31 41.6 30.8Z"/>
+            <path d="M44.6 30.6C45 26.4 43 23.3 39.8 23.3C37.5 23.3 36 24.8 35.4 26.8L33.8 29.9L36.5 28.8C37.6 30.3 39.5 31 41.6 30.8Z" transform="matrix(-1 0 0 1 100 0)"/>
+            <text x="50" y="59.6" font-size="7.5" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-weight="bold">&#931;</text>
+            <text x="50" y="82" font-size="7.8" text-anchor="middle" font-family="'Times New Roman', Georgia, serif" font-weight="bold">1972</text>
+            <text font-size="8" font-family="'Times New Roman', Georgia, serif" font-weight="bold" letter-spacing="0.2">
+            <textPath href="#academy-seal-top" xlink:href="#academy-seal-top" startOffset="50%" text-anchor="middle">AKADEMIA E SHKENCAVE E SHQIPËRISË</textPath>
+            </text>
+            <text font-size="8" font-family="'Times New Roman', Georgia, serif" font-weight="bold" letter-spacing="1.2">
+            <textPath href="#academy-seal-bottom" xlink:href="#academy-seal-bottom" startOffset="50%" text-anchor="middle">TIRANË</textPath>
+            </text>
+            </g>
+            </svg>Academy of Sciences of Albania</h3>
         <div class="panel member-list" id="academy-grid">
             <div class="member">
                 <div class="member-text">
                     <span class="member-name">Acad. Assoc. Rrapo Ormëni</span>
+                    <span class="member-meta">Research Unit for Geosciences and Geoengineering</span>
                 </div>
-                <div class="member-roles"><span class="badge">Head of Unit</span><span class="badge">Co-Chair</span></div>
+                <div class="member-roles"><span class="badge">Co-Chair</span></div>
             </div>
             <div class="member">
                 <div class="member-text">
                     <span class="member-name">Acad. Neki Frashëri</span>
+                    <span class="member-meta">Section of Natural and Technical Sciences</span>
                 </div>
             </div>
             <div class="member">
                 <div class="member-text">
                     <span class="member-name">Eljora Sema</span>
+                    <span class="member-meta">Section of Natural and Technical Sciences</span>
                 </div>
                 <div class="member-roles"><span class="badge">Secretariat</span></div>
             </div>

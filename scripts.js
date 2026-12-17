@@ -86,8 +86,8 @@
             </a>
             <div class="top-links">
                 <a href="https://epoka.edu.al/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-house"></i> Home</a><span style="opacity:0.3" aria-hidden="true">|</span>
-                <a href="https://ce.epoka.edu.al/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-building"></i> Our Department</a><span style="opacity:0.3" aria-hidden="true">|</span>
-                <a href="https://akad.gov.al/en/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-building-columns"></i> Academy of Sciences of Albania</a><span style="opacity:0.3" aria-hidden="true">|</span>
+                <a href="https://ce.epoka.edu.al/" target="_blank" rel="noopener noreferrer"><img class="top-mark" src="${BASE}/miscellaneous/epoka-mark.svg" alt="" width="11" height="15"> Our Department</a><span style="opacity:0.3" aria-hidden="true">|</span>
+                <a href="https://akad.gov.al/en/" target="_blank" rel="noopener noreferrer"><img class="top-mark" src="${BASE}/miscellaneous/academy-mark.svg" alt="" width="15" height="15"> Academy of Sciences of Albania</a><span style="opacity:0.3" aria-hidden="true">|</span>
                 <a href="${BASE}/contact/"><i class="fa-solid fa-envelope"></i> Contact</a><span style="opacity:0.3" aria-hidden="true">|</span>
                 
                 <div class="lang-switcher" id="lang-switcher">
